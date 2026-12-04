@@ -1,7 +1,7 @@
 import type { Metadata } from 'next'
 import { cookies } from 'next/headers'
 import { login, logout } from '@/app/demo/actions'
-import { DEMO_COOKIE, sessionMatches } from '@/lib/lead-flow/admin-session'
+import { DEMO_COOKIE, isSessionSecretConfigured, readDemoAuthConfig, sessionMatches } from '@/lib/lead-flow/admin-session'
 import { blobLeadStore, leadStoreErrorMessage } from '@/lib/lead-flow/blob-store'
 import { formatPhone } from '@/lib/lead-flow/phone'
 import { clients } from '@/lib/lead-flow/registry'
@@ -32,9 +32,9 @@ export default async function DemoPage({
   searchParams: Promise<{ error?: string }>
 }) {
   const params = await searchParams
-  const password = process.env.DEMO_ADMIN_PASSWORD ?? ''
+  const { password, secret } = readDemoAuthConfig()
   const jar = await cookies()
-  const authed = sessionMatches(jar.get(DEMO_COOKIE)?.value, password)
+  const authed = sessionMatches(jar.get(DEMO_COOKIE)?.value, password, secret)
 
   if (!authed) {
     return (
@@ -49,7 +49,13 @@ export default async function DemoPage({
             {password ? null : (
               <p className={styles.error}>Set DEMO_ADMIN_PASSWORD before signing in.</p>
             )}
-            {params.error ? <p className={styles.error}>Wrong password.</p> : null}
+            {isSessionSecretConfigured(secret) ? null : (
+              <p className={styles.error}>
+                Set DEMO_SESSION_SECRET to a random string of at least 32 characters before signing in.
+              </p>
+            )}
+            {params.error === '1' ? <p className={styles.error}>Wrong password.</p> : null}
+            {params.error === 'rate' ? <p className={styles.error}>Too many attempts. Try again later.</p> : null}
             <label>
               Password
               <input name="password" type="password" autoComplete="current-password" required />

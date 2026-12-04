@@ -1,33 +1,39 @@
 'use server'
 
-import { cookies } from 'next/headers'
+import { cookies, headers } from 'next/headers'
 import { redirect } from 'next/navigation'
-import { DEMO_COOKIE, passwordsMatch, sessionToken } from '@/lib/lead-flow/admin-session'
+import {
+  DEMO_COOKIE,
+  readDemoAuthConfig,
+  resolveLogin,
+  SESSION_MAX_AGE_SECONDS,
+  sessionCookieOptions,
+} from '@/lib/lead-flow/admin-session'
+import { loginAttemptKey, loginFailureLog } from '@/lib/lead-flow/login-rate-limit'
 
 export async function login(formData: FormData) {
-  const expected = process.env.DEMO_ADMIN_PASSWORD ?? ''
+  const { password, secret } = readDemoAuthConfig()
   const given = String(formData.get('password') ?? '')
-  if (!passwordsMatch(given, expected)) redirect('/demo?error=1')
+  const headerList = await headers()
+  // Vercel sets x-vercel-forwarded-for and clients cannot overwrite it.
+  const key = loginAttemptKey(
+    headerList.get('x-vercel-forwarded-for') ?? headerList.get('x-forwarded-for'),
+    headerList.get('x-real-ip'),
+  )
+  const result = resolveLogin({ given, password, secret, failures: loginFailureLog, key })
+
+  if (result.type === 'rate_limited') redirect('/demo?error=rate')
+  if (result.type === 'unconfigured') redirect('/demo?error=config')
+  if (result.type === 'invalid') redirect('/demo?error=1')
 
   const jar = await cookies()
-  jar.set(DEMO_COOKIE, sessionToken(expected), {
-    httpOnly: true,
-    sameSite: 'lax',
-    secure: process.env.NODE_ENV === 'production',
-    path: '/demo',
-    maxAge: 60 * 60 * 24 * 7,
-  })
+  jar.set(DEMO_COOKIE, result.token, sessionCookieOptions(SESSION_MAX_AGE_SECONDS, headerList.get('x-forwarded-proto')))
   redirect('/demo')
 }
 
 export async function logout() {
+  const headerList = await headers()
   const jar = await cookies()
-  jar.set(DEMO_COOKIE, '', {
-    httpOnly: true,
-    sameSite: 'lax',
-    secure: process.env.NODE_ENV === 'production',
-    path: '/demo',
-    maxAge: 0,
-  })
+  jar.set(DEMO_COOKIE, '', sessionCookieOptions(0, headerList.get('x-forwarded-proto')))
   redirect('/demo')
 }
