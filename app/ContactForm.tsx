@@ -1,62 +1,42 @@
 'use client'
 
 import Link from 'next/link'
-import { flushSync } from 'react-dom'
-import { FormEvent, useState } from 'react'
-import { CONTACT_EMAIL } from './site'
+import { FormEvent, useRef, useState } from 'react'
+import { CALL_REQUEST_HINT, CALL_REQUEST_PAGE, CALL_REQUEST_SUCCESS, WORKFLOWS, messageForCode } from '@/lib/call-request/copy'
 import styles from './home.module.css'
 
-const MAILTO_SUBJECT = 'Free call request'
-
-export function contactLeadBody(input: {
-  name: string
-  business: string
-  email: string
-  phone: string
-  workflow: string
-  details: string
-  smsConsent: boolean
-}) {
-  return [
-    `Name: ${input.name}`,
-    `Business: ${input.business}`,
-    `Email: ${input.email}`,
-    `Phone: ${input.phone || 'not provided'}`,
-    `SMS consent: ${input.smsConsent ? 'yes' : 'no'}`,
-    `First workflow: ${input.workflow}`,
-    '',
-    input.details || 'No extra details.',
-  ].join('\n')
-}
-
 export function ContactForm() {
-  const [status, setStatus] = useState('')
+  const [pending, setPending] = useState(false)
+  const [state, setState] = useState<{ ok: true } | { ok: false; message: string } | null>(null)
+  const pendingRef = useRef(false)
 
-  function onSubmit(event: FormEvent<HTMLFormElement>) {
+  async function onSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault()
-    const data = new FormData(event.currentTarget)
-    const name = String(data.get('name') || '').trim()
-    const business = String(data.get('business') || '').trim()
-    const email = String(data.get('email') || '').trim()
-    const phone = String(data.get('phone') || '').trim()
-    const workflow = String(data.get('workflow') || '').trim()
-    const details = String(data.get('details') || '').trim()
-    const smsConsent = data.get('smsConsent') === 'yes'
-
-    const href = `mailto:${CONTACT_EMAIL}?subject=${encodeURIComponent(
-      `${MAILTO_SUBJECT}: ${business}`,
-    )}&body=${encodeURIComponent(
-      contactLeadBody({ name, business, email, phone, workflow, details, smsConsent }),
-    )}`
-
-    flushSync(() => {
-      setStatus(`Your email app should open with this note addressed to ${CONTACT_EMAIL}. If it does not, use the email link below.`)
-    })
-    window.location.href = href
+    if (pendingRef.current || state?.ok) return
+    const form = event.currentTarget
+    const page = form.elements.namedItem('page')
+    if (page instanceof HTMLInputElement) page.value = window.location.href
+    pendingRef.current = true
+    setPending(true)
+    try {
+      const response = await fetch('/api/call-request', {
+        method: 'POST',
+        body: new FormData(form),
+        headers: { Accept: 'application/json' },
+      })
+      const json = (await response.json().catch(() => null)) as { ok?: boolean; code?: string } | null
+      if (json?.ok) setState({ ok: true })
+      else setState({ ok: false, message: messageForCode(json?.code, false) })
+    } catch {
+      setState({ ok: false, message: messageForCode(undefined, false) })
+    } finally {
+      pendingRef.current = false
+      setPending(false)
+    }
   }
 
   return (
-    <form className={styles.form} onSubmit={onSubmit}>
+    <form className={styles.form} method="post" action="/api/call-request" onSubmit={onSubmit}>
       <div className={styles.formRow}>
         <label className={styles.field}>
           Name
@@ -74,8 +54,8 @@ export function ContactForm() {
         </label>
         <div className={styles.phoneField}>
           <label className={styles.field}>
-            Phone <span className={styles.optional}>(optional)</span>
-            <input name="phone" type="tel" autoComplete="tel" maxLength={40} />
+            Phone
+            <input name="phone" type="tel" autoComplete="tel" inputMode="tel" required maxLength={40} />
           </label>
           <div className={styles.consent}>
             <input id="sms-consent" name="smsConsent" type="checkbox" value="yes" />
@@ -95,17 +75,9 @@ export function ContactForm() {
           <option value="" disabled>
             Choose one
           </option>
-          <option>Missed-call text-back</option>
-          <option>A new website</option>
-          <option>Google and AI search</option>
-          <option>DANZUS Growth</option>
-          <option>Website or Facebook lead response</option>
-          <option>Quote follow-up</option>
-          <option>Booking and reminders</option>
-          <option>Google review requests</option>
-          <option>Invoices, payment reminders, or sorting your email</option>
-          <option>FAQ chat</option>
-          <option>Not sure yet</option>
+          {WORKFLOWS.map((workflow) => (
+            <option key={workflow}>{workflow}</option>
+          ))}
         </select>
       </label>
       <label className={styles.field}>
@@ -117,24 +89,36 @@ export function ContactForm() {
           placeholder="How leads come in today, and which one slips most often."
         />
       </label>
+      <div className={styles.trap} aria-hidden="true">
+        <label>
+          Company website
+          <input name="companyWebsite" type="text" tabIndex={-1} autoComplete="off" defaultValue="" />
+        </label>
+      </div>
+      <input type="hidden" name="page" value={CALL_REQUEST_PAGE} />
       <button
         className={styles.primary}
         type="submit"
+        disabled={pending || state?.ok === true}
         data-track="cta_click"
-        data-track-label="Book a free call"
+        data-track-label="Request a call back"
         data-track-section="about"
       >
-        Book a free call
+        {pending ? 'Sending your request...' : state?.ok ? 'Request sent' : 'Request a call back'}
       </button>
-      {status ? (
-        <p className={styles.formStatus} role="status">
-          {status}
-        </p>
-      ) : (
-        <p className={styles.formHint}>
-          This opens your email app with the note filled in. Nothing is stored on this site.
-        </p>
-      )}
+      <div aria-live="polite">
+        {state?.ok ? (
+          <p className={styles.saved} role="status">
+            {CALL_REQUEST_SUCCESS}
+          </p>
+        ) : state ? (
+          <p className={styles.saveError} role="alert">
+            {state.message}
+          </p>
+        ) : (
+          <p className={styles.formHint}>{CALL_REQUEST_HINT}</p>
+        )}
+      </div>
     </form>
   )
 }
