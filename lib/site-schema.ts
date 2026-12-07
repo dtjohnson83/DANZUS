@@ -32,12 +32,12 @@ export const FAQS = [
   {
     question: 'How long does setup take?',
     answer:
-      'The free call is where you walk through where the leads leak and pick the first job. Most of it is ready to go, and the rest is written for your shop. DANZUS connects it to the calendar, QuickBooks, your customer list, or the texts you already use. You read the replies before it runs, and each month we read what it sent and fix what sounds off. Missed-call text-back has no setup fee.',
+      'The free call is where you walk through where the leads leak and pick the first job. Most of it is ready to go, and the rest is written for your shop. Front Desk texts the missed caller, asks what they need, and alerts you. You call back. You read the replies before it runs, and each month we read what it sent and fix what sounds off. Missed-call text-back has no setup fee.',
   },
   {
     question: 'Do I need new software?',
     answer:
-      'No. It connects to the calendar, QuickBooks, your customer list, and the texting you already use.',
+      'No. It works with the phone you already have. You do not need a new app.',
   },
   {
     question: 'Is it secure?',
@@ -138,8 +138,9 @@ export const PACKAGE_SERVICES: ListedService[] = [
     anchor: '#pricing',
   },
   {
-    name: 'Lead to Booked Job',
-    description: 'A new inquiry becomes a time on the calendar. Capture the lead, reply, ask the right questions, then book and remind.',
+    name: 'Missed call',
+    description:
+      'A missed call becomes a text and an alert. The text asks what they need. The owner calls back.',
     serviceType: 'AI assistant for a small business',
   },
   {
@@ -165,7 +166,7 @@ export const PACKAGE_SERVICES: ListedService[] = [
 ]
 
 export const DEMO_VIDEOS = [
-  ['01-lead-to-booked-job', 'Lead to Booked Job'],
+  ['01-lead-to-booked-job', 'Missed call'],
   ['02-quote-to-cash', 'Estimate to payment'],
   ['03-job-closeout', 'Job Closeout'],
   ['04-back-office', 'Back Office'],

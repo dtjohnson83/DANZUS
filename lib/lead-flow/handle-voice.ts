@@ -1,5 +1,5 @@
 import { emptyLead } from '@/lib/lead-flow/lead'
-import { normalizePhone } from '@/lib/lead-flow/phone'
+import { normalizePhone, phonesEqual } from '@/lib/lead-flow/phone'
 import {
   dialOwnerTwiml,
   hangupOnly,
@@ -24,9 +24,12 @@ export type VoiceDeps = {
 /**
  * Inbound call: ring the owner's cell first.
  * The Dial action posts back here with DialCallStatus. The missed-call
- * greeting, voicemail, and text-back run only for no-answer, busy, or failed.
+ * greeting, voicemail, and text-back run for no-answer, busy, failed, and
+ * canceled (the caller hung up while the phone was still ringing).
  * The text goes out as soon as the call is missed. It does not wait for a voicemail.
- * An answered call (completed) gets a hangup and nothing else.
+ * An answered call or a finished voicemail (completed) gets a hangup and no text.
+ * Opted-out callers and the shop's own numbers are not texted. A repeat of the
+ * same CallSid does not send a second text.
  * Numbers that are not in the client registry get a silent hangup and no dial.
  */
 export async function handleVoiceRequest(request: Request, deps: VoiceDeps): Promise<Response> {
@@ -68,11 +71,19 @@ export async function handleVoiceRequest(request: Request, deps: VoiceDeps): Pro
 
   const greeting = missedCallTwiml(config, url)
   if (!from) return greeting
+  if (
+    phonesEqual(from, config.ownerPhone) ||
+    phonesEqual(from, config.forwardTo) ||
+    phonesEqual(from, config.twilioNumber)
+  ) {
+    return greeting
+  }
 
   const callSid = params.get('CallSid') || `call-${deps.now().toISOString()}`
   const messageId = `call:${callSid}`
   const now = deps.now().toISOString()
   const existing = await deps.store.get(config.id, from)
+  if (existing?.optedOut) return greeting
   const prior = existing?.messages.find((message) => message.id === messageId)
   if (prior?.delivery === 'sent') return greeting
 

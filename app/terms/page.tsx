@@ -42,10 +42,9 @@ export default function TermsPage() {
           <a href={CONTACT_PHONE_TEL} data-track="call_click" data-track-location="section">
             {CONTACT_PHONE_DISPLAY}
           </a>
-          , or enter your number on our contact form and check the SMS consent box, you agree to receive text messages
-          from DANZUS Holdings LLC. Messages cover missed-call replies, answers to your inquiry, appointment scheduling
-          and reminders, and customer care. Message frequency varies. Message and data rates may apply. Reply STOP to
-          opt out at any time; you will get one confirmation and no further messages. Reply HELP for help, or contact{' '}
+          , you may get a missed-call reply. If you enter your number on our contact form and check the SMS consent
+          box, we send at most one confirmation text about your request. Msg and data rates may apply. Reply STOP to
+          opt out at any time. You will get one confirmation and no further messages. Reply HELP for help, or contact{' '}
           <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a> or {CONTACT_PHONE_DISPLAY}. Carriers are not liable
           for delayed or undelivered messages. See our Privacy Policy at{' '}
           <a href="https://danzus.co/privacy">https://danzus.co/privacy</a>.

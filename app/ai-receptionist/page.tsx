@@ -20,7 +20,7 @@ import { SITE_URL } from '../site'
 const PATH = '/ai-receptionist'
 const TITLE = 'AI receptionist for small service businesses | DANZUS'
 const DESCRIPTION =
-  'DANZUS is an AI receptionist in the words owners search for. Today it is missed-call text-back: a text in about a minute, a few questions, and an alert to the owner. It does not pick up the phone and talk. 14 days free. No card needed. Then $99 a month if you say yes in writing.'
+  'DANZUS is an AI receptionist in the words owners search for. Today it is missed-call text-back: a text right after the missed call, a few questions, and an alert to the owner. It does not pick up the phone and talk. 14 days free. No card needed. Then $99 a month if you say yes in writing.'
 
 export const metadata: Metadata = {
   title: { absolute: TITLE },
@@ -59,7 +59,7 @@ const FAQS = [
   {
     question: 'Who is this for?',
     answer:
-      'Service businesses in the United States that live on the phone: trades, shops, and appointment businesses. It is not limited to one city.',
+      'Service businesses in the United States that live on the phone: trades and shops. It is not limited to one city.',
   },
   {
     question: 'Will the text say it is an assistant?',
@@ -98,13 +98,13 @@ export default function AiReceptionistPage() {
       <OfferHero
         kicker="AI receptionist"
         title="AI receptionist for the calls you miss."
-        lede="Owners look up an AI receptionist. Here is what DANZUS does today. When a service business in the US misses a call, we text that caller back in about a minute, in wording you approved, ask what they need, and alert you. It does not pick up the phone and talk. Your phone still rings first. Try it free for 14 days. No card needed."
+        lede="Owners look up an AI receptionist. Here is what DANZUS does today. When a service business in the US misses a call, we text that caller back right after the missed call, in wording you approved, ask what they need, and alert you. It does not pick up the phone and talk. Your phone still rings first. Try it free for 14 days. No card needed."
       />
       <TryIt />
       <HowItWorks
         steps={[
           'A customer calls your number. Your phone rings first, same as today.',
-          'If you miss it, they get a text from your business within about a minute. It uses wording you approved, and it asks what they need.',
+          'If you miss it, they get a text from your business right after the missed call. It uses wording you approved, and it asks what they need.',
           'You get an alert. You call back when you can. If they need a person right away, it is handed to you.',
         ]}
       />
@@ -125,7 +125,7 @@ export default function AiReceptionistPage() {
           This is missed-call text-back. It is not a live voice receptionist. Front Desk does not pick up the call and
           talk for you.
         </p>
-        <p>It does not book a time on a calendar. You get the missed-call text and an alert. You call back when you can.</p>
+        <p>You get the missed-call text and an alert. You call back when you can.</p>
         <p>It is not a website or a search plan. Those are still available if you want them later.</p>
       </Note>
       <Pilot />

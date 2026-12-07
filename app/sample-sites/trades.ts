@@ -78,7 +78,7 @@ export const TRADES: TradeDemo[] = [
     steps: [
       { title: 'You call', body: 'If we are on a job, the line does not ring out. A text goes back from the shop.' },
       { title: 'You say what broke', body: 'A leak, a heater, or a drain. A few sentences is enough to book the visit.' },
-      { title: 'A time is set', body: 'The visit is on the calendar. We text again before the truck rolls.' },
+      { title: 'You get the alert', body: 'We text back, ask what broke, and call you to set the visit.' },
     ],
     areas: [
       { city: 'Folsom', body: 'Homes and small shops. Same-day visits when the board still has a gap.' },
@@ -106,13 +106,13 @@ export const TRADES: TradeDemo[] = [
       },
       {
         q: 'How fast is the text?',
-        a: 'In this sample, the reply lands in about a minute. The thread on this page is written for the demo.',
+        a: 'In this sample, the reply lands right after the missed call. The thread on this page is written for the demo.',
       },
     ],
     trust: [
       { value: 'Licensed', label: 'And insured' },
       { value: '2009', label: 'Shop opened' },
-      { value: '1 min', label: 'Text back' },
+      { value: 'Text', label: 'Right after a miss' },
       { value: '3 towns', label: 'Folsom, Roseville, El Dorado Hills' },
     ],
     photos: photos('plumber'),
@@ -162,7 +162,7 @@ export const TRADES: TradeDemo[] = [
     steps: [
       { title: 'You call', body: 'If the tech is at a condenser, you still get a text from Comfort Peak.' },
       { title: 'You name the room', body: 'Upstairs hot, no heat, or a tune-up. That is enough to pick a window.' },
-      { title: 'We text when we are close', body: 'The time is on the calendar, and a reminder lands before the truck does.' },
+      { title: 'We text when we are close', body: 'We text back, then call before the truck rolls.' },
     ],
     areas: [
       { city: 'Folsom', body: 'Homes in Folsom. We text a time before anyone leaves the shop.' },
@@ -338,7 +338,7 @@ export const TRADES: TradeDemo[] = [
     ],
     reviews: [
       { quote: 'I called from the car and booked the trim by text.', name: 'Sample guest, Folsom' },
-      { quote: 'The reminder the day before saved the appointment.', name: 'Sample guest, Roseville' },
+      { quote: 'The reminder the day before meant I was ready.', name: 'Sample guest, Roseville' },
       { quote: 'Color started when they said it would.', name: 'Sample guest, El Dorado Hills' },
     ],
     messages: [
@@ -361,7 +361,7 @@ export const TRADES: TradeDemo[] = [
       },
     ],
     trust: [
-      { value: 'By appointment', label: 'Studio hours' },
+      { value: 'Weekdays', label: 'Studio hours' },
       { value: '2016', label: 'Studio opened' },
       { value: '1 text', label: 'Reply when the chair is full' },
       { value: '3 towns', label: 'Folsom, Roseville, El Dorado Hills' },

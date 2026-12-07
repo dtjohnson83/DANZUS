@@ -15,7 +15,7 @@ import {
   CONTACT_PHONE_TEL,
   SITE_URL,
 } from '../site'
-import { ALSO_AVAILABLE, FRONT_DESK_PRICE, PILOT_STEPS } from '@/lib/front-desk/terms'
+import { ALSO_AVAILABLE, DEMO_TRY, FRONT_DESK_PRICE, PILOT_STEPS } from '@/lib/front-desk/terms'
 import styles from './offer.module.css'
 
 const mailto = `mailto:${CONTACT_EMAIL}`
@@ -28,7 +28,7 @@ export function OfferShell({ children }: { children: ReactNode }) {
       </a>
       <SiteHeader solid>
         <div className={home.shell}>
-          <div className={home.headerInner}>
+          <div className={`${home.headerInner} ${styles.headerRow}`}>
             <Link className={home.brand} href="/" aria-label="DANZUS home">
               <img src="/danzus-mark.svg" alt="" width={28} height={28} />
               DANZUS
@@ -42,7 +42,7 @@ export function OfferShell({ children }: { children: ReactNode }) {
               data-track-label={`Call ${CONTACT_PHONE_DISPLAY}`}
               data-track-section="nav"
             >
-              Call {CONTACT_PHONE_DISPLAY}
+              Call <span className={styles.callNumber}>{CONTACT_PHONE_DISPLAY}</span>
             </a>
             <MobileNav home="/" />
           </div>
@@ -92,7 +92,7 @@ export function TryIt() {
         <a className={styles.phone} href={CONTACT_PHONE_TEL} data-track="call_click" data-track-location="try" data-track-section="offer">
           {CONTACT_PHONE_DISPLAY}
         </a>{' '}
-        and hang up. You will get the same kind of text your callers would get.
+        and hang up before anyone answers. You will get a text back. Voicemail does not send the text.
       </p>
     </section>
   )
@@ -188,8 +188,8 @@ export function RequestCall({ page, section }: { page: string; section: string }
         <a className={styles.phone} href={CONTACT_PHONE_SMS} data-track="text_click" data-track-location="request" data-track-section={section}>
           text
         </a>{' '}
-        <span className={styles.phone}>{CONTACT_PHONE_DISPLAY}</span>, or email <a href={mailto}>{CONTACT_EMAIL}</a>. To
-        see a text-back first, call that number and hang up.
+        <span className={styles.phone}>{CONTACT_PHONE_DISPLAY}</span>, or email <a href={mailto}>{CONTACT_EMAIL}</a>.{' '}
+        {DEMO_TRY}
       </p>
       <SmsDisclosure />
     </section>

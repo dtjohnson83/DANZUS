@@ -75,7 +75,7 @@ describe('search metadata', () => {
     const growth = graph.find((node) => node['@type'] === 'Service' && node.name === 'DANZUS Growth')
     expect(growth?.offers).toMatchObject({ price: '299', unitText: 'MONTH', priceCurrency: 'USD' })
     expect(growth?.offers.description).toContain('$750')
-    const lead = graph.find((node) => node['@type'] === 'Service' && node.name === 'Lead to Booked Job')
+    const lead = graph.find((node) => node['@type'] === 'Service' && node.name === 'Missed call')
     expect(lead?.offers).toBeUndefined()
     const published = JSON.stringify(graph)
     const homePage = graph.find((node) => node['@type'] === 'WebPage')

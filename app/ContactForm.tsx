@@ -10,6 +10,7 @@ import {
   messageForCode,
   type Workflow,
 } from '@/lib/call-request/copy'
+import { DEMO_TRY } from '@/lib/front-desk/terms'
 import styles from './home.module.css'
 
 export function ContactForm({
@@ -75,9 +76,9 @@ export function ContactForm({
           <div className={styles.consent}>
             <input id="sms-consent" name="smsConsent" type="checkbox" value="yes" />
             <label htmlFor="sms-consent">
-              I agree to receive text messages from DANZUS Holdings LLC about my inquiry, scheduling, and reminders.
-              Message frequency varies. Msg &amp; data rates may apply. Reply STOP to opt out, HELP for help. Consent
-              is not a condition of purchase. <Link href="/privacy">Privacy</Link>
+              I agree to receive at most one confirmation text from DANZUS Holdings LLC about this request. Msg and
+              data rates may apply. Reply STOP to opt out. Consent is not a condition of purchase.{' '}
+              <Link href="/privacy">Privacy</Link>
               {' · '}
               <Link href="/terms">Terms</Link>
             </label>
@@ -133,6 +134,7 @@ export function ContactForm({
         ) : (
           <p className={styles.formHint}>{CALL_REQUEST_HINT}</p>
         )}
+        <p className={styles.formHint}>{DEMO_TRY}</p>
       </div>
     </form>
   )

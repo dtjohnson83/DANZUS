@@ -29,6 +29,10 @@ export const PILOT_STEPS = [
   'Near the end, Dan walks you through what happened. If you want to keep it, you say yes in writing (email is fine) and it becomes $99 a month. If you say no, we turn it off. It does not become a paid plan on its own.',
 ] as const
 
+/** Honest demo. A hang-up after voicemail starts does not send the text. */
+export const DEMO_TRY =
+  'Call (916) 404-6129 and hang up before anyone answers. You will get a text back. Voicemail does not send the text.'
+
 export const FRONT_DESK_PATHS = {
   plumber: '/front-desk',
   receptionist: '/ai-receptionist',

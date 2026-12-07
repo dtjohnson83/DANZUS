@@ -21,17 +21,16 @@ Website: https://danzus.co
 
 ## What the assistant does
 
-- Missed-call text-back within 60 seconds.
+- Missed-call text-back right after the missed call. The text asks what they need, and the owner gets an alert and calls back.
 - Replies to website and Facebook leads.
 - Quote follow-up.
-- Booking and reminders.
 - Google review requests after a finished job.
 - Sort your email, invoice nudges, and a weekly summary.
 - Answers to hours, service area, and which jobs the shop takes.
 
-Most of it is ready to go, and the rest is written for your shop. It connects
-to the calendar, QuickBooks, your customer list, or the texts the shop
-already uses. The owner reads the replies. A person signs off on anything risky
+Most of it is ready to go, and the rest is written for your shop. Front Desk
+texts the missed caller, asks what they need, and alerts the owner, who calls
+back. The owner reads the replies. A person signs off on anything risky
 before it reaches a customer. Each month DANZUS reads what went out and fixes
 what sounds off. Missed-call text-back has no setup fee.
 
@@ -58,10 +57,10 @@ and small edits stay on the monthly plan.
 These describe the work. They are not a separate price list. The prices are
 the menu above.
 
-### Lead to Booked Job
+### Missed call
 
-A new inquiry becomes a time on the calendar: capture the lead, instant reply,
-ask the right questions, book, and remind.
+A missed call becomes a text and an alert. The text asks what they need. The
+owner calls back.
 
 ### Estimate to payment
 
@@ -113,9 +112,8 @@ Those monthly charges renew each month at the same price until the customer canc
 
 DANZUS Text Messaging Program. When you call or text (916) 404-6129, or enter
 your number on the contact form and check the SMS consent box, you agree to
-receive text messages from DANZUS Holdings LLC. Messages cover missed-call
-replies, answers to your inquiry, appointment scheduling and reminders, and
-customer care. Message frequency varies. Message and data rates may apply.
+receive a missed-call reply. If you check the box on the contact form, we send
+at most one confirmation text about your request. Msg and data rates may apply.
 Reply STOP to opt out at any time. Reply HELP for help, or contact
 dan@danzus.co or (916) 404-6129. Consent is not a condition of purchase.
 Carriers are not liable for delayed or undelivered messages. Privacy:

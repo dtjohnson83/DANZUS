@@ -87,15 +87,15 @@ export default function HvacAnsweringPage() {
       <HowItWorks
         steps={[
           'A customer calls your shop. Your phone rings first, including after hours.',
-          'If you miss it, they get a text from your shop within about a minute, in wording you approved.',
+          'If you miss it, they get a text from your shop right after the missed call, in wording you approved.',
           'You get an alert with what they need. You call back when you can.',
         ]}
       />
       <Note id="limits" title="What you are getting">
         <p>
           This is the same Front Desk missed-call text, written the way HVAC owners still search: an answering
-          service. It covers the call you could not take. It is not a person sitting on the line, and it does not book
-          a time on a calendar.
+          service. It covers the call you could not take. It is not a person sitting on the line. You get the text and
+          an alert, and you call back.
         </p>
         <p>
           The same offer for plumbers is on the <Link href="/front-desk">Front Desk page</Link>. A national write-up is

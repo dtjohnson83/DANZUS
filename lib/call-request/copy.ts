@@ -8,7 +8,7 @@ export const WORKFLOWS = [
   'DANZUS Growth',
   'Website or Facebook lead response',
   'Quote follow-up',
-  'Booking and reminders',
+  'A follow-up text you approve',
   'Google review requests',
   'Invoices, payment reminders, or sorting your email',
   'FAQ chat',

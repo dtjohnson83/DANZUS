@@ -5,7 +5,7 @@
 .main {
   width: min(720px, calc(100% - 40px));
   margin: 0 auto;
-  padding: 156px 0 72px;
+  padding: 96px 0 72px;
 }
 
 .hero {
@@ -128,6 +128,14 @@
   padding: 0 10px;
 }
 
+.headerRow {
+  flex-wrap: nowrap;
+}
+
+.callNumber {
+  white-space: nowrap;
+}
+
 @media (max-width: 420px) {
   .navCall {
     font-size: 0.7rem;
@@ -136,9 +144,20 @@
   }
 }
 
+@media (max-width: 360px) {
+  .callNumber {
+    display: none;
+  }
+
+  .navCall {
+    font-size: 0.75rem;
+    padding: 0 10px;
+  }
+}
+
 @media (min-width: 768px) {
   .main {
     width: min(760px, calc(100% - 80px));
-    padding-top: 128px;
+    padding-top: 88px;
   }
 }

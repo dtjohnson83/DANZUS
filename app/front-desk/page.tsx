@@ -113,7 +113,7 @@ export default function FrontDeskPage() {
       <HowItWorks
         steps={[
           'A customer calls your number. Your phone rings first, same as today.',
-          'If you miss it, they get a text from your shop within about a minute. It uses wording you approved, and it asks what they need.',
+          'If you miss it, they get a text from your shop right after the missed call. It uses wording you approved, and it asks what they need.',
           'You get an alert. You call back when you can. If they need a person right away, it is handed to you.',
         ]}
       />
@@ -132,10 +132,7 @@ export default function FrontDeskPage() {
       />
       <Note id="limits" title="What this does not do">
         <p>Front Desk does not pick up the live call and talk for you. Your phone still rings first.</p>
-        <p>
-          It does not book a time on a calendar. You get the missed-call text, and an alert on your phone. You call
-          back when you can.
-        </p>
+        <p>You get the missed-call text, and an alert on your phone. You call back when you can.</p>
         <p>It is not a website or a search plan. Those are still available if you want them later.</p>
       </Note>
       <Pilot />
