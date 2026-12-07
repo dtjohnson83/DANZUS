@@ -15,6 +15,7 @@ import {
   MAILING_ADDRESS_LINE,
   SITE_URL,
 } from '../site'
+import { TEXT_BACK_TERMS } from '@/lib/front-desk/terms'
 import { AI_HELP_DESCRIPTION, AI_HELP_FAQS, AI_HELP_PATH, AI_HELP_TITLE, aiHelpPageJsonLd } from '@/lib/site-schema'
 import styles from './ai-help.module.css'
 
@@ -56,8 +57,7 @@ const OFFERS = [
     id: 'text-back',
     title: 'Missed-call text-back',
     body: 'A text goes back when a call is missed. It uses your shop voice, on the phone the customer already has.',
-    price:
-      '$99 a month after a free 30-day pilot. No setup fee. Month to month. That is the founding client price.',
+    price: TEXT_BACK_TERMS,
     groupId: 'textback-pricing',
   },
   {

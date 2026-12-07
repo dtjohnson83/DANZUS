@@ -6,8 +6,11 @@ built so the next step is a call or a lead, and Google and AI search so Google
 and ChatGPT can describe the shop. DANZUS Holdings LLC is in Folsom,
 California. Dan Johnson lives and works from Folsom. Mail goes to 2108 N St #18348, Sacramento, CA 95816. That is a mailing address, not a shop to visit.
 Missed-call
-text-back is $99 a month after a free 30-day pilot, with no setup fee, month
-to month. That is the founding client price. A website is $1,500 one time,
+text-back is $99 a month after a free 14-day pilot. No card needed. No setup fee.
+Month to month. The 14 days start when customer texts can go out. It does not
+become a paid plan unless you say yes in writing. That is the founding client
+price. After 3 to 5 happy founding clients, new shops pay $149 a month.
+Founding clients who start at $99 keep $99. A website is $1,500 one time,
 plus $49 a month for hosting and small edits. Google and AI search is $199 a
 month. DANZUS Growth is $299 a month.
 
@@ -90,7 +93,7 @@ Narrated demos, about 75 seconds, with burned-in captions:
 
 ## Prices
 
-- Missed-call text-back: $99 a month after a free 30-day pilot. No setup fee. Month to month. Founding client price.
+- Missed-call text-back: $99 a month after a free 14-day pilot. No card needed. No setup fee. Month to month. The 14 days start when customer texts can go out. It does not become a paid plan unless you say yes in writing. Founding client price. After 3 to 5 happy founding clients, new shops pay $149 a month. Founding clients who start at $99 keep $99.
 - Website: $1,500 one time, plus $49 a month for hosting and small edits. Paid 50% up front and 50% at launch. The client keeps the site.
 - Google and AI search: $199 a month.
 - DANZUS Growth: $299 a month for missed-call text-back, Google and AI search, and hosting. With a 6-month commitment, the website is $750. If you cancel before month 6, the website is $1,500 and we bill the other $750.
@@ -99,7 +102,7 @@ Those monthly charges renew each month at the same price until the customer canc
 
 ## Questions
 
-- What does it cost? Missed-call text-back is $99 a month after a free 30-day pilot, with no setup fee, month to month. That is the founding client price. A website is $1,500 one time, plus $49 a month for hosting and small edits, paid 50% up front and 50% at launch. The client keeps the site. Google and AI search is $199 a month. DANZUS Growth is $299 a month for text-back, Google and AI search, and hosting. With a 6-month commitment, the website is $750. If you cancel before month 6, the website is $1,500 and we bill the other $750.
+- What does it cost? Missed-call text-back is $99 a month after a free 14-day pilot. No card needed. No setup fee. Month to month. The 14 days start when customer texts can go out. It does not become a paid plan unless you say yes in writing. That is the founding client price. After 3 to 5 happy founding clients, new shops pay $149 a month. Founding clients who start at $99 keep $99. A website is $1,500 one time, plus $49 a month for hosting and small edits, paid 50% up front and 50% at launch. The client keeps the site. Google and AI search is $199 a month. DANZUS Growth is $299 a month for text-back, Google and AI search, and hosting. With a 6-month commitment, the website is $750. If you cancel before month 6, the website is $1,500 and we bill the other $750.
 - How long does setup take? The free call picks the first job. Most of it is ready to go, and the rest is written for your shop. Then it is connected to tools the shop already uses. Missed-call text-back has no setup fee.
 - Do I need new software? No.
 - Is it secure? A person signs off on anything risky before it goes out. Mobile phone numbers and SMS opt-in data and consent are not shared with any third parties or affiliates. https://danzus.co/privacy
@@ -121,6 +124,10 @@ https://danzus.co/privacy Terms: https://danzus.co/terms
 ## Pages
 
 - https://danzus.co/
+- https://danzus.co/front-desk
+- https://danzus.co/ai-receptionist
+- https://danzus.co/hvac-answering-service
+- https://danzus.co/plumber-answering-service
 - https://danzus.co/small-business-ai-help
 - https://danzus.co/ai-search
 - https://danzus.co/get-listed-in-chatgpt

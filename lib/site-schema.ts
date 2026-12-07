@@ -4,19 +4,20 @@ import {
   LINKEDIN_URL,
   SITE_URL,
 } from '@/app/site'
+import { TEXT_BACK_TERMS } from '@/lib/front-desk/terms'
 
 export const HOME_TITLE =
   'AI help for small businesses in Sacramento, Folsom, Roseville, and El Dorado Hills | DANZUS'
 
 export const HOME_DESCRIPTION =
-  'DANZUS provides AI help for small businesses in Sacramento, Folsom, Roseville, and El Dorado Hills. Dan Johnson in Folsom sets up missed-call text-back, websites, and Google and AI search. Missed-call text-back is $99 a month after a free 30-day pilot. A website is $1,500 plus $49 a month. Google and AI search is $199 a month. DANZUS Growth is $299 a month. With a 6-month commitment, the website is $750. If you cancel before month 6, the website is $1,500 and we bill the other $750.'
+  `DANZUS provides AI help for small businesses in Sacramento, Folsom, Roseville, and El Dorado Hills. Dan Johnson in Folsom sets up missed-call text-back, websites, and Google and AI search. ${TEXT_BACK_TERMS} A website is $1,500 plus $49 a month. Google and AI search is $199 a month. DANZUS Growth is $299 a month. With a 6-month commitment, the website is $750. If you cancel before month 6, the website is $1,500 and we bill the other $750.`
 
 export const AI_HELP_PATH = '/small-business-ai-help'
 
 export const AI_HELP_TITLE = 'AI help for small businesses in Sacramento and Folsom | DANZUS'
 
 export const AI_HELP_DESCRIPTION =
-  'DANZUS provides small business AI help in Sacramento, Folsom, Roseville, and El Dorado Hills. Missed-call text-back is $99 a month after a free 30-day pilot. A website is $1,500 plus $49 a month. Google and AI search is $199 a month. DANZUS Growth is $299 a month. With a 6-month commitment, the website is $750. If you cancel before month 6, the website is $1,500 and we bill the other $750. Call or text (916) 404-6129.'
+  `DANZUS provides small business AI help in Sacramento, Folsom, Roseville, and El Dorado Hills. ${TEXT_BACK_TERMS} A website is $1,500 plus $49 a month. Google and AI search is $199 a month. DANZUS Growth is $299 a month. With a 6-month commitment, the website is $750. If you cancel before month 6, the website is $1,500 and we bill the other $750. Call or text (916) 404-6129.`
 
 const DEMO_BASE = 'https://ic048emi0kpty2jd.public.blob.vercel-storage.com/demos'
 
@@ -26,7 +27,7 @@ export const FAQS = [
   {
     question: 'What does it cost?',
     answer:
-      'Missed-call text-back is $99 a month after a free 30-day pilot. There is no setup fee, and it is month to month. That is the founding client price. A website is $1,500 one time, plus $49 a month for hosting and small edits. You pay 50% up front and 50% at launch, and you keep the site. Google and AI search is $199 a month. DANZUS Growth is $299 a month and includes missed-call text-back, Google and AI search, and hosting. With a 6-month commitment, the website is $750. If you cancel before month 6, the website is $1,500 and we bill the other $750. Those monthly charges renew each month at the same price until you cancel. Cancel online at https://danzus.co/cancel, email dan@danzus.co, or call (916) 404-6129.',
+      `${TEXT_BACK_TERMS} A website is $1,500 one time, plus $49 a month for hosting and small edits. You pay 50% up front and 50% at launch, and you keep the site. Google and AI search is $199 a month. DANZUS Growth is $299 a month and includes missed-call text-back, Google and AI search, and hosting. With a 6-month commitment, the website is $750. If you cancel before month 6, the website is $1,500 and we bill the other $750. Those monthly charges renew each month at the same price until you cancel. Cancel online at https://danzus.co/cancel, email dan@danzus.co, or call (916) 404-6129.`,
   },
   {
     question: 'How long does setup take?',
@@ -69,7 +70,7 @@ export const AI_HELP_FAQS = [
   {
     question: 'What is that help?',
     answer:
-      'Missed-call text-back sends a text when a call is missed. A website is built so the next step is a call or a lead. Google and AI search helps Google and ChatGPT describe the shop. Missed-call text-back is $99 a month after a free 30-day pilot, with no setup fee, month to month. That is the founding client price. A website is $1,500 one time, plus $49 a month for hosting and small edits. You pay 50% up front and 50% at launch, and you keep the site. Google and AI search is $199 a month. DANZUS Growth is $299 a month for text-back, Google and AI search, and hosting. With a 6-month commitment, the website is $750. If you cancel before month 6, the website is $1,500 and we bill the other $750.',
+      `Missed-call text-back sends a text when a call is missed. A website is built so the next step is a call or a lead. Google and AI search helps Google and ChatGPT describe the shop. ${TEXT_BACK_TERMS} A website is $1,500 one time, plus $49 a month for hosting and small edits. You pay 50% up front and 50% at launch, and you keep the site. Google and AI search is $199 a month. DANZUS Growth is $299 a month for text-back, Google and AI search, and hosting. With a 6-month commitment, the website is $750. If you cancel before month 6, the website is $1,500 and we bill the other $750.`,
   },
   {
     question: 'Which towns do you cover?',
@@ -97,11 +98,11 @@ export const PACKAGE_SERVICES: ListedService[] = [
   {
     name: 'Missed-call text-back',
     description:
-      'When a call is missed, a text goes back in the shop voice. Free 30-day pilot, then $99 a month. No setup fee. Month to month. Founding client price.',
+      `When a call is missed, a text goes back in the shop voice. ${TEXT_BACK_TERMS}`,
     price: '99',
     unitText: 'MONTH',
     offerNote:
-      '$99 a month after a free 30-day pilot. No setup fee. Month to month. It renews each month until you cancel. Founding client price.',
+      `${TEXT_BACK_TERMS} It renews each month at $99 until you cancel.`,
     serviceType: 'Missed-call text-back',
     anchor: '#pricing',
   },

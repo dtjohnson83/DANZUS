@@ -506,13 +506,14 @@ describe('SMS webhook', () => {
     expect(firmXml).toContain('$199')
     expect(firmXml).toContain('$299')
     expect(firmXml).toContain('$750')
-    expect(firmXml).toContain('30-day pilot')
+    expect(firmXml).toContain('14-day pilot')
+    expect(firmXml).not.toContain('30-day pilot')
     expect(firmXml).not.toMatch(/GoHighLevel|App Orchid|DimeVision/i)
 
     const menu = vi.fn<Qualify>(async () =>
       blankTurn({
         reply:
-          'Missed-call text-back is $99 a month after a free 30-day pilot. A website is $1,500 plus $49 a month. Google and AI search is $199 a month. The bundle is $299 a month, and the website is $750 with a 6-month commitment.',
+          'Missed-call text-back is $99 a month after a free 14-day pilot. A website is $1,500 plus $49 a month. Google and AI search is $199 a month. The bundle is $299 a month, and the website is $750 with a 6-month commitment.',
       }),
     )
     const menuResponse = await handleSmsRequest(

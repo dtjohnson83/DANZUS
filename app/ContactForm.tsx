@@ -2,10 +2,25 @@
 
 import Link from 'next/link'
 import { FormEvent, useRef, useState } from 'react'
-import { CALL_REQUEST_HINT, CALL_REQUEST_PAGE, CALL_REQUEST_SUCCESS, WORKFLOWS, messageForCode } from '@/lib/call-request/copy'
+import {
+  CALL_REQUEST_HINT,
+  CALL_REQUEST_PAGE,
+  CALL_REQUEST_SUCCESS,
+  WORKFLOWS,
+  messageForCode,
+  type Workflow,
+} from '@/lib/call-request/copy'
 import styles from './home.module.css'
 
-export function ContactForm() {
+export function ContactForm({
+  defaultWorkflow = '',
+  section = 'about',
+  page = CALL_REQUEST_PAGE,
+}: {
+  defaultWorkflow?: Workflow | ''
+  section?: string
+  page?: string
+}) {
   const [pending, setPending] = useState(false)
   const [state, setState] = useState<{ ok: true } | { ok: false; message: string } | null>(null)
   const pendingRef = useRef(false)
@@ -71,7 +86,7 @@ export function ContactForm() {
       </div>
       <label className={styles.field}>
         What should we start with?
-        <select name="workflow" required defaultValue="">
+        <select name="workflow" required defaultValue={defaultWorkflow}>
           <option value="" disabled>
             Choose one
           </option>
@@ -95,14 +110,14 @@ export function ContactForm() {
           <input name="companyWebsite" type="text" tabIndex={-1} autoComplete="off" defaultValue="" />
         </label>
       </div>
-      <input type="hidden" name="page" value={CALL_REQUEST_PAGE} />
+      <input type="hidden" name="page" value={page} />
       <button
         className={styles.primary}
         type="submit"
         disabled={pending || state?.ok === true}
         data-track="cta_click"
         data-track-label="Request a call back"
-        data-track-section="about"
+        data-track-section={section}
       >
         {pending ? 'Sending your request...' : state?.ok ? 'Request sent' : 'Request a call back'}
       </button>

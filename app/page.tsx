@@ -23,6 +23,7 @@ import {
   PORTRAIT_SRC,
   SITE_URL,
 } from './site'
+import { TEXT_BACK_TERMS } from '@/lib/front-desk/terms'
 import { FAQS, HOME_DESCRIPTION, HOME_TITLE, siteJsonLd } from '@/lib/site-schema'
 import { HERO_LOOP } from './hero-loop'
 
@@ -147,9 +148,9 @@ const TIERS: Array<{
     name: 'Missed-call text-back',
     who: 'Founding client price. Month to month.',
     price: '$99/mo',
-    setup: 'Free 30-day pilot. No setup fee.',
+    setup: 'Free 14-day pilot. No card needed. No setup fee.',
     renewal: 'Renews monthly at $99 until you cancel. Cancel any time online, by email, or by phone.',
-    body: 'A text goes back when you miss a call.',
+    body: 'A text goes back when you miss a call. It does not become a paid plan unless you say yes in writing. After 3 to 5 happy founding clients, new shops pay $149 a month. Founding clients who start at $99 keep $99.',
     groupId: 'textback-pricing',
   },
   {
@@ -313,9 +314,13 @@ export default function Home() {
           <Reveal>
             <p className={styles.label}>Packages</p>
             <h2 id="packages-title">One shop. A few jobs.</h2>
-            <p className={styles.line}>
-              Missed-call text-back is $99 a month after a free 30-day pilot. No setup fee. Month to month. That is
-              the founding client price.
+            <p className={styles.line}>A text goes back when you miss a call. 14 days free. No card.</p>
+            <p className={styles.priceNote}>{TEXT_BACK_TERMS}</p>
+            <p className={styles.priceNote}>
+              <Link href="/front-desk">Front Desk for plumbers</Link> is this text-back. The same offer is also written
+              as an <Link href="/ai-receptionist">AI receptionist</Link> for service businesses in the US, and as an
+              answering service for <Link href="/hvac-answering-service">HVAC</Link> and{' '}
+              <Link href="/plumber-answering-service">plumbers</Link>.
             </p>
             <CheckoutGroup {...payGroup('textback-services')} />
             <div className={styles.packages}>

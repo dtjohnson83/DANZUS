@@ -36,6 +36,41 @@ export function SiteFooter() {
             </a>
           </li>
           <li>
+            <Link href="/front-desk" data-track="nav_click" data-track-label="Front Desk" data-track-location="footer">
+              Front Desk for plumbers
+            </Link>
+          </li>
+          <li>
+            <Link
+              href="/ai-receptionist"
+              data-track="nav_click"
+              data-track-label="AI receptionist"
+              data-track-location="footer"
+            >
+              AI receptionist
+            </Link>
+          </li>
+          <li>
+            <Link
+              href="/hvac-answering-service"
+              data-track="nav_click"
+              data-track-label="HVAC answering service"
+              data-track-location="footer"
+            >
+              HVAC answering service
+            </Link>
+          </li>
+          <li>
+            <Link
+              href="/plumber-answering-service"
+              data-track="nav_click"
+              data-track-label="Plumber answering service"
+              data-track-location="footer"
+            >
+              Plumber answering service
+            </Link>
+          </li>
+          <li>
             <Link
               href="/small-business-ai-help"
               data-track="nav_click"
