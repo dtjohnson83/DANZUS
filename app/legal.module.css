@@ -54,3 +54,18 @@
   text-decoration: underline;
   text-underline-offset: 3px;
 }
+
+.main p.notice,
+.main p.problem {
+  font-size: 1.35rem;
+  font-weight: 650;
+  line-height: 1.4;
+}
+
+.main p.notice {
+  color: var(--paper);
+}
+
+.main p.problem {
+  color: #f0d7b0;
+}

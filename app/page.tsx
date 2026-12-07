@@ -464,7 +464,7 @@ export default function Home() {
                   Call or text Dan
                   <span aria-hidden="true">→</span>
                 </a>
-                <p className={styles.line}>Or send a note. A number on the form is optional.</p>
+                <p className={styles.line}>Or request a call back. Dan will call you within one business day.</p>
                 <p className={styles.priceNote}>
                   Monthly plans renew each month until you cancel: $99, $49, $199, or $299, as listed above. Cancel
                   online at <Link href="/cancel">danzus.co/cancel</Link>.

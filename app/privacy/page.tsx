@@ -35,7 +35,9 @@ export default function PrivacyPage() {
       <p>
         If you call or text {CONTACT_PHONE_DISPLAY}, we keep that phone number, the fact that you opted in by
         calling or texting, and the messages we need in order to reply. If you use the contact form, we also keep
-        your name, email, and what you wrote. If you run the free AI search check, we keep the business name,
+        your name, business, email, phone, and what you wrote, along with the time you sent it and the page address
+        it came from. If you check the box to receive text messages, we may send you one short confirmation. If you
+        run the free AI search check, we keep the business name,
         website, city and trade, email, and whether you asked for a follow-up email, and we send the report to that
         email.
       </p>

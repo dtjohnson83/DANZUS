@@ -1,6 +1,6 @@
 import { readFileSync } from 'node:fs'
 import { describe, expect, it } from 'vitest'
-import { contactLeadBody } from '@/app/ContactForm'
+import { contactLeadBody } from '@/lib/call-request/note'
 import { demoClient } from '@/config/clients/demo'
 import { SMS_HELP_REPLY } from '@/lib/lead-flow/handle-sms'
 
