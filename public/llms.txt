@@ -28,6 +28,9 @@ Sacramento, Folsom, Roseville, El Dorado Hills, and nearby.
 - Missed-call text-back: a text goes back when a call is missed. $99 a month after a free 14-day pilot. No card needed. No setup fee. Month to month. The 14 days start when customer texts can go out. It does not become a paid plan unless you say yes in writing. Founding client price. After 3 to 5 happy founding clients, new shops pay $149 a month. Founding clients who start at $99 keep $99.
 - Website: a custom site for one local business, fast on a phone, built so the next step is a call or a lead. $1,500 one time, plus $49 a month for hosting and small edits. Paid 50% up front and 50% at launch. The client keeps the site.
 - Google and AI search: Your Google listing, the towns you serve, pages Google and ChatGPT can read, and a ChatGPT business profile claimed and kept up to date where ChatGPT supports your type of business. $199 a month.
+- Free AI visibility audit: a one-page report for a shop anywhere in the US. It shows where you show up when customers ask ChatGPT or Google, who gets named instead, and the simple fixes. Free. https://danzus.co/ai-visibility-audit
+- Are you in ChatGPT report: a one-time $199 report for ChatGPT SEO, answer engine optimization, and generative engine optimization. If you start Google and AI search at $199 a month, this $199 is credited. That covers the first month of the plan. https://danzus.co/are-you-in-chatgpt
+- Google Business Profile tune-up: one time and remote, for a shop anywhere in the US. $99 is a written fix list from the public listing, with no login. $199 updates categories, description, services, photos the owner sends, hours, and Q&A, plus a short weekly to-do list. The owner grants manager access and can revoke it. DANZUS never asks for the Google password. No review gating, no fake reviews, and no paid review schemes. People still search for this as Google My Business. https://danzus.co/google-business-profile-tune-up
 - DANZUS Growth: missed-call text-back, Google and AI search, and hosting. $299 a month. With a 6-month commitment, the website is $750. If you cancel before month 6, the website is $1,500 and we bill the other $750.
 - Missed call: a missed call becomes a text and an alert. The text asks what they need. The owner calls back.
 - Estimate to payment: an estimate becomes money in the account.
@@ -66,6 +69,9 @@ Those monthly charges renew each month at the same price until the customer canc
 - [AI help for small businesses](https://danzus.co/small-business-ai-help): what DANZUS does for a local shop, the towns covered, the prices, and how to start.
 - [AI search](https://danzus.co/ai-search): plain-English explainer and a free site check. The score uses only signals the check measured.
 - [How to get listed in ChatGPT](https://danzus.co/get-listed-in-chatgpt): a step-by-step guide for claiming a ChatGPT business profile where that is supported, what to do if it is not yet, and how DANZUS can help.
+- [Free AI visibility audit](https://danzus.co/ai-visibility-audit): a free one-page report for a shop anywhere in the US.
+- [Are you in ChatGPT](https://danzus.co/are-you-in-chatgpt): the $199 report. The fee is credited if you start Google and AI search at $199 a month.
+- [Google Business Profile tune-up](https://danzus.co/google-business-profile-tune-up): $99 public-listing audit or $199 done-for-you tune-up. Remote, anywhere in the US.
 - [Privacy](https://danzus.co/privacy): mobile phone numbers and SMS opt-in data and consent are not shared with any third parties or affiliates.
 - [Terms](https://danzus.co/terms): SMS terms, monthly renewal terms, and a copyright notice.
 - [Cancel](https://danzus.co/cancel): how to cancel a monthly plan online.

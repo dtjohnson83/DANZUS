@@ -56,15 +56,27 @@ export function OfferShell({ children }: { children: ReactNode }) {
   )
 }
 
-export function OfferHero({ kicker, title, lede }: { kicker: string; title: string; lede: string }) {
+export function OfferHero({
+  kicker,
+  title,
+  lede,
+  primaryHref = '#request',
+  primaryLabel = 'Request a call back',
+}: {
+  kicker: string
+  title: string
+  lede: string
+  primaryHref?: string
+  primaryLabel?: string
+}) {
   return (
     <header className={styles.hero}>
       <p className={styles.kicker}>{kicker}</p>
       <h1>{title}</h1>
       <p className={styles.lede}>{lede}</p>
       <p className={styles.contacts}>
-        <a href="#request" data-track="cta_click" data-track-label="Request a call back" data-track-section="offer">
-          Request a call back
+        <a href={primaryHref} data-track="cta_click" data-track-label={primaryLabel} data-track-section="offer">
+          {primaryLabel}
         </a>
         <a className={styles.phone} href={CONTACT_PHONE_TEL} data-track="call_click" data-track-location="hero" data-track-section="offer">
           Call {CONTACT_PHONE_DISPLAY}
@@ -270,6 +282,20 @@ export function OfferLinks() {
       <Link href="/hvac-answering-service">HVAC answering service</Link>
       {' · '}
       <Link href="/plumber-answering-service">Plumber answering service</Link>
+    </p>
+  )
+}
+
+export function SearchOfferLinks() {
+  return (
+    <p className={styles.fine}>
+      <Link href="/ai-visibility-audit">Free AI visibility audit</Link>
+      {' · '}
+      <Link href="/are-you-in-chatgpt">Are you in ChatGPT report</Link>
+      {' · '}
+      <Link href="/google-business-profile-tune-up">Google Business Profile tune-up</Link>
+      {' · '}
+      <Link href="/ai-search">AI search</Link>
     </p>
   )
 }

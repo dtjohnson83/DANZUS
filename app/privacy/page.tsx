@@ -40,7 +40,10 @@ export default function PrivacyPage() {
         Reply STOP to opt out. If you
         run the free AI search check, we keep the business name,
         website, city and trade, email, and whether you asked for a follow-up email, and we send the report to that
-        email.
+        email. If you request a free AI visibility audit, the $199 report, or a Google Business Profile tune-up, we
+        keep your name, business, website, city and state, trade, email, the request type, and any phone number or
+        customer questions you chose to add. We also keep the time and the page address. That form does not send a
+        text.
       </p>
       <section id="sms">
         <h2>Text messaging (SMS)</h2>

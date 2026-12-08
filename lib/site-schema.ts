@@ -94,6 +94,46 @@ type ListedService = {
   anchor?: string
 }
 
+/** One-time national offers. They are not part of the Sacramento monthly menu. */
+export const NATIONAL_OFFERS: ListedService[] = [
+  {
+    name: 'Free AI visibility audit',
+    description:
+      'A free one-page report for a shop anywhere in the United States. It shows where the business shows up when customers ask ChatGPT or Google, who gets named instead, and the simple fixes.',
+    serviceType: 'AI visibility audit',
+    anchor: '/ai-visibility-audit',
+  },
+  {
+    name: 'Are you in ChatGPT report',
+    description:
+      'A one-time $199 report for ChatGPT SEO, answer engine optimization, and generative engine optimization. If you start Google and AI search at $199 a month, this $199 is credited. That covers the first month of the plan.',
+    price: '199',
+    offerNote:
+      'One-time $199 report. If you start Google and AI search at $199 a month, this $199 is credited. That covers the first month of the plan.',
+    serviceType: 'ChatGPT SEO report',
+    anchor: '/are-you-in-chatgpt',
+  },
+  {
+    name: 'Google Business Profile audit',
+    description:
+      'A one-time $99 written fix list from the public Google Business Profile. No login. People still search for this as Google My Business. Remote, for a shop anywhere in the United States.',
+    price: '99',
+    offerNote: 'One-time $99 written fix list from the public listing. No login.',
+    serviceType: 'Google Business Profile audit',
+    anchor: '/google-business-profile-tune-up',
+  },
+  {
+    name: 'Google Business Profile tune-up',
+    description:
+      'A one-time $199 tune-up: categories, description, services, photos the owner sends, hours, and Q&A, plus a short weekly to-do list. The owner grants manager access and can revoke it. DANZUS never asks for the Google password. No review gating, no fake reviews, and no paid review schemes.',
+    price: '199',
+    offerNote:
+      'One-time $199 tune-up. Manager access that the owner can revoke. No review gating, no fake reviews, and no paid review schemes.',
+    serviceType: 'Google Business Profile tune-up',
+    anchor: '/google-business-profile-tune-up',
+  },
+]
+
 export const PACKAGE_SERVICES: ListedService[] = [
   {
     name: 'Missed-call text-back',
@@ -252,6 +292,14 @@ function namedServices(names: readonly string[]) {
   })
 }
 
+function nationalServiceNode(service: ListedService) {
+  return {
+    ...serviceNode(service),
+    areaServed: { '@type': 'Country', name: 'United States' },
+    url: `${SITE_URL}${service.anchor}`,
+  }
+}
+
 function serviceNode(service: ListedService) {
   return {
     '@type': 'Service',
@@ -261,7 +309,7 @@ function serviceNode(service: ListedService) {
     serviceType: service.serviceType ?? 'AI assistant for a small business',
     provider: { '@id': businessId },
     areaServed: areaServed(),
-    url: `${SITE_URL}/${service.anchor ?? '#packages'}`,
+    url: service.anchor?.startsWith('/') ? `${SITE_URL}${service.anchor}` : `${SITE_URL}/${service.anchor ?? '#packages'}`,
     ...(service.price
       ? {
           offers: {
@@ -315,6 +363,7 @@ export function siteJsonLd() {
         inLanguage: 'en-US',
       },
       ...PACKAGE_SERVICES.map((service) => serviceNode(service)),
+      ...NATIONAL_OFFERS.map((service) => nationalServiceNode(service)),
       faqNode(`${SITE_URL}/#faq`, `${SITE_URL}/#faq`, FAQS),
       ...DEMO_VIDEOS.map(([slug, name]) => ({
         '@type': 'VideoObject',

@@ -161,3 +161,92 @@
     padding-top: 88px;
   }
 }
+
+.checks {
+  width: 100%;
+  margin-top: 16px;
+  border-collapse: collapse;
+}
+
+.checks th,
+.checks td {
+  padding: 14px 0;
+  border-top: 1px solid var(--rule);
+  text-align: left;
+  vertical-align: top;
+  font-size: 1.02rem;
+  line-height: 1.45;
+  font-weight: 500;
+  overflow-wrap: anywhere;
+}
+
+.checks thead th {
+  color: var(--clay);
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.checks tbody th {
+  color: var(--paper);
+  font-family: var(--display);
+  font-size: 1.2rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  line-height: 1.15;
+}
+
+.checks td {
+  color: var(--muted);
+}
+
+.srOnly {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+  border: 0;
+}
+
+@media (min-width: 640px) {
+  .checks tbody th {
+    width: 34%;
+    padding-right: 18px;
+  }
+}
+
+@media (max-width: 639px) {
+  .checks thead {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+    border: 0;
+  }
+
+  .checks,
+  .checks tbody,
+  .checks tr,
+  .checks th,
+  .checks td {
+    display: block;
+    width: 100%;
+  }
+
+  .checks tbody th {
+    padding-bottom: 0;
+  }
+
+  .checks td {
+    padding-top: 6px;
+  }
+}
