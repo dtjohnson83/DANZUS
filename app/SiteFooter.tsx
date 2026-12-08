@@ -96,6 +96,36 @@ export function SiteFooter() {
             </Link>
           </li>
           <li>
+            <Link
+              href="/ai-visibility-audit"
+              data-track="nav_click"
+              data-track-label="AI visibility audit"
+              data-track-location="footer"
+            >
+              Free AI visibility audit
+            </Link>
+          </li>
+          <li>
+            <Link
+              href="/are-you-in-chatgpt"
+              data-track="nav_click"
+              data-track-label="Are you in ChatGPT"
+              data-track-location="footer"
+            >
+              Are you in ChatGPT
+            </Link>
+          </li>
+          <li>
+            <Link
+              href="/google-business-profile-tune-up"
+              data-track="nav_click"
+              data-track-label="Google Business Profile tune-up"
+              data-track-location="footer"
+            >
+              Google Business Profile tune-up
+            </Link>
+          </li>
+          <li>
             <Link href="/privacy">Privacy</Link>
           </li>
           <li>

@@ -349,6 +349,12 @@ export default function Home() {
                 DANZUS provides <Link href="/small-business-ai-help">AI help for small businesses</Link> in Sacramento,
                 Folsom, Roseville, and El Dorado Hills.
               </p>
+              <p className={styles.priceNote}>
+                Anywhere in the US, request a <Link href="/ai-visibility-audit">free AI visibility audit</Link>, a
+                one-time <Link href="/google-business-profile-tune-up">Google Business Profile tune-up</Link>, or the{' '}
+                <Link href="/are-you-in-chatgpt">$199 Are you in ChatGPT report</Link>. The $199 report is credited if
+                you start Google and AI search at $199 a month.
+              </p>
             </div>
             <div className={styles.packages}>
               {SITE_OFFERINGS.map((item) => (

@@ -8,6 +8,7 @@ import {
   FAQS,
   HOME_DESCRIPTION,
   HOME_TITLE,
+  NATIONAL_OFFERS,
   PACKAGE_SERVICES,
   SERVICE_AREA,
   aiHelpPageJsonLd,
@@ -33,7 +34,9 @@ describe('search metadata', () => {
 
   it('publishes organization, local business, services, FAQ, videos, and Dan', () => {
     expect(types).toContainEqual(['Organization', 'LocalBusiness', 'ProfessionalService'])
-    expect(graph.filter((node) => node['@type'] === 'Service')).toHaveLength(PACKAGE_SERVICES.length)
+    expect(graph.filter((node) => node['@type'] === 'Service')).toHaveLength(
+      PACKAGE_SERVICES.length + NATIONAL_OFFERS.length,
+    )
     expect(graph.some((node) => node['@type'] === 'FAQPage')).toBe(true)
     expect(graph.filter((node) => node['@type'] === 'VideoObject')).toHaveLength(5)
     expect(graph.some((node) => node['@type'] === 'Person' && node.name === 'Dan Johnson')).toBe(true)
@@ -74,6 +77,15 @@ describe('search metadata', () => {
     expect(search?.offers).toMatchObject({ price: '199', unitText: 'MONTH', priceCurrency: 'USD' })
     const growth = graph.find((node) => node['@type'] === 'Service' && node.name === 'DANZUS Growth')
     expect(growth?.offers).toMatchObject({ price: '299', unitText: 'MONTH', priceCurrency: 'USD' })
+    const report = graph.find((node) => node['@type'] === 'Service' && node.name === 'Are you in ChatGPT report')
+    expect(report?.areaServed).toEqual({ '@type': 'Country', name: 'United States' })
+    expect(report?.offers).toMatchObject({ price: '199', priceCurrency: 'USD' })
+    expect(report?.offers.unitText).toBeUndefined()
+    expect(report?.url).toBe('https://danzus.co/are-you-in-chatgpt')
+    const gbp = graph.find((node) => node['@type'] === 'Service' && node.name === 'Google Business Profile audit')
+    expect(gbp?.offers).toMatchObject({ price: '99', priceCurrency: 'USD' })
+    expect(gbp?.offers.unitText).toBeUndefined()
+    expect(gbp?.areaServed).toEqual({ '@type': 'Country', name: 'United States' })
     expect(growth?.offers.description).toContain('$750')
     const lead = graph.find((node) => node['@type'] === 'Service' && node.name === 'Missed call')
     expect(lead?.offers).toBeUndefined()
@@ -129,7 +141,10 @@ describe('search metadata', () => {
     const agentLlms = readFileSync('public/agent-readiness/llms.txt', 'utf8')
     const aiHelp = readFileSync('app/small-business-ai-help/page.tsx', 'utf8')
     const chatgptGuide = readFileSync('app/get-listed-in-chatgpt/page.tsx', 'utf8')
-    for (const text of [HOME_TITLE, HOME_DESCRIPTION, AI_HELP_TITLE, AI_HELP_DESCRIPTION, llms, full, home, layout, aiSearch, aiHelp, chatgptGuide, terms, schema, agentReadiness, agentLlms]) {
+    const visibility = readFileSync('app/ai-visibility-audit/page.tsx', 'utf8')
+    const chatgptReport = readFileSync('app/are-you-in-chatgpt/page.tsx', 'utf8')
+    const gbpTune = readFileSync('app/google-business-profile-tune-up/page.tsx', 'utf8')
+    for (const text of [HOME_TITLE, HOME_DESCRIPTION, AI_HELP_TITLE, AI_HELP_DESCRIPTION, llms, full, home, layout, aiSearch, aiHelp, chatgptGuide, visibility, chatgptReport, gbpTune, terms, schema, agentReadiness, agentLlms]) {
       expect(text.toLowerCase()).not.toContain('dimevision')
       expect(text.toLowerCase()).not.toContain('app orchid')
       expect(text.toLowerCase()).not.toContain('gohighlevel')
@@ -167,15 +182,23 @@ describe('search metadata', () => {
     expect(sitemap).toContain('https://danzus.co/ai-receptionist')
     expect(sitemap).toContain('https://danzus.co/hvac-answering-service')
     expect(sitemap).toContain('https://danzus.co/plumber-answering-service')
-    expect(sitemap).toContain('<loc>https://danzus.co/privacy</loc>\n    <lastmod>2026-11-04</lastmod>')
+    expect(sitemap).toContain('<loc>https://danzus.co/privacy</loc>\n    <lastmod>2026-12-08</lastmod>')
     expect(sitemap).toContain('<loc>https://danzus.co/terms</loc>\n    <lastmod>2026-12-07</lastmod>')
     expect(sitemap).toContain('<loc>https://danzus.co/cancel</loc>\n    <lastmod>2026-12-07</lastmod>')
     expect(sitemap).toContain('<loc>https://danzus.co/unsubscribe</loc>\n    <lastmod>2026-11-04</lastmod>')
     expect(sitemap).toContain('https://danzus.co/ai-search')
     expect(sitemap).toContain('https://danzus.co/get-listed-in-chatgpt')
-    expect(sitemap).toContain('<loc>https://danzus.co/get-listed-in-chatgpt</loc>\n    <lastmod>2026-12-07</lastmod>')
+    expect(sitemap).toContain('<loc>https://danzus.co/get-listed-in-chatgpt</loc>\n    <lastmod>2026-12-08</lastmod>')
+    expect(sitemap).toContain('https://danzus.co/ai-visibility-audit')
+    expect(sitemap).toContain('https://danzus.co/are-you-in-chatgpt')
+    expect(sitemap).toContain('https://danzus.co/google-business-profile-tune-up')
     expect(llms).toContain('https://danzus.co/get-listed-in-chatgpt')
     expect(full).toContain('https://danzus.co/get-listed-in-chatgpt')
+    expect(llms).toContain('https://danzus.co/ai-visibility-audit')
+    expect(llms).toContain('https://danzus.co/are-you-in-chatgpt')
+    expect(llms).toContain('https://danzus.co/google-business-profile-tune-up')
+    expect(full).toContain('https://danzus.co/ai-visibility-audit')
+    expect(full).toContain('https://danzus.co/google-business-profile-tune-up')
     expect(sitemap).toContain('https://danzus.co/privacy')
     expect(sitemap).toContain('https://danzus.co/terms')
     expect(sitemap).not.toContain('agent-readiness')

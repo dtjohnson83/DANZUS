@@ -7,6 +7,7 @@ import { SiteHeader } from '../SiteHeader'
 import { condensed, sans } from '../fonts'
 import home from '../home.module.css'
 import { CHECKS, READINESS_NOTE } from '@/lib/ai-check/copy'
+import { REPORT_CREDIT } from '@/lib/audit-request/copy'
 import { TEXT_BACK_TERMS } from '@/lib/front-desk/terms'
 import { CONTACT_PHONE_DISPLAY, CONTACT_PHONE_TEL, SITE_URL } from '../site'
 import { CheckForm } from './CheckForm'
@@ -250,11 +251,33 @@ export default function AiSearchPage() {
           </div>
         </section>
 
+        <section className={styles.block} id="path" aria-labelledby="path-title">
+          <h2 id="path-title">Free check, then the report, then the plan</h2>
+          <ul>
+            <li>
+              <strong>Free check.</strong> Run the readiness check on this page, or request a{' '}
+              <Link href="/ai-visibility-audit">free AI visibility audit</Link>. The check scores the public website.
+              The audit is a one-page report.
+            </li>
+            <li>
+              <strong>Paid report.</strong> The <Link href="/are-you-in-chatgpt">$199 Are you in ChatGPT report</Link>{' '}
+              writes those findings out. {REPORT_CREDIT}
+            </li>
+            <li>
+              <strong>Monthly plan.</strong> Google and AI search is $199 a month.{' '}
+              <Link href="/small-business-ai-help">See the plan</Link>.
+            </li>
+          </ul>
+          <p>
+            Want us to fix these? <Link href="/#about">Request a call back</Link>.
+          </p>
+        </section>
+
         <section className={styles.cta} id="check" aria-labelledby="check-title">
           <h2 id="check-title">Free readiness check</h2>
           <p>
             See how ready your website is to be named when someone asks ChatGPT or Google for a shop like yours. You
-            get the result here and a short report by email.
+            get the result here and a short report by email. This score is step one. It is not the one-page audit.
           </p>
           <p>Call {CONTACT_PHONE_DISPLAY} if you would rather talk it through.</p>
           <p>

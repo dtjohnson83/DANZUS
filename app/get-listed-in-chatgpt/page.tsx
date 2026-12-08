@@ -6,6 +6,7 @@ import { SiteFooter } from '../SiteFooter'
 import { SiteHeader } from '../SiteHeader'
 import { condensed, sans } from '../fonts'
 import home from '../home.module.css'
+import { REPORT_CREDIT } from '@/lib/audit-request/copy'
 import { TEXT_BACK_TERMS } from '@/lib/front-desk/terms'
 import { CONTACT_PHONE_DISPLAY, CONTACT_PHONE_TEL, SITE_URL } from '../site'
 import search from '../ai-search/ai-search.module.css'
@@ -284,6 +285,23 @@ export default function GetListedInChatGptPage() {
               </article>
             ))}
           </div>
+        </section>
+
+        <section className={search.block} id="path" aria-labelledby="path-title">
+          <h2 id="path-title">Free check, then the report, then the plan</h2>
+          <p>
+            Start with the <Link href="/ai-search#check">free AI Search Check</Link>, or request a{' '}
+            <Link href="/ai-visibility-audit">free AI visibility audit</Link>. The check scores the public website. The
+            audit is a one-page report.
+          </p>
+          <p>
+            The <Link href="/are-you-in-chatgpt">$199 Are you in ChatGPT report</Link> writes those findings out.{' '}
+            {REPORT_CREDIT}
+          </p>
+          <p>Google and AI search stays $199 a month when you want the work done and kept up.</p>
+          <p>
+            Want us to fix these? <Link href="/#about">Request a call back</Link>.
+          </p>
         </section>
 
         <section className={search.cta} id="check" aria-labelledby="check-title">
