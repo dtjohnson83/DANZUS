@@ -9,7 +9,7 @@ const SITE_URL = 'https://danzus.co'
 const SITE_NAME = 'DANZUS'
 const DEFAULT_TITLE = 'AI help for small businesses in Sacramento and Folsom | DANZUS'
 const DEFAULT_DESCRIPTION =
-  'DANZUS provides AI help for small businesses in Sacramento, Folsom, Roseville, and El Dorado Hills. Text-back is $99 a month after a free 30-day pilot. A website is $1,500 plus $49 a month. Google and AI search is $199 a month. DANZUS Growth is $299 a month, and the website is $750 with a 6-month commitment. If you cancel before month 6, the website is $1,500 and we bill the other $750.'
+  'DANZUS provides AI help for small businesses in Sacramento, Folsom, Roseville, and El Dorado Hills. Missed-call text-back is $99 a month after a free 14-day pilot. No card needed. The 14 days start when customer texts can go out. It does not become a paid plan unless you say yes in writing. That is the founding client price. After 3 to 5 happy founding clients, new shops pay $149 a month. Founding clients who start at $99 keep $99. A website is $1,500 plus $49 a month. Google and AI search is $199 a month. DANZUS Growth is $299 a month, and the website is $750 with a 6-month commitment. If you cancel before month 6, the website is $1,500 and we bill the other $750.'
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),

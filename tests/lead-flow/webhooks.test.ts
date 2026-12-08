@@ -6,6 +6,7 @@ import {
 } from '@/lib/lead-flow/handle-recording'
 import { handleSmsRequest } from '@/lib/lead-flow/handle-sms'
 import { handleVoiceRequest } from '@/lib/lead-flow/handle-voice'
+import { emptyLead } from '@/lib/lead-flow/lead'
 import { createMemoryStore } from '@/lib/lead-flow/memory-store'
 import { clientById, clientForInboundNumber, clients } from '@/lib/lead-flow/registry'
 import { exampleSlots } from '@/lib/lead-flow/slots'
@@ -147,7 +148,7 @@ describe('voice webhook', () => {
     expect(sendSms).not.toHaveBeenCalled()
   })
 
-  it.each(['no-answer', 'busy', 'failed'])(
+  it.each(['no-answer', 'busy', 'failed', 'canceled'])(
     'plays the greeting and texts the caller when the forward is %s',
     async (dialStatus) => {
       const sendSms = vi.fn<SendSms>()
@@ -189,7 +190,7 @@ describe('voice webhook', () => {
     },
   )
 
-  it.each(['completed', 'answered', 'canceled'])(
+  it.each(['completed', 'answered'])(
     'does nothing else when DialCallStatus is %s',
     async (dialStatus) => {
       const sendSms = vi.fn<SendSms>()
@@ -217,6 +218,42 @@ describe('voice webhook', () => {
       expect(await store.list()).toEqual([])
     },
   )
+
+  it('does not text the shop owner or a caller who already opted out', async () => {
+    const sendSms = vi.fn<SendSms>()
+    const store = createMemoryStore()
+    const opted = emptyLead(clients[0], CALLER, NOW.toISOString())
+    opted.optedOut = true
+    await store.save(opted)
+    const deps = {
+      authToken: TOKEN,
+      store,
+      clientForNumber: clientForInboundNumber,
+      sendSms,
+      now: () => NOW,
+    }
+    const optedOut = await handleVoiceRequest(
+      signedRequest('/api/twilio/voice', {
+        To: DEMO,
+        From: CALLER,
+        CallSid: 'CA-stop',
+        DialCallStatus: 'canceled',
+      }),
+      deps,
+    )
+    expect(await optedOut.text()).toContain('Sorry we missed you')
+    const ownNumber = await handleVoiceRequest(
+      signedRequest('/api/twilio/voice', {
+        To: DEMO,
+        From: OWNER,
+        CallSid: 'CA-owner',
+        DialCallStatus: 'canceled',
+      }),
+      deps,
+    )
+    expect(await ownNumber.text()).toContain('Sorry we missed you')
+    expect(sendSms).not.toHaveBeenCalled()
+  })
 
   it('does not text a second time when Twilio retries the same missed call', async () => {
     const sendSms = vi.fn<SendSms>()
@@ -506,13 +543,14 @@ describe('SMS webhook', () => {
     expect(firmXml).toContain('$199')
     expect(firmXml).toContain('$299')
     expect(firmXml).toContain('$750')
-    expect(firmXml).toContain('30-day pilot')
+    expect(firmXml).toContain('14-day pilot')
+    expect(firmXml).not.toContain('30-day pilot')
     expect(firmXml).not.toMatch(/GoHighLevel|App Orchid|DimeVision/i)
 
     const menu = vi.fn<Qualify>(async () =>
       blankTurn({
         reply:
-          'Missed-call text-back is $99 a month after a free 30-day pilot. A website is $1,500 plus $49 a month. Google and AI search is $199 a month. The bundle is $299 a month, and the website is $750 with a 6-month commitment.',
+          'Missed-call text-back is $99 a month after a free 14-day pilot. A website is $1,500 plus $49 a month. Google and AI search is $199 a month. The bundle is $299 a month, and the website is $750 with a 6-month commitment.',
       }),
     )
     const menuResponse = await handleSmsRequest(

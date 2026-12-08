@@ -38,7 +38,12 @@ export default function CancelPage() {
       <section id="plans">
         <h2>What renews</h2>
         <ul>
-          <li>Missed-call text-back is $99 a month after a free 30-day pilot. No setup fee.</li>
+          <li>
+            Missed-call text-back, also called Front Desk, is $99 a month after a free 14-day pilot. No card needed. No
+            setup fee. The 14 days start when customer texts can go out. It does not become a paid plan unless you say
+            yes in writing. That is the founding client price. After 3 to 5 happy founding clients, new shops pay $149
+            a month. Founding clients who start at $99 keep $99.
+          </li>
           <li>Website hosting and small edits are $49 a month. The $1,500 website build is paid once and does not renew.</li>
           <li>Google and AI search is $199 a month.</li>
           <li>
@@ -56,8 +61,8 @@ export default function CancelPage() {
         </p>
         <p>
           We confirm by email. The monthly plan stops at the end of the month already paid, and another month does not
-          start. If you cancel missed-call text-back during the free 30-day pilot, the $99 monthly charge does not
-          start.
+          start. If you have not said yes in writing, or you cancel missed-call text-back during the free 14-day pilot,
+          the $99 monthly charge does not start. We turn it off and help you drop any forwarding.
         </p>
         <div className={legal.formBlock}>
           <CancelForm />

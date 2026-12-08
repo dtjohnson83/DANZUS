@@ -42,7 +42,9 @@ describe('A2P SMS copy', () => {
     expect(form).toContain('name="smsConsent"')
     expect(form).toContain('type="checkbox"')
     expect(form).not.toContain('defaultChecked')
-    expect(form).toContain('I agree to receive text messages from DANZUS Holdings LLC')
+    expect(form).toContain('at most one confirmation text from DANZUS Holdings LLC')
+    expect(form).not.toContain('scheduling')
+    expect(form).not.toContain('frequency varies')
     expect(form).toContain('href="/privacy"')
     expect(form).toContain('href="/terms"')
     expect(

@@ -87,7 +87,7 @@ export async function renderReportPdf(report: CheckReport): Promise<Uint8Array> 
 
   section(state, 'Next step')
   draw(state, 'Call (916) 404-6129', bold, 14, PAPER, 20)
-  drawWrapped(state, 'Or book a time at https://danzus.co/#about.', font, 11, PAPER, 16)
+  drawWrapped(state, 'Or request a call back at https://danzus.co/#about.', font, 11, PAPER, 16)
   state.y -= 8
   draw(state, 'DANZUS Holdings LLC, Folsom.', font, 10, MUTED, 14)
 

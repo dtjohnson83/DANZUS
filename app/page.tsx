@@ -9,7 +9,7 @@ import { PhoneMockup } from './PhoneMockup'
 import { Reveal } from './Reveal'
 import { SiteHeader } from './SiteHeader'
 import { PrimaryNav } from './PrimaryNav'
-import { PACKAGE_DEMOS, type PackageName } from '@/lib/package-demos'
+import { PACKAGE_DEMOS } from '@/lib/package-demos'
 import { condensed, sans } from './fonts'
 import { SiteFooter } from './SiteFooter'
 import { SmsDisclosure } from './SmsDisclosure'
@@ -23,6 +23,7 @@ import {
   PORTRAIT_SRC,
   SITE_URL,
 } from './site'
+import { DEMO_TRY, TEXT_BACK_TERMS } from '@/lib/front-desk/terms'
 import { FAQS, HOME_DESCRIPTION, HOME_TITLE, siteJsonLd } from '@/lib/site-schema'
 import { HERO_LOOP } from './hero-loop'
 
@@ -69,30 +70,35 @@ const LOCAL_BUSINESS_JSONLD = siteJsonLd()
 
 const PACKAGES = [
   {
-    name: 'Lead to Booked Job',
-    outcome: 'A new inquiry becomes a time booked.',
-    tier: 'A text, then a time on the calendar.',
-    steps: ['Capture the lead', 'Instant reply', 'Ask the right questions', 'Book and remind'],
+    name: 'Missed call',
+    demo: 'Lead to Booked Job' as const,
+    outcome: 'A missed call becomes a text and an alert.',
+    tier: 'They say what they need. You call back.',
+    steps: ['Your phone rings first', 'A text goes right back', 'They say what they need', 'You get the alert'],
   },
   {
+    demo: 'Estimate to payment' as const,
     name: 'Estimate to payment',
     outcome: 'An estimate becomes money in the account.',
     tier: 'Follow-up after the estimate.',
     steps: ['Draft the estimate', 'Follow up', 'Send the invoice', 'Chase the payment'],
   },
   {
+    demo: 'Job Closeout' as const,
     name: 'Job Closeout',
     outcome: 'A finished job leaves a review.',
     tier: 'A review after the job is done.',
     steps: ['Completion photos', 'Review request', 'Referral ask'],
   },
   {
+    demo: 'Back Office' as const,
     name: 'Back Office',
     outcome: 'Inbox, bills, and the week, together.',
     tier: 'Inbox, bills, and the week.',
     steps: ['Sort your email', 'Enter bills into your bookkeeping', 'A weekly summary'],
   },
   {
+    demo: 'Customer Service' as const,
     name: 'Customer Service',
     outcome: 'An answer, a status, or you.',
     tier: 'An answer, a status, or you.',
@@ -147,9 +153,9 @@ const TIERS: Array<{
     name: 'Missed-call text-back',
     who: 'Founding client price. Month to month.',
     price: '$99/mo',
-    setup: 'Free 30-day pilot. No setup fee.',
+    setup: 'Free 14-day pilot. No card needed. No setup fee.',
     renewal: 'Renews monthly at $99 until you cancel. Cancel any time online, by email, or by phone.',
-    body: 'A text goes back when you miss a call.',
+    body: 'A text goes back when you miss a call. It does not become a paid plan unless you say yes in writing. After 3 to 5 happy founding clients, new shops pay $149 a month. Founding clients who start at $99 keep $99.',
     groupId: 'textback-pricing',
   },
   {
@@ -286,36 +292,40 @@ export default function Home() {
 
         <section className={styles.scene} id="reply" aria-labelledby="reply-title">
           <Reveal>
-            <p className={styles.label}>Sixty seconds</p>
+            <p className={styles.label}>Right after</p>
             <h2 id="reply-title">A text goes back.</h2>
             <p className={styles.line}>Your shop&apos;s voice, on the phone they already use.</p>
             <div className={styles.phoneStage}>
               <PhoneMockup />
             </div>
-            <Ghost href="#booked" section="reply">
-              See the booking
+            <Ghost href="#alert" section="reply">
+              See the alert
             </Ghost>
           </Reveal>
         </section>
 
-        <section className={styles.scene} id="booked" aria-labelledby="booked-title">
+        <section className={styles.scene} id="alert" aria-labelledby="alert-title">
           <Reveal>
-            <p className={styles.label}>Booked job</p>
-            <h2 id="booked-title">A time lands.</h2>
-            <p className={styles.line}>The job is on the calendar before you roll.</p>
-            <Ghost href="#packages" section="booked">
+            <p className={styles.label}>Your alert</p>
+            <h2 id="alert-title">You hear about it.</h2>
+            <p className={styles.line}>They say what they need. You call back when you can.</p>
+            <Ghost href="#packages" section="alert">
               See the packages
             </Ghost>
           </Reveal>
         </section>
 
         <section className={styles.stack} id="packages" aria-labelledby="packages-title">
-          <Reveal>
+          <Reveal portion={0}>
             <p className={styles.label}>Packages</p>
             <h2 id="packages-title">One shop. A few jobs.</h2>
-            <p className={styles.line}>
-              Missed-call text-back is $99 a month after a free 30-day pilot. No setup fee. Month to month. That is
-              the founding client price.
+            <p className={styles.line}>A text goes back when you miss a call. 14 days free. No card.</p>
+            <p className={styles.priceNote}>{TEXT_BACK_TERMS}</p>
+            <p className={styles.priceNote}>
+              <Link href="/front-desk">Front Desk for plumbers</Link> is this text-back. The same offer is also written
+              as an <Link href="/ai-receptionist">AI receptionist</Link> for service businesses in the US, and as an
+              answering service for <Link href="/hvac-answering-service">HVAC</Link> and{' '}
+              <Link href="/plumber-answering-service">plumbers</Link>.
             </p>
             <CheckoutGroup {...payGroup('textback-services')} />
             <div className={styles.packages}>
@@ -327,7 +337,7 @@ export default function Home() {
                     <p className={styles.fit}>{item.tier}</p>
                     <Flow steps={item.steps} />
                   </div>
-                  <PackageDemo slug={PACKAGE_DEMOS[item.name as PackageName]} title={item.name} />
+                  <PackageDemo slug={PACKAGE_DEMOS[item.demo]} title={item.name} />
                 </article>
               ))}
             </div>
@@ -465,6 +475,7 @@ export default function Home() {
                   <span aria-hidden="true">→</span>
                 </a>
                 <p className={styles.line}>Or request a call back. Dan will call you within one business day.</p>
+                <p className={styles.priceNote}>{DEMO_TRY}</p>
                 <p className={styles.priceNote}>
                   Monthly plans renew each month until you cancel: $99, $49, $199, or $299, as listed above. Cancel
                   online at <Link href="/cancel">danzus.co/cancel</Link>.

@@ -65,9 +65,13 @@ export function twimlResponse(inner: string, status = 200): Response {
   })
 }
 
-const MISSED_DIAL_STATUSES = new Set(['no-answer', 'busy', 'failed'])
+const MISSED_DIAL_STATUSES = new Set(['no-answer', 'busy', 'failed', 'canceled'])
 
-/** Missed-call text-back runs only for these Dial results. Answered calls are `completed`. */
+/**
+ * Missed-call text-back runs for these Dial results.
+ * `canceled` is the caller hanging up while the phone is still ringing.
+ * `completed` is an answered call, or voicemail that finished, and does not text.
+ */
 export function isMissedDial(status: string | null): boolean {
   return status !== null && MISSED_DIAL_STATUSES.has(status)
 }

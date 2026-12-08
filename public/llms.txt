@@ -7,8 +7,11 @@
 > in Folsom, California. Dan Johnson lives and works from Folsom. Mail goes to
 > 2108 N St #18348, Sacramento, CA 95816. That is a mailing address, not a shop to visit.
 > Missed-call text-back is $99 a month
-> after a free 30-day pilot, with no setup fee, month to month. That is the
-> founding client price. A website is $1,500 one time, plus $49 a month for
+> after a free 14-day pilot. No card needed. No setup fee. Month to month.
+> The 14 days start when customer texts can go out. It does not become a paid
+> plan unless you say yes in writing. That is the founding client price.
+> After 3 to 5 happy founding clients, new shops pay $149 a month. Founding
+> clients who start at $99 keep $99. A website is $1,500 one time, plus $49 a month for
 > hosting and small edits. Paid 50% up front and 50% at launch. The client keeps
 > the site. Google and AI search is $199 a month. DANZUS Growth is $299 a month
 > for text-back, Google and AI search, and hosting. With a 6-month commitment,
@@ -22,21 +25,21 @@ Sacramento, Folsom, Roseville, El Dorado Hills, and nearby.
 
 ## Services
 
-- Missed-call text-back: a text goes back when a call is missed. $99 a month after a free 30-day pilot. No setup fee. Month to month. Founding client price.
+- Missed-call text-back: a text goes back when a call is missed. $99 a month after a free 14-day pilot. No card needed. No setup fee. Month to month. The 14 days start when customer texts can go out. It does not become a paid plan unless you say yes in writing. Founding client price. After 3 to 5 happy founding clients, new shops pay $149 a month. Founding clients who start at $99 keep $99.
 - Website: a custom site for one local business, fast on a phone, built so the next step is a call or a lead. $1,500 one time, plus $49 a month for hosting and small edits. Paid 50% up front and 50% at launch. The client keeps the site.
 - Google and AI search: Your Google listing, the towns you serve, pages Google and ChatGPT can read, and a ChatGPT business profile claimed and kept up to date where ChatGPT supports your type of business. $199 a month.
 - DANZUS Growth: missed-call text-back, Google and AI search, and hosting. $299 a month. With a 6-month commitment, the website is $750. If you cancel before month 6, the website is $1,500 and we bill the other $750.
-- Lead to Booked Job: a new inquiry becomes a time on the calendar.
+- Missed call: a missed call becomes a text and an alert. The text asks what they need. The owner calls back.
 - Estimate to payment: an estimate becomes money in the account.
 - Job Closeout: a finished job leaves a review and a referral.
 - Back Office: the inbox, the bills, and the week land in one place.
 - Customer Service: the customer gets an answer, a status, or a person.
 
-The assistant uses the calendar, QuickBooks, your customer list, and the texting the shop already has. A person signs off on anything risky before it reaches a customer.
+Front Desk texts the missed caller, asks what they need, and alerts the owner, who calls back. A person signs off on anything risky before it reaches a customer.
 
 ## Prices
 
-- Missed-call text-back: $99 a month after a free 30-day pilot. No setup fee. Month to month. Founding client price.
+- Missed-call text-back: $99 a month after a free 14-day pilot. No card needed. No setup fee. Month to month. The 14 days start when customer texts can go out. It does not become a paid plan unless you say yes in writing. Founding client price. After 3 to 5 happy founding clients, new shops pay $149 a month. Founding clients who start at $99 keep $99.
 - Website: $1,500 one time, plus $49 a month for hosting and small edits. Paid 50% up front and 50% at launch. The client keeps the site.
 - Google and AI search: $199 a month.
 - DANZUS Growth: $299 a month for missed-call text-back, Google and AI search, and hosting. With a 6-month commitment, the website is $750. If you cancel before month 6, the website is $1,500 and we bill the other $750.
@@ -56,6 +59,10 @@ Those monthly charges renew each month at the same price until the customer canc
 ## Pages
 
 - [Homepage](https://danzus.co/): websites, local search, missed-call text-back, prices, questions, and contact.
+- [Front Desk for plumbers](https://danzus.co/front-desk): the missed-call text-back offer for plumbers. 14 days free, no card, then $99 a month if you say yes in writing.
+- [AI receptionist](https://danzus.co/ai-receptionist): the same missed-call text-back for US service businesses. It does not pick up the phone and talk.
+- [HVAC answering service](https://danzus.co/hvac-answering-service): the same text-back, written for HVAC missed and after-hours calls.
+- [Plumber answering service](https://danzus.co/plumber-answering-service): the same text-back, written as a plumber answering service.
 - [AI help for small businesses](https://danzus.co/small-business-ai-help): what DANZUS does for a local shop, the towns covered, the prices, and how to start.
 - [AI search](https://danzus.co/ai-search): plain-English explainer and a free site check. The score uses only signals the check measured.
 - [How to get listed in ChatGPT](https://danzus.co/get-listed-in-chatgpt): a step-by-step guide for claiming a ChatGPT business profile where that is supported, what to do if it is not yet, and how DANZUS can help.

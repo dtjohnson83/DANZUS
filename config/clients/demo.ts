@@ -1,4 +1,5 @@
 import type { ClientConfig } from '@/lib/lead-flow/types'
+import { SMS_TEXT_BACK_DETAIL } from '@/lib/front-desk/terms'
 
 /**
  * DANZUS client for the business line published on danzus.co.
@@ -45,8 +46,8 @@ export const demoClient = {
   priceMenu: [
     {
       service: 'Missed-call text-back',
-      amounts: [99],
-      detail: '$99 a month after a free 30-day pilot. No setup fee. No contract, month to month.',
+      amounts: [99, 149],
+      detail: SMS_TEXT_BACK_DETAIL,
     },
     {
       service: 'Website',

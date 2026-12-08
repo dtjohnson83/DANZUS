@@ -15,10 +15,10 @@ export type CheckoutLink = {
 /** Live Stripe payment links. Each checkout already asks for terms-of-service consent. */
 export const CHECKOUT = {
   textBack: {
-    href: 'https://buy.stripe.com/28EaEWfuUfvmefRfZe8Ra02',
-    label: 'Start the free 30-day pilot',
+    href: '/front-desk#request',
+    label: 'Request a call back',
     detail:
-      'Add a card now. You are not charged today. After 30 days it is $99 a month until you cancel.',
+      '14 days free. No card needed. The 14 days start when customer texts can go out. It becomes $99 a month only if you say yes in writing.',
   },
   website: {
     href: 'https://buy.stripe.com/00w00i2I81Ewc7J3cs8Ra03',

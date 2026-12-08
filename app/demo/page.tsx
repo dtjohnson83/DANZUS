@@ -89,9 +89,9 @@ export default async function DemoPage({
             <h1 className={styles.title}>{demo.businessName}</h1>
             <p className={styles.meta}>
               Calls to {formatPhone(demo.twilioNumber)} ring {formatPhone(demo.forwardTo)} for {demo.ringTimeoutSeconds}s.
-              If nobody answers, the caller can leave a voicemail and gets a text right away. Recordings are emailed
-              to {demo.ownerEmail}. Escalations go to {formatPhone(demo.ownerPhone)}. Times offered are a stub from the
-              hours in the client config.
+              If nobody answers, the caller can leave a voicemail and gets a text right away. The text asks what they
+              need. You call back. Recordings are emailed to {demo.ownerEmail}. Escalations go to{' '}
+              {formatPhone(demo.ownerPhone)}.
             </p>
           </div>
           <form action={logout}>

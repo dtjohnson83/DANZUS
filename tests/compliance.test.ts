@@ -75,7 +75,9 @@ describe('compliance copy', () => {
 
   it('renders each Stripe checkout with its label, disclosure, and nearby contact links', () => {
     const paySource = read('app/pay-choices.tsx')
-    expect(paySource.match(/buy\.stripe\.com/g)).toHaveLength(5)
+    expect(paySource.match(/buy\.stripe\.com/g)).toHaveLength(4)
+    expect(paySource).not.toContain('30-day')
+    expect(paySource).not.toContain('Add a card')
     expect(paySource).not.toMatch(/—/)
 
     const page = read(files.home)
@@ -95,8 +97,8 @@ describe('compliance copy', () => {
     }))
 
     const pairs = [
-      ['textback-services', 'https://buy.stripe.com/28EaEWfuUfvmefRfZe8Ra02', 'Start the free 30-day pilot'],
-      ['textback-pricing', 'https://buy.stripe.com/28EaEWfuUfvmefRfZe8Ra02', 'Start the free 30-day pilot'],
+      ['textback-services', '/front-desk#request', 'Request a call back'],
+      ['textback-pricing', '/front-desk#request', 'Request a call back'],
       ['website-services', 'https://buy.stripe.com/00w00i2I81Ewc7J3cs8Ra03', 'Pay the website deposit'],
       ['website-pricing', 'https://buy.stripe.com/00w00i2I81Ewc7J3cs8Ra03', 'Pay the website deposit'],
       ['search-services', 'https://buy.stripe.com/3cIcN46Yo1Ew6Np3cs8Ra04', 'Start Google + AI search'],
@@ -114,8 +116,13 @@ describe('compliance copy', () => {
       expect(html).toContain('(916) 404-6129')
       expect(html).toContain('dan@danzus.co')
       expect(html).toContain(`data-checkout="${group.groupId}"`)
+      for (const link of group.links) {
+        expect(html).toContain(`href="${link.href}"`)
+      }
       const stripeHrefs = html.match(/https:\/\/buy\.stripe\.com\/[A-Za-z0-9]+/g) ?? []
-      expect(new Set(stripeHrefs)).toEqual(new Set(group.links.map((link) => link.href)))
+      expect(new Set(stripeHrefs)).toEqual(
+        new Set(group.links.map((link) => link.href).filter((href) => href.includes('buy.stripe.com'))),
+      )
     }
 
     for (const [groupId, href, label] of pairs) {
@@ -125,14 +132,16 @@ describe('compliance copy', () => {
     }
 
     const pilotDisclosure =
-      'Add a card now. You are not charged today. After 30 days it is $99 a month until you cancel.'
+      '14 days free. No card needed. The 14 days start when customer texts can go out. It becomes $99 a month only if you say yes in writing.'
     for (const groupId of ['textback-services', 'textback-pricing']) {
       const html = rendered.find((item) => item.group.groupId === groupId)?.html ?? ''
-      expect(html).toContain('https://buy.stripe.com/28EaEWfuUfvmefRfZe8Ra02')
-      expect(html).toContain('Start the free 30-day pilot')
+      expect(html).toContain('href="/front-desk#request"')
+      expect(html).toContain('Request a call back')
+      expect(html).not.toContain('buy.stripe.com')
+      expect(html).not.toContain('Add a card')
+      expect(html).not.toContain('30-day')
       expect(html.indexOf(pilotDisclosure)).toBeGreaterThan(-1)
-      expect(html.indexOf(pilotDisclosure)).toBeLessThan(html.indexOf('https://buy.stripe.com/28EaEWfuUfvmefRfZe8Ra02'))
-      expect(html).toContain('You are not charged today.')
+      expect(html.indexOf(pilotDisclosure)).toBeLessThan(html.indexOf('/front-desk#request'))
     }
     for (const groupId of ['website-services', 'search-services', 'growth-services']) {
       const html = rendered.find((item) => item.group.groupId === groupId)?.html ?? ''

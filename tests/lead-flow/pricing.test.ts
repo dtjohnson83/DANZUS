@@ -13,9 +13,13 @@ describe('approved price menu', () => {
       slots: [],
       inbound: 'How much?',
     })
-    expect(text).toContain('$99 a month after a free 30-day pilot')
+    expect(text).toContain('$99 a month after a free 14-day pilot')
+    expect(text).toContain('No card')
+    expect(text).toContain('written yes')
+    expect(text).toContain('$149 a month')
+    expect(text).not.toContain('30-day')
     expect(text).toContain('No setup fee')
-    expect(text).toContain('month to month')
+    expect(text).toContain('Month to month')
     expect(text).toContain('$1,500 one-time, plus $49 a month for hosting and edits')
     expect(text).toContain('$199 a month')
     expect(text).toContain('$299 a month')
