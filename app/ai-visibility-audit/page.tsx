@@ -115,7 +115,7 @@ export default function AiVisibilityAuditPage() {
       <Note id="scope" title="What you get">
         <p>
           The free audit is one page. It shows where you show up, who gets recommended instead, and the simple fixes
-          that would change that.
+          that could help.
         </p>
         <p>The $199 report writes the same checks out in full. {REPORT_CREDIT}</p>
         <p>This is remote, for a shop anywhere in the United States. It is not a ranking, and it does not send a text.</p>

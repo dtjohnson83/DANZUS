@@ -1,19 +1,29 @@
 import { readFileSync } from 'node:fs'
 import { createElement } from 'react'
 import { renderToStaticMarkup } from 'react-dom/server'
-import { describe, expect, it } from 'vitest'
+import { describe, expect, it, vi } from 'vitest'
 import { AuditRequestForm } from '@/app/AuditRequestForm'
 import {
   ARE_YOU_IN_CHATGPT_REPORT_STRIPE_URL,
+  AUDIT_REQUEST_INVALID,
+  AUDIT_REQUEST_RATE,
+  AUDIT_REQUEST_SAVE_ERROR,
   AUDIT_REQUEST_SUCCESS,
   GBP_AUDIT_STRIPE_URL,
   GBP_TUNE_UP_STRIPE_URL,
+  auditConfirmationView,
   futureStripeHref,
   messageForAuditCode,
 } from '@/lib/audit-request/copy'
 import { auditRequestResponse, handleAuditRequest, type SubmitDeps, type SubmitResult } from '@/lib/audit-request/handle'
 import { allowCallRequest, type HitLog } from '@/lib/audit-request/limit'
-import { auditRequestEmailContent, deliverAuditRequest, sendAuditRequestEmail, subjectFor } from '@/lib/audit-request/notify'
+import {
+  auditRequestEmailContent,
+  deliverAuditRequest,
+  resendFailureCode,
+  sendAuditRequestEmail,
+  subjectFor,
+} from '@/lib/audit-request/notify'
 import { pickAuditPageUrl } from '@/lib/audit-request/page-url'
 import { auditRequestPath, createMemoryAuditRequestStore, selectAuditRequestStore } from '@/lib/audit-request/store'
 import type { AuditRequest } from '@/lib/audit-request/types'
@@ -251,6 +261,31 @@ describe('audit request email', () => {
       else process.env.RESEND_API_KEY = previous
     }
   })
+
+  it('logs a Resend status code and not the error body', async () => {
+    const secret = 'raw body ada@example.com and the whole request'
+    expect(resendFailureCode({ statusCode: 422, message: secret })).toBe(422)
+    expect(resendFailureCode({ code: 'invalid_api_key', message: secret })).toBe('invalid_api_key')
+    expect(resendFailureCode(new Error(secret))).toBe('unknown')
+
+    const spy = vi.spyOn(console, 'error').mockImplementation(() => {})
+    await deliverAuditRequest(record, {
+      sendEmail: async () => {
+        const error = new Error(secret)
+        Object.assign(error, { statusCode: 422 })
+        throw error
+      },
+    })
+    const logged = spy.mock.calls.flat().map(String).join(' ')
+    expect(logged).toContain('422')
+    expect(logged).not.toContain(secret)
+    expect(logged).not.toContain('ada@example.com')
+    spy.mockRestore()
+
+    const source = readFileSync('lib/audit-request/notify.ts', 'utf8')
+    expect(source).not.toContain('sent.error.message')
+    expect(source).not.toContain('console.error(error)')
+  })
 })
 
 describe('audit request responses', () => {
@@ -263,7 +298,45 @@ describe('audit request responses', () => {
     const page = responseFor({ type: 'saved', record: null }, 'text/html')
     expect(page.status).toBe(303)
     expect(page.headers.get('location')).toBe('/audit-requested?status=saved')
+    expect(responseFor({ type: 'invalid' }, 'text/html').headers.get('location')).toBe('/audit-requested?status=invalid')
+    expect(responseFor({ type: 'limited' }, 'text/html').headers.get('location')).toBe('/audit-requested?status=limited')
+    expect(responseFor({ type: 'error' }, 'text/html').headers.get('location')).toBe('/audit-requested?status=error')
     expect(responseFor({ type: 'rejected' }, 'text/html').headers.get('location')).toBe('/audit-requested?status=error')
+  })
+})
+
+describe('audit confirmation headings', () => {
+  it('uses a heading that matches each status', () => {
+    expect(auditConfirmationView('saved')).toEqual({
+      tone: 'ok',
+      heading: 'Request received',
+      message: AUDIT_REQUEST_SUCCESS,
+    })
+    expect(auditConfirmationView('invalid')).toEqual({
+      tone: 'problem',
+      heading: 'Request not sent',
+      message: AUDIT_REQUEST_INVALID,
+    })
+    expect(auditConfirmationView('limited')).toEqual({
+      tone: 'problem',
+      heading: 'Request not sent',
+      message: AUDIT_REQUEST_RATE,
+    })
+    expect(auditConfirmationView('error')).toEqual({
+      tone: 'problem',
+      heading: 'Request not sent',
+      message: AUDIT_REQUEST_SAVE_ERROR,
+    })
+    const open = auditConfirmationView(undefined)
+    expect(open.tone).toBe('info')
+    expect(open.heading).toBe('Request an audit')
+    expect(open.message).toContain('audit form')
+    expect(auditConfirmationView('nope').heading).toBe('Request an audit')
+    expect(open.heading).not.toBe('Request received')
+
+    const page = readFileSync('app/audit-requested/page.tsx', 'utf8')
+    expect(page).toContain('title={view.heading}')
+    expect(page).not.toContain('title="Request received"')
   })
 })
 

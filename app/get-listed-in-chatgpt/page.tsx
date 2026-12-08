@@ -70,7 +70,7 @@ const STEPS = [
   },
   {
     title: 'Keep your Google listing accurate',
-    body: 'Set the right name, phone, hours, and service area. Add photos and ask happy customers for reviews. ChatGPT and other AI tools still use this public information.',
+    body: 'Set the right name, phone, hours, and service area. Add photos and ask every customer for a review, with no gating. ChatGPT and other AI tools still use this public information.',
   },
   {
     title: 'Make the website easy to describe',

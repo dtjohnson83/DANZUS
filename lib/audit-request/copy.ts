@@ -44,7 +44,7 @@ export function futureStripeHref(url: string): string | null {
 }
 
 export const FREE_AUDIT_OFFER =
-  "When your customers ask ChatGPT or Google who's the best in your trade near me, does your business come up? We'll check for free and send you a one-page report showing where you show up, who gets recommended instead, and the simple fixes that would change that."
+  "When your customers ask ChatGPT or Google who's the best in your trade near me, does your business come up? We'll check for free and send you a one-page report showing where you show up, who gets recommended instead, and the simple fixes that could help."
 
 export const REPORT_CREDIT =
   'If you start Google and AI search at $199 a month, this $199 is credited. That covers the first month of the plan.'
@@ -95,6 +95,13 @@ export const AUDIT_REQUEST_RATE = `Too many requests from this network. Call Dan
 
 export const AUDIT_REQUEST_SAVE_ERROR = `We could not save that. Call Dan at ${CONTACT_PHONE_DISPLAY}.`
 
+/** Visible heading. Only a saved request says it was received. */
+export const AUDIT_HEADING_RECEIVED = 'Request received'
+
+export const AUDIT_HEADING_NOT_SENT = 'Request not sent'
+
+export const AUDIT_HEADING_OPEN = 'Request an audit'
+
 export const AUDIT_REQUEST_HINT = 'This sends your request to Dan on this site. No text is sent from this form.'
 
 export const AUDIT_FALLBACK_PAGE = 'https://danzus.co/ai-visibility-audit'
@@ -108,11 +115,12 @@ export function messageForAuditCode(code: string | undefined, ok: boolean): stri
 
 export function auditConfirmationView(status: string | undefined): {
   tone: 'ok' | 'problem' | 'info'
+  heading: string
   message: string
 } {
-  if (status === 'saved') return { tone: 'ok', message: AUDIT_REQUEST_SUCCESS }
-  if (status === 'invalid') return { tone: 'problem', message: AUDIT_REQUEST_INVALID }
-  if (status === 'limited') return { tone: 'problem', message: AUDIT_REQUEST_RATE }
-  if (status === 'error') return { tone: 'problem', message: AUDIT_REQUEST_SAVE_ERROR }
-  return { tone: 'info', message: 'Use the audit form to send a request.' }
+  if (status === 'saved') return { tone: 'ok', heading: AUDIT_HEADING_RECEIVED, message: AUDIT_REQUEST_SUCCESS }
+  if (status === 'invalid') return { tone: 'problem', heading: AUDIT_HEADING_NOT_SENT, message: AUDIT_REQUEST_INVALID }
+  if (status === 'limited') return { tone: 'problem', heading: AUDIT_HEADING_NOT_SENT, message: AUDIT_REQUEST_RATE }
+  if (status === 'error') return { tone: 'problem', heading: AUDIT_HEADING_NOT_SENT, message: AUDIT_REQUEST_SAVE_ERROR }
+  return { tone: 'info', heading: AUDIT_HEADING_OPEN, message: 'Use the audit form to send a request.' }
 }

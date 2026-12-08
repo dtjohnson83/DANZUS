@@ -35,7 +35,8 @@ describe('AI visibility and Google Business Profile offers', () => {
     const gbp = read('app/google-business-profile-tune-up/page.tsx')
     expect(free).toContain('lede={FREE_AUDIT_OFFER}')
     expect(FREE_AUDIT_OFFER).toContain("who's the best in your trade near me")
-    expect(FREE_AUDIT_OFFER).toContain('simple fixes that would change that')
+    expect(FREE_AUDIT_OFFER).toContain('simple fixes that could help')
+    expect(FREE_AUDIT_OFFER).not.toContain('would change that')
     expect(free).toContain('AI visibility')
     expect(free.toLowerCase()).not.toContain('generative engine optimization')
     expect(free.toLowerCase()).not.toContain('answer engine optimization')
@@ -78,8 +79,11 @@ describe('AI visibility and Google Business Profile offers', () => {
     expect(sitemap).toContain('https://danzus.co/ai-visibility-audit')
     expect(sitemap).toContain('https://danzus.co/are-you-in-chatgpt')
     expect(sitemap).toContain('https://danzus.co/google-business-profile-tune-up')
-    expect(read('app/get-listed-in-chatgpt/page.tsx')).toContain('href="/ai-search#check"')
-    expect(read('app/get-listed-in-chatgpt/page.tsx')).toContain('Free AI Search Check')
+    const guide = read('app/get-listed-in-chatgpt/page.tsx')
+    expect(guide).toContain('href="/ai-search#check"')
+    expect(guide).toContain('Free AI Search Check')
+    expect(guide).toContain('ask every customer for a review, with no gating')
+    expect(guide).not.toContain('happy customers')
 
     for (const path of PAGES) {
       const text = read(path)

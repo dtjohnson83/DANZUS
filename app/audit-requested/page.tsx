@@ -27,7 +27,7 @@ export default async function AuditRequestedPage({
   const toneClass = view.tone === 'ok' ? legal.notice : view.tone === 'problem' ? legal.problem : undefined
 
   return (
-    <LegalPage kicker="DANZUS Holdings LLC" title="Request received">
+    <LegalPage kicker="DANZUS Holdings LLC" title={view.heading}>
       <p className={toneClass} role={view.tone === 'problem' ? 'alert' : 'status'}>
         {view.message}
       </p>

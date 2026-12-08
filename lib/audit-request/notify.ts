@@ -48,8 +48,7 @@ export async function deliverAuditRequest(
   deps: { sendEmail: (record: AuditRequest) => Promise<unknown> },
 ): Promise<void> {
   await deps.sendEmail(record).catch((error) => {
-    console.error('Audit request email failed')
-    console.error(error)
+    console.error('Audit request email failed', resendFailureCode(error))
   })
 }
 
@@ -73,10 +72,20 @@ export async function sendAuditRequestEmail(record: AuditRequest): Promise<{ sen
     { idempotencyKey: `audit-request/${record.id}`.slice(0, 256) },
   )
   if (sent.error) {
-    console.error('Audit request email was rejected', sent.error.message)
+    console.error('Audit request email was rejected', resendFailureCode(sent.error))
     return { sent: false, skipped: false }
   }
   return { sent: true, skipped: false }
+}
+
+/** Status or error code only. Never the Resend message, which can carry the request body. */
+export function resendFailureCode(error: unknown): string | number {
+  if (!error || typeof error !== 'object') return 'unknown'
+  const record = error as { statusCode?: unknown; code?: unknown; name?: unknown }
+  if (typeof record.statusCode === 'number' || typeof record.statusCode === 'string') return record.statusCode
+  if (typeof record.code === 'number' || typeof record.code === 'string') return record.code
+  if (typeof record.name === 'string' && record.name !== 'Error') return record.name
+  return 'unknown'
 }
 
 function oneLine(value: string): string {
