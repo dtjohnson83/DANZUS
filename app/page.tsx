@@ -3,9 +3,8 @@ import Image from 'next/image'
 import Link from 'next/link'
 import { ContactForm } from './ContactForm'
 import { PackageDemo } from './PackageDemo'
-import { HeroLoop } from './HeroLoop'
 import { MobileNav } from './MobileNav'
-import { PhoneMockup } from './PhoneMockup'
+import { Nb3Plate, NB3_SIZES, nb3SrcSet } from './Nb3Plate'
 import { Reveal } from './Reveal'
 import { SiteHeader } from './SiteHeader'
 import { PrimaryNav } from './PrimaryNav'
@@ -25,7 +24,7 @@ import {
 } from './site'
 import { DEMO_TRY, TEXT_BACK_TERMS } from '@/lib/front-desk/terms'
 import { FAQS, HOME_DESCRIPTION, HOME_TITLE, siteJsonLd } from '@/lib/site-schema'
-import { HERO_LOOP } from './hero-loop'
+import { StoryTrack } from './StoryTrack'
 
 const TITLE = HOME_TITLE
 const DESCRIPTION = HOME_DESCRIPTION
@@ -239,15 +238,9 @@ export default function Home() {
       <link
         rel="preload"
         as="image"
-        href={HERO_LOOP.mobile.poster}
-        media="(max-width: 767px)"
-        fetchPriority="high"
-      />
-      <link
-        rel="preload"
-        as="image"
-        href={HERO_LOOP.desktop.poster}
-        media="(min-width: 768px)"
+        href="/nb3/s1-scene-1280.webp"
+        imageSrcSet={nb3SrcSet('s1-scene')}
+        imageSizes={NB3_SIZES}
         fetchPriority="high"
       />
       <a className={styles.skip} href="#content">
@@ -268,52 +261,106 @@ export default function Home() {
       </SiteHeader>
 
       <main id="content">
-        <section className={styles.hero}>
-          <HeroLoop />
-          <div className={styles.heroShade} aria-hidden="true" />
-          <div className={styles.heroCopy}>
-            <p className={styles.label}>For your shop</p>
-            <h1>Never miss another lead.</h1>
-            <p className={styles.line}>You were under a sink. The lead texted the next guy.</p>
-            <HeroReach />
-          </div>
-        </section>
-
-        <section className={styles.scene} id="services" aria-labelledby="services-title">
-          <Reveal>
-            <p className={styles.label}>Missed call</p>
-            <h2 id="services-title">The phone rings out.</h2>
-            <p className={styles.line}>You are on the job. The lead does not wait.</p>
-            <Ghost href="#reply" section="services">
-              See the text
-            </Ghost>
-          </Reveal>
-        </section>
-
-        <section className={styles.scene} id="reply" aria-labelledby="reply-title">
-          <Reveal>
-            <p className={styles.label}>Right after</p>
-            <h2 id="reply-title">A text goes back.</h2>
-            <p className={styles.line}>Your shop&apos;s voice, on the phone they already use.</p>
-            <div className={styles.phoneStage}>
-              <PhoneMockup />
+        <StoryTrack>
+          <section className={styles.storyBeat} data-beat="0" aria-labelledby="hero-title">
+            <div className={styles.storyFrame}>
+              <div className={styles.storyLayer} data-depth="scene">
+                <Nb3Plate name="s1-scene" alt="A plumber under a kitchen sink working by headlamp" priority />
+              </div>
+              <div className={styles.storyLayer} data-depth="mid" data-dx="-5" data-dy="3">
+                <Nb3Plate name="s1-mid" alt="" eager />
+              </div>
+              <div className={styles.storyLayer} data-depth="near" data-dx="6" data-dy="0">
+                <Nb3Plate name="s1-near" alt="" eager />
+              </div>
             </div>
-            <Ghost href="#alert" section="reply">
-              See the alert
-            </Ghost>
-          </Reveal>
-        </section>
+            <div className={styles.storyVeil} aria-hidden="true" />
+            <div className={styles.storyCopy} data-copy>
+              <p className={styles.label}>For your shop</p>
+              <h1 id="hero-title">Never miss another lead.</h1>
+              <p className={styles.line}>You were under a sink. The lead texted the next guy.</p>
+              <HeroReach />
+            </div>
+          </section>
 
-        <section className={styles.scene} id="alert" aria-labelledby="alert-title">
-          <Reveal>
-            <p className={styles.label}>Your alert</p>
-            <h2 id="alert-title">You hear about it.</h2>
-            <p className={styles.line}>They say what they need. You call back when you can.</p>
-            <Ghost href="#packages" section="alert">
-              See the packages
-            </Ghost>
-          </Reveal>
-        </section>
+          <section className={styles.storyBeat} data-beat="1" id="services" aria-labelledby="services-title">
+            <div className={styles.storyFrame}>
+              <div className={styles.storyLayer} data-depth="scene">
+                <Nb3Plate name="s2-scene" alt="A phone lights up on the floor while a plumber works under the sink" />
+              </div>
+              <div className={styles.storyLayer} data-depth="near" data-dx="7" data-dy="4">
+                <Nb3Plate name="s2-near" alt="" />
+              </div>
+            </div>
+            <div className={styles.storyVeil} aria-hidden="true" />
+            <div className={styles.storyCopy} data-copy>
+              <p className={styles.label}>Missed call</p>
+              <h2 id="services-title">The phone rings out.</h2>
+              <p className={styles.line}>You are on the job. The lead does not wait.</p>
+              <div className={styles.storyActions}>
+                <Ghost href="#reply" section="services">
+                  See the text
+                </Ghost>
+              </div>
+            </div>
+          </section>
+
+          <section className={styles.storyBeat} data-beat="2" id="reply" aria-labelledby="reply-title">
+            <div className={styles.storyFrame}>
+              <div className={styles.storyLayer} data-depth="scene">
+                <Nb3Plate name="s3-scene" alt="A homeowner reads a text on her phone next to a leaking sink" />
+              </div>
+            </div>
+            <div className={styles.storyVeil} aria-hidden="true" />
+            <div className={styles.storyCopy} data-copy>
+              <p className={styles.label}>Right after</p>
+              <h2 id="reply-title">A text goes back.</h2>
+              <p className={styles.line}>Your shop&apos;s voice, on the phone they already use.</p>
+              <div className={styles.thread} aria-label="Example missed-call text-back conversation">
+                <p className={styles.msgThem} data-bubble="1">
+                  Sorry I missed you. This is Oak Street Plumbing. What do you need looked at?
+                </p>
+                <p className={styles.msgMe} data-bubble="2">
+                  Leak in the kitchen. Can you come Thursday?
+                </p>
+                <p className={styles.msgThem} data-bubble="3">
+                  Thursday at 10 is open. I will text a reminder Wednesday. What is the street?
+                </p>
+                <p className={styles.msgMe} data-bubble="4">
+                  412 Oak Street.
+                </p>
+                <p className={styles.delivered} data-bubble="5">
+                  Delivered
+                </p>
+              </div>
+              <p className={styles.storyFine}>An example missed-call text-back. Not a real customer.</p>
+              <div className={styles.storyActions}>
+                <Ghost href="#alert" section="reply">
+                  See the alert
+                </Ghost>
+              </div>
+            </div>
+          </section>
+
+          <section className={styles.storyBeat} data-beat="3" id="alert" aria-labelledby="alert-title">
+            <div className={styles.storyFrame}>
+              <div className={styles.storyLayer} data-depth="scene">
+                <Nb3Plate name="s4-scene" alt="A tradesman checks his phone on the edge of his van at dusk" />
+              </div>
+            </div>
+            <div className={styles.storyVeil} aria-hidden="true" />
+            <div className={styles.storyCopy} data-copy>
+              <p className={styles.label}>Your alert</p>
+              <h2 id="alert-title">You hear about it.</h2>
+              <p className={styles.line}>They say what they need. You call back when you can.</p>
+              <div className={styles.storyActions}>
+                <Ghost href="#packages" section="alert">
+                  See the packages
+                </Ghost>
+              </div>
+            </div>
+          </section>
+        </StoryTrack>
 
         <section className={styles.stack} id="packages" aria-labelledby="packages-title">
           <Reveal portion={0}>
@@ -341,9 +388,17 @@ export default function Home() {
                 </article>
               ))}
             </div>
-            <div className={styles.offerHead} id="site">
+          </Reveal>
+          <div className={styles.photoBand} data-band="search" id="site">
+            <div className={styles.photoMedia} data-parallax="0.18">
+              <Nb3Plate
+                name="s5-scene"
+                alt="A business owner searches on a laptop at his kitchen table in the evening"
+              />
+            </div>
+            <div className={styles.photoCopy}>
               <p className={styles.label}>Site and search</p>
-              <h3>Found before they call.</h3>
+              <h2 id="site-title">Found before they call.</h2>
               <p className={styles.line}>A site and search, on the same menu.</p>
               <p className={styles.priceNote}>
                 DANZUS provides <Link href="/small-business-ai-help">AI help for small businesses</Link> in Sacramento,
@@ -356,6 +411,8 @@ export default function Home() {
                 you start Google and AI search at $199 a month.
               </p>
             </div>
+          </div>
+          <Reveal>
             <div className={styles.packages}>
               {SITE_OFFERINGS.map((item) => (
                 <article className={styles.package} key={item.name}>
@@ -418,6 +475,30 @@ export default function Home() {
         </section>
 
         <section className={styles.scene} id="about" aria-labelledby="about-title">
+          <div className={styles.photoBand} data-band="close">
+            <div className={styles.photoMedia} data-parallax="0.14">
+              <Nb3Plate name="s5-scene" alt="" />
+            </div>
+            <div className={styles.photoCopy}>
+              <p className={styles.label}>About</p>
+              <h2 id="about-title">Dan Johnson, Folsom.</h2>
+              <p className={styles.line}>He lives in Folsom and sets this up for local shops.</p>
+              <div className={styles.photoActions}>
+                <a
+                  className={styles.solid}
+                  href={CONTACT_PHONE_TEL}
+                  data-track="call_click"
+                  data-track-location="section"
+                  data-track-label="Call or text Dan"
+                  data-track-section="about"
+                >
+                  Call or text Dan
+                  <span aria-hidden="true">→</span>
+                </a>
+              </div>
+              <p className={styles.line}>Or request a call back. Dan will call you within one business day.</p>
+            </div>
+          </div>
           <Reveal>
             <div className={styles.about}>
               <figure>
@@ -444,10 +525,7 @@ export default function Home() {
                 </figcaption>
               </figure>
               <div>
-                <p className={styles.label}>About</p>
-                <h2 id="about-title">Dan Johnson, Folsom.</h2>
                 <div className={styles.bio}>
-                  <p>He lives in Folsom and sets this up for local shops.</p>
                   <p>Sacramento, Roseville, and El Dorado Hills are in range.</p>
                   <p>Builds AI tools for large companies. Former Royal Australian Air Force.</p>
                   <p>The company is DANZUS Holdings LLC.</p>
@@ -469,18 +547,6 @@ export default function Home() {
                   </a>
                 </p>
                 <SmsDisclosure />
-                <a
-                  className={styles.solid}
-                  href={CONTACT_PHONE_TEL}
-                  data-track="call_click"
-                  data-track-location="section"
-                  data-track-label="Call or text Dan"
-                  data-track-section="about"
-                >
-                  Call or text Dan
-                  <span aria-hidden="true">→</span>
-                </a>
-                <p className={styles.line}>Or request a call back. Dan will call you within one business day.</p>
                 <p className={styles.priceNote}>{DEMO_TRY}</p>
                 <p className={styles.priceNote}>
                   Monthly plans renew each month until you cancel: $99, $49, $199, or $299, as listed above. Cancel

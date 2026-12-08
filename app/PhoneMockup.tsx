@@ -6,7 +6,7 @@ import styles from './home.module.css'
 const MESSAGES = [
   {
     side: 'in' as const,
-    text: 'Sorry I missed you. This is North Side Roofing. What do you need looked at?',
+    text: 'Sorry I missed you. This is Oak Street Plumbing. What do you need looked at?',
   },
   { side: 'out' as const, text: 'Leak in the kitchen. Can you come Thursday?' },
   {
@@ -182,9 +182,9 @@ export function PhoneMockup() {
                 <span className={styles.backCount}>3</span>
               </div>
               <div className={styles.who}>
-                <div className={styles.avatar}>NS</div>
+                <div className={styles.avatar}>OS</div>
                 <strong>
-                  North Side Roofing <span className={styles.nameChevron}>›</span>
+                  Oak Street Plumbing <span className={styles.nameChevron}>›</span>
                 </strong>
               </div>
               <svg className={styles.facetime} width="25" height="16" viewBox="0 0 25 16" fill="none" aria-hidden="true">
