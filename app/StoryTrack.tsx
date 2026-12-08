@@ -155,7 +155,8 @@ export function StoryTrack({ children }: { children: ReactNode }) {
 
     function bandParallax() {
       const bands = document.querySelectorAll<HTMLElement>('[data-parallax]')
-      if (reduceQuery.matches || narrowQuery.matches) {
+      const stackedBand = window.matchMedia('(max-width: 1100px)').matches
+      if (reduceQuery.matches || stackedBand) {
         bands.forEach((band) => {
           band.style.transform = ''
         })

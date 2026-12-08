@@ -285,8 +285,16 @@ export default function Home() {
 
           <section className={styles.storyBeat} data-beat="1" id="services" aria-labelledby="services-title">
             <div className={styles.storyFrame}>
-              <div className={styles.storyLayer} data-depth="scene">
-                <Nb3Plate name="s2-scene" alt="A phone lights up on the floor while a plumber works under the sink" />
+              <div className={`${styles.storyLayer} ${styles.storyLayerScene}`} data-depth="scene">
+                <div className={styles.scenePlate}>
+                  <Nb3Plate name="s2-scene" alt="A phone lights up on the floor while a plumber works under the sink" />
+                  <div className={styles.phoneGlass}>
+                    <p className={styles.phoneIn}>
+                      Sorry we missed your call! This is Oak Street Plumbing. What can we help with?
+                    </p>
+                    <p className={styles.phoneOut}>The kitchen sink is leaking.</p>
+                  </div>
+                </div>
               </div>
               <div className={styles.storyLayer} data-depth="near" data-dx="7" data-dy="4">
                 <Nb3Plate name="s2-near" alt="" />
@@ -477,11 +485,10 @@ export default function Home() {
         <section className={styles.scene} id="about" aria-labelledby="about-title">
           <div className={styles.photoBand} data-band="close">
             <div className={styles.photoMedia} data-parallax="0.14">
-              <Nb3Plate name="s5-scene" alt="" />
+              <Nb3Plate name="s4-scene" alt="A work van in a driveway at dusk" />
             </div>
             <div className={styles.photoCopy}>
               <p className={styles.label}>About</p>
-              <h2 id="about-title">Dan Johnson, Folsom.</h2>
               <p className={styles.line}>He lives in Folsom and sets this up for local shops.</p>
               <div className={styles.photoActions}>
                 <a
@@ -525,6 +532,8 @@ export default function Home() {
                 </figcaption>
               </figure>
               <div>
+                <p className={styles.label}>About</p>
+                <h2 id="about-title">Dan Johnson, Folsom.</h2>
                 <div className={styles.bio}>
                   <p>Sacramento, Roseville, and El Dorado Hills are in range.</p>
                   <p>Builds AI tools for large companies. Former Royal Australian Air Force.</p>

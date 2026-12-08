@@ -74,7 +74,7 @@
 }
 
 .header[data-solid='true'] {
-  background: #0b1410;
+  background: rgba(11, 20, 16, 0.92);
   border-bottom-color: rgba(243, 236, 223, 0.14);
   backdrop-filter: blur(14px);
   -webkit-backdrop-filter: blur(14px);
@@ -2621,8 +2621,8 @@
 .storyBeat[data-beat='2'] { z-index: 3; --focus: 78% 40%; }
 .storyBeat[data-beat='3'] { z-index: 4; --focus: 74% 52%; }
 
-.photoBand[data-band='search'] { --focus: 74% 46%; }
-.photoBand[data-band='close'] { --focus: 82% 42%; }
+.photoBand[data-band='search'] { --focus: 78% 46%; }
+.photoBand[data-band='close'] { --focus: 14% 50%; }
 
 .storyBeat:not([data-beat='0']) {
   opacity: 0;
@@ -2644,6 +2644,66 @@
   height: 100%;
   object-fit: cover;
   object-position: var(--focus, 60% 58%);
+}
+
+.storyLayerScene {
+  container-type: size;
+}
+
+.scenePlate {
+  position: absolute;
+  width: max(100cqi, calc(100cqb * 16 / 9));
+  height: max(100cqb, calc(100cqi * 9 / 16));
+  left: 58%;
+  top: 72%;
+  transform: translate(-58%, -72%);
+  container-type: size;
+}
+
+.scenePlate img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: fill;
+  object-position: center;
+}
+
+.phoneGlass {
+  position: absolute;
+  z-index: 2;
+  left: 60%;
+  top: 75.7%;
+  width: 11.6%;
+  height: 6.8%;
+  transform: rotate(-16deg);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 0.35em;
+  pointer-events: none;
+  font-size: 0.58cqi;
+  line-height: 1.15;
+}
+
+.phoneGlass p {
+  margin: 0;
+  max-width: 100%;
+  padding: 0.28em 0.45em;
+  border-radius: 0.55em;
+}
+
+.phoneIn {
+  align-self: flex-start;
+  background: #ececee;
+  color: #14161a;
+}
+
+.phoneOut {
+  align-self: flex-end;
+  width: fit-content;
+  max-width: 86%;
+  background: #0066d6;
+  color: #fff;
 }
 
 .storyVeil {
@@ -2788,21 +2848,34 @@
   inset: 0;
   pointer-events: none;
   background:
-    linear-gradient(90deg, rgba(11, 20, 16, 0.94) 0%, rgba(11, 20, 16, 0.9) 26%, rgba(11, 20, 16, 0.62) 40%, rgba(11, 20, 16, 0.16) 58%),
+    linear-gradient(90deg, rgba(11, 20, 16, 0.94) 0%, rgba(11, 20, 16, 0.9) 28%, rgba(11, 20, 16, 0.55) 40%, rgba(11, 20, 16, 0) 54%),
     linear-gradient(180deg, rgba(11, 20, 16, 0.45) 0%, rgba(11, 20, 16, 0) 16%, rgba(11, 20, 16, 0) 78%, #0b1410 100%);
+}
+
+.photoBand[data-band='close'] .photoMedia {
+  overflow: hidden;
+}
+
+.photoBand[data-band='close'] .photoMedia img {
+  object-position: 12% 48%;
+  transform: scale(2.15);
+  transform-origin: 12% 48%;
 }
 
 .photoCopy {
   position: relative;
   z-index: 1;
-  width: min(1120px, calc(100% - 48px));
-  margin-inline: auto;
+  width: min(26rem, 24vw);
+  margin-left: 40px;
+  margin-right: auto;
   padding: calc(var(--nav-h) + 36px) 0 72px;
 }
 
+.photoCopy h2,
 .photoCopy .line,
-.photoCopy .priceNote {
-  max-width: 22rem;
+.photoCopy .priceNote,
+.photoActions {
+  max-width: 100%;
 }
 
 .photoActions {
@@ -2957,17 +3030,14 @@
   }
 
   .storyCopy h1,
-  .storyCopy h2,
-  .photoCopy h2 {
+  .storyCopy h2 {
     font-size: clamp(2.4rem, 12vw, 3.4rem);
     text-shadow: none;
   }
 
   .storyCopy .line,
   .storyCopy .label,
-  .storyFine,
-  .photoCopy .line,
-  .photoCopy .label {
+  .storyFine {
     text-shadow: none;
   }
 
@@ -2979,6 +3049,25 @@
     transform: none !important;
   }
 
+}
+
+@media (max-width: 767px) {
+  .scenePlate {
+    width: max(190cqi, calc(190cqb * 16 / 9));
+    height: max(190cqb, calc(190cqi * 9 / 16));
+    left: 66%;
+    top: 82%;
+    transform: translate(-66%, -82%);
+  }
+
+  .phoneGlass {
+    top: 73.4%;
+    height: 7.2%;
+    font-size: 0.7cqi;
+  }
+}
+
+@media (max-width: 1100px) {
   .photoBand {
     display: flex;
     flex-direction: column;
@@ -3013,8 +3102,21 @@
   }
 
   .photoCopy {
-    width: min(1120px, calc(100% - 40px));
-    padding: 20px 0 12px;
+    width: min(40rem, calc(100% - 40px));
+    margin-left: auto;
+    margin-right: auto;
+    padding: 22px 0 16px;
+  }
+
+  .photoCopy h2,
+  .photoCopy .line,
+  .photoCopy .label,
+  .photoCopy .priceNote {
+    text-shadow: none;
+  }
+
+  .photoCopy h2 {
+    font-size: clamp(2.4rem, 6vw, 4rem);
   }
 }
 
