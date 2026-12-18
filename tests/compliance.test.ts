@@ -185,6 +185,9 @@ describe('compliance copy', () => {
       expect(text).toContain('Text (916) 404-6129')
       expect(html).not.toContain('Call or text Dan')
     }
+
+    const headerHtml = renderToStaticMarkup(createElement(HeaderReach))
+    expect(headerHtml).toContain('> (916) 404-6129<')
   })
 
   it('puts the same renewal facts on the pricing section and the cancel page', () => {

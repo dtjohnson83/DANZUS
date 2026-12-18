@@ -162,7 +162,7 @@ export function HeaderReach() {
         data-track-label={`Text ${CONTACT_PHONE_DISPLAY}`}
         data-track-section="nav"
       >
-        Text <span className={styles.reachSame}>{CONTACT_PHONE_DISPLAY}</span>
+        Text<span className={styles.reachSame}> {CONTACT_PHONE_DISPLAY}</span>
       </a>
       <a href={mailto} data-track="cta_click" data-track-label={CONTACT_EMAIL} data-track-section="nav">
         {CONTACT_EMAIL}
