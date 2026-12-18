@@ -176,14 +176,18 @@ describe('compliance copy', () => {
 
     for (const node of [createElement(HeaderReach), createElement(HeroReach)]) {
       const html = renderToStaticMarkup(node)
+      const text = html.replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ')
       expect(html).toContain('(916) 404-6129')
       expect(html).toContain('dan@danzus.co')
       expect(html).toContain('href="tel:+19164046129"')
       expect(html).toContain('href="sms:+19164046129"')
-      expect(html).toContain('Call (916) 404-6129')
-      expect(html).toContain('Text (916) 404-6129')
+      expect(text).toContain('Call (916) 404-6129')
+      expect(text).toContain('Text (916) 404-6129')
       expect(html).not.toContain('Call or text Dan')
     }
+
+    const headerHtml = renderToStaticMarkup(createElement(HeaderReach))
+    expect(headerHtml).toContain('> (916) 404-6129<')
   })
 
   it('puts the same renewal facts on the pricing section and the cancel page', () => {

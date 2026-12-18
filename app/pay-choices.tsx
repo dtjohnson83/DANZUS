@@ -156,12 +156,13 @@ export function HeaderReach() {
       </a>
       <a
         href={CONTACT_PHONE_SMS}
+        aria-label={`Text ${CONTACT_PHONE_DISPLAY}`}
         data-track="text_click"
         data-track-location="nav"
         data-track-label={`Text ${CONTACT_PHONE_DISPLAY}`}
         data-track-section="nav"
       >
-        Text {CONTACT_PHONE_DISPLAY}
+        Text<span className={styles.reachSame}> {CONTACT_PHONE_DISPLAY}</span>
       </a>
       <a href={mailto} data-track="cta_click" data-track-label={CONTACT_EMAIL} data-track-section="nav">
         {CONTACT_EMAIL}

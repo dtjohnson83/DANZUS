@@ -120,6 +120,12 @@
   text-decoration: none;
 }
 
+/* The link is inline-flex, which drops a space that sits between two items.
+   The space lives inside the number so it still shows on tablet and desktop. */
+.reachSame {
+  white-space: pre;
+}
+
 .brand {
   display: inline-flex;
   align-items: center;
@@ -310,20 +316,33 @@
   }
 
   .page {
-    --nav-h: 148px;
+    --nav-h: 104px;
   }
 
   .headerInner {
-    min-height: 64px;
-    gap: 10px;
+    min-height: 0;
+    gap: 0 12px;
+    padding-top: 4px;
   }
 
   .headerReach {
     flex: 1 1 100%;
+    flex-wrap: nowrap;
     order: 3;
     justify-content: flex-start;
     margin-left: 0;
-    padding-bottom: 8px;
+    gap: 0 14px;
+    padding-bottom: 2px;
+  }
+
+  .headerReach a {
+    font-size: 0.8rem;
+    white-space: nowrap;
+  }
+
+  /* The call link already shows the number. Hide the repeat so email fits on this row. */
+  .headerReach .reachSame {
+    display: none;
   }
 
   .call {
@@ -2646,66 +2665,6 @@
   object-position: var(--focus, 60% 58%);
 }
 
-.storyLayerScene {
-  container-type: size;
-}
-
-.scenePlate {
-  position: absolute;
-  width: max(100cqi, calc(100cqb * 16 / 9));
-  height: max(100cqb, calc(100cqi * 9 / 16));
-  left: 58%;
-  top: 72%;
-  transform: translate(-58%, -72%);
-  container-type: size;
-}
-
-.scenePlate img {
-  display: block;
-  width: 100%;
-  height: 100%;
-  object-fit: fill;
-  object-position: center;
-}
-
-.phoneGlass {
-  position: absolute;
-  z-index: 2;
-  left: 60%;
-  top: 75.7%;
-  width: 11.6%;
-  height: 6.8%;
-  transform: rotate(-16deg);
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-  gap: 0.35em;
-  pointer-events: none;
-  font-size: 0.58cqi;
-  line-height: 1.15;
-}
-
-.phoneGlass p {
-  margin: 0;
-  max-width: 100%;
-  padding: 0.28em 0.45em;
-  border-radius: 0.55em;
-}
-
-.phoneIn {
-  align-self: flex-start;
-  background: #ececee;
-  color: #14161a;
-}
-
-.phoneOut {
-  align-self: flex-end;
-  width: fit-content;
-  max-width: 86%;
-  background: #0066d6;
-  color: #fff;
-}
-
 .storyVeil {
   position: absolute;
   inset: 0;
@@ -3019,7 +2978,7 @@
     top: auto;
     width: min(1120px, calc(100% - 40px));
     margin-inline: auto;
-    padding: 24px 0 8px;
+    padding: 36px 0 12px;
     opacity: 1 !important;
     transform: none !important;
     background: none;
@@ -3049,21 +3008,23 @@
     transform: none !important;
   }
 
-}
-
-@media (max-width: 767px) {
-  .scenePlate {
-    width: max(190cqi, calc(190cqb * 16 / 9));
-    height: max(190cqb, calc(190cqi * 9 / 16));
-    left: 66%;
-    top: 82%;
-    transform: translate(-66%, -82%);
+  .storyBeat[data-beat='1'] {
+    --focus: 62% 48%;
   }
 
-  .phoneGlass {
-    top: 73.4%;
-    height: 7.2%;
-    font-size: 0.7cqi;
+  .thread {
+    gap: 8px;
+    margin-top: 14px;
+  }
+
+  .msgThem,
+  .msgMe {
+    font-size: 0.9rem;
+    padding: 8px 12px;
+  }
+
+  .storyBeat[data-beat='2'] .storyCopy {
+    padding-bottom: 20px;
   }
 }
 
