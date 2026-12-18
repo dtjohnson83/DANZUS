@@ -285,16 +285,8 @@ export default function Home() {
 
           <section className={styles.storyBeat} data-beat="1" id="services" aria-labelledby="services-title">
             <div className={styles.storyFrame}>
-              <div className={`${styles.storyLayer} ${styles.storyLayerScene}`} data-depth="scene">
-                <div className={styles.scenePlate}>
-                  <Nb3Plate name="s2-scene" alt="A phone lights up on the floor while a plumber works under the sink" />
-                  <div className={styles.phoneGlass}>
-                    <p className={styles.phoneIn}>
-                      Sorry we missed your call! This is Oak Street Plumbing. What can we help with?
-                    </p>
-                    <p className={styles.phoneOut}>The kitchen sink is leaking.</p>
-                  </div>
-                </div>
+              <div className={styles.storyLayer} data-depth="scene">
+                <Nb3Plate name="s2-scene" alt="A phone lights up on the floor while a plumber works under the sink" />
               </div>
               <div className={styles.storyLayer} data-depth="near" data-dx="7" data-dy="4">
                 <Nb3Plate name="s2-near" alt="" />
