@@ -18,7 +18,11 @@ describe('About Dan', () => {
 
   it('uses only the approved founder facts, with no dashes or banned names', () => {
     const copy = [DAN_JOHNSON.name, DAN_JOHNSON.role, ...DAN_JOHNSON.paragraphs, DAN_JOHNSON.linkedinLabel].join(' ')
-    expect(copy).toContain("Daniel 'Dan' Johnson")
+    expect(DAN_JOHNSON.name).toBe('Dan Johnson')
+    expect(DAN_JOHNSON.paragraphs[0]).toBe('Dan Johnson is the founder of DANZUS, pronounced dans-us.')
+    expect(copy).toContain('Dan Johnson')
+    expect(copy).not.toContain("Daniel 'Dan' Johnson")
+    expect(copy).not.toContain('Daniel')
     expect(copy).toContain('pronounced dans-us')
     expect(copy).toContain('lead engineer who builds and rolls out AI systems for large companies')
     expect(copy).toContain('Royal Australian Air Force until 2012')
