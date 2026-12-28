@@ -1,153 +1,34 @@
-# DANZUS Holdings LLC
+# DANZUS Back Office
 
-DANZUS provides AI help for small businesses in Sacramento, Folsom, Roseville,
-El Dorado Hills, and nearby. That help is missed-call text-back, a website
-built so the next step is a call or a lead, and Google and AI search so Google
-and ChatGPT can describe the shop. DANZUS Holdings LLC is in Folsom,
-California. Dan Johnson lives and works from Folsom. Mail goes to 2108 N St #18348, Sacramento, CA 95816. That is a mailing address, not a shop to visit.
-Missed-call
-text-back is $99 a month after a free 14-day pilot. No card needed. No setup fee.
-Month to month. The 14 days start when customer texts can go out. It does not
-become a paid plan unless you say yes in writing. That is the founding client
-price. After 3 to 5 happy founding clients, new shops pay $149 a month.
-Founding clients who start at $99 keep $99. A website is $1,500 one time,
-plus $49 a month for hosting and small edits. Google and AI search is $199 a
-month. DANZUS Growth is $299 a month.
+DANZUS Back Office is for Brisbane and South East Queensland builders, sparkies,
+plumbers and concreters. The promise is simple: off the tools by 5, not quoting at 9.
 
-Contact: call or text (916) 404-6129, or email dan@danzus.co.
-Mail: DANZUS Holdings LLC, 2108 N St #18348, Sacramento, CA 95816. Not a shop to visit.
+The four workflows are missed-call text-back on a +61 4 mobile, voice-note to quote
+from the ute with 10% GST, quote and overdue invoice nudges, and written variation
+sign-off by text. Drafts wait on the phone. Nothing goes to a client until the
+tradie checks it and taps send.
+
+Setup is one 45-minute screen-share show-and-tell. It sits with Xero, ServiceM8,
+Tradify, email, and SMS. A part-time office hire is often A$3,500 or more a month
+plus 12% super, which is A$46,000 or more a year. Founding-client pricing is
+tailored on a 2-minute live demo. This site does not publish an AUD subscription price.
+
+Contact: email dan@danzus.co or book at https://danzus.co/#demo.
 LinkedIn: https://linkedin.com/in/danjohnsondata
 Website: https://danzus.co
+Operated by DANZUS Holdings LLC.
 
-## What the assistant does
+Sample jobs on the site are fictional. Demo SMS uses the ACMA fictional mobile
+0491 570 156. Quote samples use Australian dollars and 10% GST.
 
-- Missed-call text-back right after the missed call. The text asks what they need, and the owner gets an alert and calls back.
-- Replies to website and Facebook leads.
-- Quote follow-up.
-- Google review requests after a finished job.
-- Sort your email, invoice nudges, and a weekly summary.
-- Answers to hours, service area, and which jobs the shop takes.
+## Suburbs named on the site
 
-Most of it is ready to go, and the rest is written for your shop. Front Desk
-texts the missed caller, asks what they need, and alerts the owner, who calls
-back. The owner reads the replies. A person signs off on anything risky
-before it reaches a customer. Each month DANZUS reads what went out and fixes
-what sounds off. Missed-call text-back has no setup fee.
-
-## Website
-
-A custom site for one local business. It is fast on a phone and built so the
-next step is a call or a lead: the services, the towns covered, tap to call,
-and a way to send a lead. $1,500 one time, plus $49 a month for hosting and
-small edits. Paid 50% up front and 50% at launch. The client keeps the site.
-
-## Google and AI search
-
-Your Google listing, the towns you serve, pages Google and ChatGPT can read, and a ChatGPT business profile claimed and kept up to date where ChatGPT supports your type of business.
-$199 a month.
-
-## Free AI visibility audit
-
-A one-page report for a shop anywhere in the United States. It shows where you show up when customers ask ChatGPT or Google, who gets named instead, and the simple fixes. Free. No text is sent from the request form.
-https://danzus.co/ai-visibility-audit
-
-## Are you in ChatGPT report
-
-A one-time $199 report. Shops also look for this as ChatGPT SEO, answer engine optimization, or generative engine optimization. If you start Google and AI search at $199 a month, this $199 is credited. That covers the first month of the plan.
-https://danzus.co/are-you-in-chatgpt
-
-## Google Business Profile tune-up
-
-One time and remote, for a shop anywhere in the United States. People still search for this as Google My Business. $99 is a written fix list from the public listing. No login. $199 updates categories, description, services, photos the owner sends, hours, and Q&A, plus a short weekly to-do list. The owner grants manager access and can revoke it. DANZUS never asks for the Google password. No review gating, no fake reviews, and no paid review schemes.
-https://danzus.co/google-business-profile-tune-up
-
-## DANZUS Growth
-
-Missed-call text-back, Google and AI search, and hosting, together. $299 a
-month. With a 6-month commitment, the website is $750 instead of $1,500. If you cancel before month 6, the website is $1,500 and we bill the other $750. Hosting
-and small edits stay on the monthly plan.
-
-## Packages
-
-These describe the work. They are not a separate price list. The prices are
-the menu above.
-
-### Missed call
-
-A missed call becomes a text and an alert. The text asks what they need. The
-owner calls back.
-
-### Estimate to payment
-
-An estimate becomes money in the account: draft the estimate, follow up, send
-the invoice, and chase the payment.
-
-### Job Closeout
-
-A finished job leaves a review and a referral: completion photos, a review
-request, and a referral ask.
-
-### Back Office
-
-The inbox, the bills, and the week land in one place: sort your email,
-enter bills into your bookkeeping, and a weekly summary for the owner.
-
-### Customer Service
-
-The customer gets an answer, a status, or a person: FAQ answers, job or order
-status, and a handoff.
-
-Narrated demos, about 75 seconds, with burned-in captions:
-
-- https://ic048emi0kpty2jd.public.blob.vercel-storage.com/demos/01-lead-to-booked-job.mp4
-- https://ic048emi0kpty2jd.public.blob.vercel-storage.com/demos/02-quote-to-cash.mp4
-- https://ic048emi0kpty2jd.public.blob.vercel-storage.com/demos/03-job-closeout.mp4
-- https://ic048emi0kpty2jd.public.blob.vercel-storage.com/demos/04-back-office.mp4
-- https://ic048emi0kpty2jd.public.blob.vercel-storage.com/demos/05-customer-service.mp4
-
-## Prices
-
-- Missed-call text-back: $99 a month after a free 14-day pilot. No card needed. No setup fee. Month to month. The 14 days start when customer texts can go out. It does not become a paid plan unless you say yes in writing. Founding client price. After 3 to 5 happy founding clients, new shops pay $149 a month. Founding clients who start at $99 keep $99.
-- Website: $1,500 one time, plus $49 a month for hosting and small edits. Paid 50% up front and 50% at launch. The client keeps the site.
-- Google and AI search: $199 a month.
-- DANZUS Growth: $299 a month for missed-call text-back, Google and AI search, and hosting. With a 6-month commitment, the website is $750. If you cancel before month 6, the website is $1,500 and we bill the other $750.
-
-Those monthly charges renew each month at the same price until the customer cancels. Cancel online at https://danzus.co/cancel, email dan@danzus.co, or call (916) 404-6129. The $1,500 website build does not renew. If you stay on DANZUS Growth for 6 months, the website costs $750 instead of $1,500. You pay it once. If you cancel before month 6, the website is $1,500 and we bill the other $750.
-
-## Questions
-
-- What does it cost? Missed-call text-back is $99 a month after a free 14-day pilot. No card needed. No setup fee. Month to month. The 14 days start when customer texts can go out. It does not become a paid plan unless you say yes in writing. That is the founding client price. After 3 to 5 happy founding clients, new shops pay $149 a month. Founding clients who start at $99 keep $99. A website is $1,500 one time, plus $49 a month for hosting and small edits, paid 50% up front and 50% at launch. The client keeps the site. Google and AI search is $199 a month. DANZUS Growth is $299 a month for text-back, Google and AI search, and hosting. With a 6-month commitment, the website is $750. If you cancel before month 6, the website is $1,500 and we bill the other $750.
-- How long does setup take? The free call picks the first job. Most of it is ready to go, and the rest is written for your shop. Then it is connected to tools the shop already uses. Missed-call text-back has no setup fee.
-- Do I need new software? No.
-- Is it secure? A person signs off on anything risky before it goes out. Mobile phone numbers and SMS opt-in data and consent are not shared with any third parties or affiliates. https://danzus.co/privacy
-- What if the AI says something wrong? Risky messages wait for a person. Each month DANZUS reads what was sent and fixes what sounds off. An upset customer gets the owner.
-- Do you work in person? Dan is in Folsom. The free call is by phone. The service area is Sacramento, Folsom, Roseville, El Dorado Hills, and nearby.
-
-## SMS
-
-DANZUS Text Messaging Program. When you call or text (916) 404-6129, or enter
-your number on the contact form and check the SMS consent box, you agree to
-receive a missed-call reply. If you check the box on the contact form, we send
-at most one confirmation text about your request. Msg and data rates may apply.
-Reply STOP to opt out at any time. Reply HELP for help, or contact
-dan@danzus.co or (916) 404-6129. Consent is not a condition of purchase.
-Carriers are not liable for delayed or undelivered messages. Privacy:
-https://danzus.co/privacy Terms: https://danzus.co/terms
+Paddington, Chermside, Redcliffe, North Lakes, and the wider Brisbane and South East
+Queensland trade area.
 
 ## Pages
 
 - https://danzus.co/
-- https://danzus.co/front-desk
-- https://danzus.co/ai-receptionist
-- https://danzus.co/hvac-answering-service
-- https://danzus.co/plumber-answering-service
-- https://danzus.co/small-business-ai-help
-- https://danzus.co/ai-search
-- https://danzus.co/get-listed-in-chatgpt
-- https://danzus.co/ai-visibility-audit
-- https://danzus.co/are-you-in-chatgpt
-- https://danzus.co/google-business-profile-tune-up
 - https://danzus.co/privacy
 - https://danzus.co/terms
 - https://danzus.co/cancel
-- https://danzus.co/llms.txt

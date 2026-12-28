@@ -1,42 +1,38 @@
-import { hanken, plexMono, saira } from './brand-fonts'
-
 export default function NotFound() {
   return (
     <div
-      className={hanken.className}
       style={{
         minHeight: '100vh',
         display: 'flex',
         flexDirection: 'column',
         alignItems: 'center',
         justifyContent: 'center',
-        background: '#15181D',
-        color: '#ECE6DA',
+        background: '#E4E2DC',
+        color: '#141614',
+        fontFamily: 'var(--font-plex-sans), system-ui, sans-serif',
       }}
     >
       <h1
-        className={saira.className}
         style={{
+          fontFamily: 'var(--font-archivo), sans-serif',
           fontSize: '96px',
-          fontWeight: 700,
+          fontWeight: 900,
           textTransform: 'uppercase',
-          letterSpacing: '-0.005em',
+          letterSpacing: '-0.02em',
           lineHeight: 1,
           marginBottom: '16px',
         }}
       >
         404
       </h1>
-      <p style={{ color: '#6B7178', fontSize: '16px' }}>Page not found.</p>
+      <p style={{ color: '#555B56', fontSize: '16px' }}>Page not found.</p>
       <a
         href="/"
-        className={plexMono.className}
         style={{
           marginTop: '32px',
-          color: '#F2A23C',
-          fontSize: '11px',
-          textTransform: 'uppercase',
-          letterSpacing: '0.16em',
+          color: '#165B38',
+          fontSize: '14px',
+          fontWeight: 700,
         }}
       >
         Return home

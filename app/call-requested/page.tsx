@@ -3,10 +3,10 @@ import Link from 'next/link'
 import { LegalPage } from '../LegalPage'
 import legal from '../legal.module.css'
 import { confirmationView } from '@/lib/call-request/copy'
-import { CONTACT_PHONE_DISPLAY, CONTACT_PHONE_TEL } from '../site'
+import { CONTACT_EMAIL } from '../site'
 
-const TITLE = 'Request a call back | DANZUS Holdings LLC'
-const DESCRIPTION = 'Confirmation for a DANZUS call-back request.'
+const TITLE = 'Demo request | DANZUS Back Office'
+const DESCRIPTION = 'Confirmation for a DANZUS Back Office demo request.'
 
 export const dynamic = 'force-dynamic'
 
@@ -27,15 +27,15 @@ export default async function CallRequestedPage({
   const toneClass = view.tone === 'ok' ? legal.notice : view.tone === 'problem' ? legal.problem : undefined
 
   return (
-    <LegalPage kicker="DANZUS Holdings LLC" title="Request a call back">
+    <LegalPage kicker="DANZUS Back Office" title="Demo request">
       <p className={toneClass} role={view.tone === 'problem' ? 'alert' : 'status'}>
         {view.message}
       </p>
       <p>
-        <Link href="/#about">Back to the form</Link>
+        <Link href="/#demo">Back to the form</Link>
       </p>
       <p>
-        <a href={CONTACT_PHONE_TEL}>Call {CONTACT_PHONE_DISPLAY}</a>
+        <a href={`mailto:${CONTACT_EMAIL}`}>Email {CONTACT_EMAIL}</a>
       </p>
     </LegalPage>
   )

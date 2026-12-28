@@ -32,12 +32,14 @@ describe('package demo videos', () => {
   })
 
   it('allows the Blob host in next/image', () => {
-    expect(nextConfig.images.remotePatterns).toEqual([
-      {
-        protocol: 'https',
-        hostname: DEMO_BLOB_HOST,
-        pathname: '/demos/**',
-      },
-    ])
+    expect(nextConfig.images.remotePatterns).toEqual(
+      expect.arrayContaining([
+        {
+          protocol: 'https',
+          hostname: DEMO_BLOB_HOST,
+          pathname: '/demos/**',
+        },
+      ]),
+    )
   })
 })

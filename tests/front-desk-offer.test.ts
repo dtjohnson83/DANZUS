@@ -67,10 +67,9 @@ describe('Front Desk offer pages', () => {
 
   it('links the new pages from the homepage and drops the card-up-front pilot', () => {
     const home = read('app/page.tsx')
-    expect(home).toContain('href="/front-desk"')
-    expect(home).toContain('href="/ai-receptionist"')
-    expect(home).toContain('href="/hvac-answering-service"')
-    expect(home).toContain('href="/plumber-answering-service"')
+    expect(home).toContain('Book a 2-Minute Demo')
+    expect(home).toContain('Missed-Call Text-Back')
+    expect(home).not.toContain('href="/front-desk"')
     expect(home).not.toContain('30-day')
     expect(home).not.toContain('Add a card')
 

@@ -65,9 +65,9 @@ describe('call request page address', () => {
   it('keeps a same-site URL and drops the query string', () => {
     expect(pickPageUrl('https://danzus.co/?utm=1#about', null, 'danzus.co')).toBe('https://danzus.co/#about')
     expect(pickPageUrl('https://evil.test/', 'https://danzus.co/pricing', 'danzus.co')).toBe('https://danzus.co/pricing')
-    expect(pickPageUrl('not a url', null, 'danzus.co')).toBe('https://danzus.co/#about')
+    expect(pickPageUrl('not a url', null, 'danzus.co')).toBe('https://danzus.co/#demo')
     expect(pickPageUrl('http://localhost:3000/#about', null, 'localhost:3000')).toBe('http://localhost:3000/#about')
-    expect(pickPageUrl('http://danzus.co/#about', null, 'danzus.co')).toBe('https://danzus.co/#about')
+    expect(pickPageUrl('http://danzus.co/#about', null, 'danzus.co')).toBe('https://danzus.co/#demo')
   })
 })
 
@@ -170,7 +170,7 @@ describe('call request responses', () => {
     const failed = responseFor({ type: 'error' }, 'application/json')
     expect(failed.status).toBe(500)
     expect(await failed.json()).toEqual({ ok: false, code: 'error' })
-    expect(messageForCode('error', false)).toContain('(916) 404-6129')
+    expect(messageForCode('error', false)).toContain('dan@danzus.co')
     expect(messageForCode('saved', true)).toBe(CALL_REQUEST_SUCCESS)
 
     const page = responseFor({ type: 'saved', record: null }, 'text/html')
@@ -178,7 +178,7 @@ describe('call request responses', () => {
     expect(page.headers.get('location')).toBe('/call-requested?status=saved')
     expect(responseFor({ type: 'rejected' }, 'text/html').headers.get('location')).toBe('/call-requested?status=error')
     expect(confirmationView('saved').message).toBe(CALL_REQUEST_SUCCESS)
-    expect(confirmationView('error').message).toContain('(916) 404-6129')
+    expect(confirmationView('error').message).toContain('dan@danzus.co')
   })
 })
 
@@ -279,7 +279,7 @@ describe('call request form copy', () => {
     const form = readFileSync('app/ContactForm.tsx', 'utf8')
     expect(form).toContain('method="post"')
     expect(form).toContain('action="/api/call-request"')
-    expect(form).toContain('Request a call back')
+    expect(form).toContain('Book a 2-Minute Demo')
     expect(form).toContain('name="companyWebsite"')
     expect(form).toContain('name="phone"')
     expect(form).toContain('required')
@@ -289,12 +289,12 @@ describe('call request form copy', () => {
     expect(form).not.toMatch(/—/)
 
     const home = readFileSync('app/page.tsx', 'utf8')
-    expect(home).toContain('Or request a call back. Dan will call you within one business day.')
+    expect(home).toContain('Book a 2-Minute Demo')
     expect(home).not.toContain('A number on the form is optional.')
 
     const privacy = readFileSync('app/privacy/page.tsx', 'utf8').replace(/\s+/g, ' ')
     expect(privacy).toContain(
-      'If you use the contact form, we also keep your name, business, email, phone, and what you wrote, along with the time you sent it and the page address it came from.',
+      'If you use the demo form, we keep your name, business, email, phone, and what you wrote, along with the time you sent it and the page address it came from.',
     )
     expect(privacy).not.toMatch(/—/)
   })

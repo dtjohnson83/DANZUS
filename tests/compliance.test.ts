@@ -49,15 +49,10 @@ describe('compliance copy', () => {
   it('states monthly renewal, the cancel path, and where to send a copyright notice', () => {
     const terms = read(files.terms)
     expect(terms).toContain('Billing & cancellation')
-    expect(terms).toContain('Renews monthly at $99 until you cancel.')
-    expect(terms).toContain('After month 6 it continues month to month at $299 until cancelled.')
-    expect(terms).toContain('If you cancel before month 6, the website is $1,500 and we bill the other $750.')
+    expect(terms).toContain('renews each month until you cancel')
     expect(terms).toContain('Consent is not a condition of purchase.')
     expect(terms).toContain('https://danzus.co/cancel')
-    expect(terms).toContain('Renews monthly at $99')
-    expect(terms).toContain('Renews monthly at $49')
-    expect(terms).toContain('Renews monthly at $199')
-    expect(terms).toContain('Renews monthly at $299')
+    expect(terms).toContain('Founding-client pricing')
     expect(terms).toContain(
       'If you think we used your photo, writing, or other work without permission, send the designated agent a takedown notice. Include:',
     )
@@ -81,15 +76,10 @@ describe('compliance copy', () => {
     expect(paySource).not.toMatch(/—/)
 
     const page = read(files.home)
-    expect(page.indexOf("payGroup('textback-services')")).toBeLessThan(page.indexOf('PACKAGES.map'))
-    expect(page).toContain('<HeaderReach />')
-    expect(page).toContain('<HeroReach />')
-    expect(page).toContain('CheckoutGroup {...payGroup(item.groupId)}')
-    expect(page).toContain('CheckoutGroup {...payGroup(tier.groupId)}')
+    expect(page).toContain('Book a 2-Minute Demo')
+    expect(page).toContain('A$3,500+/mo')
+    expect(page).not.toContain('buy.stripe.com')
     expect(page).not.toContain('If you cancel before month 6')
-    for (const group of PAY_GROUPS) {
-      expect(page).toContain(`'${group.groupId}'`)
-    }
 
     const rendered = PAY_GROUPS.map((group) => ({
       group,
@@ -191,23 +181,15 @@ describe('compliance copy', () => {
   })
 
   it('puts the same renewal facts on the pricing section and the cancel page', () => {
-    const home = `${read(files.home)} ${read('app/pay-choices.tsx')}`
+    const home = read(files.home)
     const cancel = read(files.cancel)
-    expect(home).toContain('Renews monthly at $99 until you cancel. Cancel any time online, by email, or by phone.')
-    expect(home).toContain('Renews monthly at $49 until you cancel. Cancel any time online, by email, or by phone.')
-    expect(home).toContain('Renews monthly at $199 until you cancel. Cancel any time online, by email, or by phone.')
-    expect(home).toContain('After month 6 it continues month to month at $299 until cancelled.')
-    expect(home).toContain('If you cancel before month 6, the website is $1,500 and we bill the other $750.')
-    expect(read('app/cancel/page.tsx')).toContain('If you cancel before month 6, the website is $1,500 and we bill the other $750.')
-    expect(read('public/llms.txt')).toContain('If you cancel before month 6, the website is $1,500 and we bill the other $750.')
-    expect(home).toContain('Monthly plans renew each month until you cancel.')
-    expect(home).toContain('The $1,500 website is paid once.')
-    expect(home).toContain('href="/cancel"')
+    expect(home).toContain('Book a 2-Minute Demo')
     expect(home).not.toMatch(/—/)
     expect(cancel).toContain('This page is')
     expect(cancel).toContain('how you cancel online')
-    expect(cancel).toContain('$99 a month')
+    expect(cancel).toContain('founding-client')
     expect(cancel).not.toMatch(/—/)
+    expect(read('app/SiteFooter.tsx')).toContain('href="/cancel"')
   })
 
   it('does not load Google Fonts from the CDN', () => {

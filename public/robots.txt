@@ -1,11 +1,11 @@
 # robots.txt for danzus.co
-# Published by DANZUS Holdings LLC
+# Published by DANZUS Holdings LLC for DANZUS Back Office
 
-# Search engines — full access
+# Search engines: full access
 User-agent: *
 Allow: /
 
-# AI / generative-engine crawlers — explicitly allowed for discoverability
+# Generative-engine crawlers: explicitly allowed for discoverability
 User-agent: GPTBot
 Allow: /
 
@@ -78,5 +78,5 @@ Allow: /
 # Sitemap
 Sitemap: https://danzus.co/sitemap.xml
 
-# LLM-friendly summary (emerging standard — https://llmstxt.org)
+# LLM-friendly summary (emerging standard: https://llmstxt.org)
 # See https://danzus.co/llms.txt

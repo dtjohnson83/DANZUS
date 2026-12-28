@@ -2,9 +2,9 @@ import type { Metadata } from 'next'
 import { LegalPage } from '../LegalPage'
 import { CONTACT_EMAIL, CONTACT_PHONE_DISPLAY, CONTACT_PHONE_TEL } from '../site'
 
-const TITLE = 'Terms and SMS Policy | DANZUS Holdings LLC'
+const TITLE = 'Terms and SMS Policy | DANZUS Back Office'
 const DESCRIPTION =
-  'Terms for DANZUS Holdings LLC, including SMS terms for people who call or text (916) 404-6129. Message frequency varies. Reply STOP to opt out.'
+  'Terms for DANZUS Back Office, including SMS terms. Message frequency varies. Reply STOP to opt out.'
 
 export const metadata: Metadata = {
   title: { absolute: TITLE },
@@ -15,39 +15,33 @@ export const metadata: Metadata = {
     title: TITLE,
     description: DESCRIPTION,
     url: '/terms',
-    images: [{ url: '/og-image.png', width: 1200, height: 630, alt: 'DANZUS Holdings LLC' }],
+    images: [{ url: '/og-home.jpg', width: 1200, height: 630, alt: 'DANZUS Back Office' }],
   },
   twitter: {
     card: 'summary_large_image',
     title: TITLE,
     description: DESCRIPTION,
-    images: ['/og-image.png'],
+    images: ['/og-home.jpg'],
   },
 }
 
 export default function TermsPage() {
   return (
-    <LegalPage kicker="DANZUS Holdings LLC" title="Terms">
+    <LegalPage kicker="DANZUS Back Office" title="Terms">
       <p>
-        DANZUS Holdings LLC sets up websites, missed-call text-back, and local search for small businesses. The
-        prices on this site are the current menu. Missed-call text-back, also called Front Desk, is month to month
-        after a free 14-day pilot. No card is needed. The 14 days start when customer texts can go out, not on signup.
-        It does not become a paid plan unless you say yes in writing. There is no setup fee. A website is paid 50% up
-        front and 50% at launch, and you keep the site.
+        DANZUS Back Office drafts missed-call replies, quotes, invoice nudges, and variation sign-off for Brisbane and
+        South East Queensland builders, sparkies, plumbers and concreters. Nothing goes to a client until you check it
+        and tap send. Founding-client pricing is confirmed on a 2-minute demo. This site does not publish an AUD
+        subscription price.
       </p>
       <section id="sms">
         <h2>DANZUS Text Messaging Program</h2>
         <p>
-          When you call or text{' '}
-          <a href={CONTACT_PHONE_TEL} data-track="call_click" data-track-location="section">
-            {CONTACT_PHONE_DISPLAY}
-          </a>
-          , you may get a missed-call reply. If you enter your number on our contact form and check the SMS consent
-          box, we send at most one confirmation text about your request. Msg and data rates may apply. Reply STOP to
-          opt out at any time. You will get one confirmation and no further messages. Reply HELP for help, or contact{' '}
-          <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a> or {CONTACT_PHONE_DISPLAY}. Carriers are not liable
-          for delayed or undelivered messages. See our Privacy Policy at{' '}
-          <a href="https://danzus.co/privacy">https://danzus.co/privacy</a>.
+          If you enter your number on our demo form and check the SMS consent box, we send at most one confirmation text
+          about your request. Msg and data rates may apply. Reply STOP to opt out at any time. You will get one
+          confirmation and no further messages. Reply HELP for help, or contact{' '}
+          <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>. Carriers are not liable for delayed or undelivered
+          messages. See our Privacy Policy at <a href="https://danzus.co/privacy">https://danzus.co/privacy</a>.
         </p>
         <p>Consent is not a condition of purchase.</p>
         <p>You don&apos;t have to agree to texts to buy anything.</p>
@@ -55,26 +49,14 @@ export default function TermsPage() {
       <section id="billing">
         <h2>Billing & cancellation</h2>
         <p>
-          Missed-call text-back, also called Front Desk: Renews monthly at $99 until you cancel. Cancel any time
-          online, by email, or by phone. The pilot is free for 14 days, and no card is needed. The 14 days start when
-          customer texts can go out, not on signup. It does not become a paid plan unless you say yes in writing. There
-          is no setup fee. $99 a month is the founding client price. If you start at $99, you keep $99 for as long as
-          you keep the plan without a break. After 3 to 5 happy founding clients, new shops pay $149 a month. Founding
-          clients who start at $99 keep $99.
-        </p>
-        <p>Website hosting and small edits: Renews monthly at $49 until you cancel. Cancel any time online, by email, or by phone. The $1,500 website build is paid 50% up front and 50% at launch. You pay that once.</p>
-        <p>Google and AI search: Renews monthly at $199 until you cancel. Cancel any time online, by email, or by phone.</p>
-        <p>
-          DANZUS Growth: Renews monthly at $299 until you cancel. Cancel any time online, by email, or by phone. If you stay on
-          DANZUS Growth for 6 months, the website costs $750 instead of $1,500. You pay it once. If you cancel before month 6, the website is $1,500 and we bill the other $750. After month 6 it
-          continues month to month at $299 until cancelled.
+          If you start a monthly plan, it renews each month until you cancel. Cancel any time online, by email, or by
+          phone. Founding-client pricing is set on the demo, not as a public rate card on this site.
         </p>
         <p>
           Cancel online at any time at <a href="https://danzus.co/cancel">https://danzus.co/cancel</a>. You can also
-          email <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a> or call {CONTACT_PHONE_DISPLAY}. Say which plan
-          to stop. We confirm by email. The plan then stops at the end of the month already paid, and another month
-          does not start. If you have not said yes in writing, or you stop missed-call text-back during the free
-          14-day pilot, the $99 monthly charge does not start. We will tell you before a price changes.
+          email <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>. Say which plan to stop. We confirm by email.
+          The plan then stops at the end of the month already paid, and another month does not start. We will tell you
+          before a price changes.
         </p>
       </section>
       <section id="copyright">
