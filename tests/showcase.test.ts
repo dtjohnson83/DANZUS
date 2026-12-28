@@ -47,7 +47,7 @@ describe('sample sites and home extras', () => {
     const nav = readFileSync('app/MobileNav.tsx', 'utf8')
     expect(page).toContain('Off the tools by 5, not quoting at 9.')
     expect(page).toContain('builders, sparkies, plumbers and concreters')
-    expect(page).toContain('Draft-First Guarantee')
+    expect(page).toContain('You stay in charge of what goes out.')
     expect(page).not.toContain('BOOKED.')
     expect(page).not.toContain('storyPin')
     expect(css).toContain('#165b38')

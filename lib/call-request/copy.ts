@@ -15,7 +15,7 @@ export type Workflow = (typeof WORKFLOWS)[number]
 
 export const CALL_REQUEST_PAGE = 'https://danzus.co/#demo'
 
-export const CALL_REQUEST_SUCCESS = 'Got it. Dan will be in touch within one business day to book the 2-minute demo.'
+export const CALL_REQUEST_SUCCESS = 'Got it. Dan will be in touch within one business day to book the demo.'
 
 export const CALL_REQUEST_SAVE_ERROR = `We could not save that. Email Dan at ${CONTACT_EMAIL}.`
 
@@ -25,9 +25,9 @@ export const CALL_REQUEST_RATE = `Too many requests from this network. Email Dan
 
 export const CALL_REQUEST_HINT = 'This sends your demo request to Dan. He will reply within one business day.'
 
-/** One text to the person who asked for a demo, and only after they checked the box. */
+/** One text to the person who asked for a demo, and only after they ticked the box. */
 export const REQUESTER_CALL_REQUEST_TEXT =
-  'DANZUS Holdings LLC: Dan got your demo request and will be in touch within one business day. Reply STOP to opt out. Msg and data rates may apply.'
+  'DANZUS Holdings LLC: Dan got your demo request and will be in touch within one business day. Reply STOP to opt out.'
 
 export type CallRequestCode = 'saved' | 'invalid' | 'limited' | 'error'
 
@@ -46,5 +46,5 @@ export function confirmationView(status: string | undefined): {
   if (status === 'invalid') return { tone: 'problem', message: CALL_REQUEST_INVALID }
   if (status === 'limited') return { tone: 'problem', message: CALL_REQUEST_RATE }
   if (status === 'error') return { tone: 'problem', message: CALL_REQUEST_SAVE_ERROR }
-  return { tone: 'info', message: 'Use the form on the homepage to book a 2-minute demo.' }
+  return { tone: 'info', message: 'Use the form on the homepage to book a demo.' }
 }

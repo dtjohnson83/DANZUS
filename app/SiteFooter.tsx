@@ -1,8 +1,8 @@
 import Link from 'next/link'
 import styles from './au.module.css'
-import { BRAND_MARK, CONTACT_EMAIL, LINKEDIN_URL } from './site'
+import { BRAND_MARK, CONTACT_EMAIL, LINKEDIN_URL, SMS_DISCLOSURE } from './site'
 
-const mailto = `mailto:${CONTACT_EMAIL}?subject=${encodeURIComponent('Book a 2-minute demo')}`
+const mailto = `mailto:${CONTACT_EMAIL}?subject=${encodeURIComponent('Book a demo')}`
 
 export function SiteFooter() {
   return (
@@ -16,15 +16,15 @@ export function SiteFooter() {
           </div>
         </div>
         <p className={styles.fine}>
-          For builders, sparkies, plumbers and concreters. Operated by DANZUS Holdings LLC. Nothing goes to a client
-          until you check it and tap send.
+          Operated by DANZUS Holdings LLC. Missed-call texts can go out when you cannot answer. Quotes, variations, and
+          invoice reminders wait for your OK.
         </p>
         <ul className={styles.footerLinks}>
           <li>
             <a href={mailto}>{CONTACT_EMAIL}</a>
           </li>
           <li>
-            <a href="#demo">Book a 2-Minute Demo</a>
+            <a href="#demo">Book a demo</a>
           </li>
           <li>
             <a
@@ -47,9 +47,7 @@ export function SiteFooter() {
             <Link href="/cancel">Cancel</Link>
           </li>
         </ul>
-        <p className={styles.smsNote}>
-          Message frequency varies. Msg &amp; data rates may apply. Reply STOP to opt out, HELP for help.
-        </p>
+        <p className={styles.smsNote}>{SMS_DISCLOSURE}</p>
         <p className={styles.fine}>© 2026 DANZUS Holdings LLC</p>
       </div>
     </footer>

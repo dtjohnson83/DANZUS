@@ -81,8 +81,8 @@ export function MobileNav({ home = '' }: { home?: string }) {
         <a href={`${home}#setup`} data-track="nav_click" data-track-label="Setup" data-track-location="mobile" onClick={() => setOpen(false)}>
           Setup
         </a>
-        <a href={`${home}#demo`} data-track="nav_click" data-track-label="Book a 2-Minute Demo" data-track-location="mobile" onClick={() => setOpen(false)}>
-          Book a 2-Minute Demo
+        <a href={`${home}#demo`} data-track="nav_click" data-track-label="Book a demo" data-track-location="mobile" onClick={() => setOpen(false)}>
+          Book a demo
         </a>
       </nav>
     </>

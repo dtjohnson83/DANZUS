@@ -18,9 +18,12 @@ describe('A2P SMS copy', () => {
     expect(privacy).toContain(
       'We do not share, sell, rent, or trade mobile phone numbers or SMS opt-in data and consent with any third parties or affiliates for any purpose, including marketing or promotional purposes.',
     )
-    expect(privacy).toContain(
+    expect(privacy).not.toContain(
       'Text messaging originator opt-in data and consent will not be shared with any third parties.',
     )
+    expect(privacy).toContain('SMS_DISCLOSURE')
+    expect(privacy).not.toContain('Msg and data rates may apply')
+    expect(privacy).not.toContain('check the box')
     expect(privacy).not.toContain('for marketing')
     expect(privacy).not.toContain('texting provider')
     expect(privacy).not.toMatch(/—/)
@@ -29,7 +32,10 @@ describe('A2P SMS copy', () => {
   it('publishes the text messaging program on the terms page', () => {
     const terms = flat(readFileSync('app/terms/page.tsx', 'utf8'))
     expect(terms).toContain('DANZUS Text Messaging Program')
-    expect(terms).toContain('check the SMS consent box')
+    expect(terms).toContain('SMS_DISCLOSURE')
+    expect(terms).not.toContain('Msg and data rates may apply')
+    expect(terms).not.toContain('Message frequency varies')
+    expect(terms).not.toContain('check the SMS consent box')
     expect(terms).toContain('Consent is not a condition of purchase.')
     expect(terms).toContain('https://danzus.co/privacy')
     const sms = terms.slice(terms.indexOf('DANZUS Text Messaging Program'), terms.indexOf('Billing & cancellation'))
@@ -42,7 +48,8 @@ describe('A2P SMS copy', () => {
     expect(form).toContain('name="smsConsent"')
     expect(form).toContain('type="checkbox"')
     expect(form).not.toContain('defaultChecked')
-    expect(form).toContain('at most one confirmation text from DANZUS Holdings LLC')
+    expect(form).toContain('SMS_DISCLOSURE')
+    expect(form).not.toContain('Msg and data rates may apply')
     expect(form).not.toContain('scheduling')
     expect(form).not.toContain('frequency varies')
     expect(form).toContain('href="/privacy"')
@@ -78,6 +85,8 @@ describe('A2P SMS copy', () => {
     expect(demoClient.missedCallSms).toBe(MISSED_CALL)
     expect(demoClient.missedCallSms).not.toMatch(/—/)
     const footer = readFileSync('app/SiteFooter.tsx', 'utf8')
-    expect(footer).toContain('Message frequency varies. Msg &amp; data rates may apply. Reply STOP to opt out, HELP for help.')
+    expect(footer).toContain('SMS_DISCLOSURE')
+    expect(footer).not.toContain('Message frequency varies')
+    expect(footer).not.toContain('Msg &amp; data rates may apply')
   })
 })

@@ -31,12 +31,14 @@ function read(path: string) {
 }
 
 describe('compliance copy', () => {
-  it('says the service is not for children under 13', () => {
+  it('uses an Australian Privacy Act note instead of a US under-13 clause', () => {
     const privacy = read(files.privacy)
-    expect(privacy).toContain('This service is not for children under 13.')
-    expect(privacy).toContain('do not knowingly collect personal information from anyone under 13')
+    expect(privacy).toContain('Australian Privacy Principles')
+    expect(privacy).toContain('trade business owners and other adults')
+    expect(privacy).not.toContain('under 13')
     expect(privacy).not.toContain('for marketing')
     expect(privacy).not.toMatch(/—/)
+    expect(privacy).not.toMatch(/–/)
   })
 
   it('discloses Vercel measurement and says visits are not played back', () => {
@@ -52,20 +54,21 @@ describe('compliance copy', () => {
     expect(terms).toContain('renews each month until you cancel')
     expect(terms).toContain('Consent is not a condition of purchase.')
     expect(terms).toContain('https://danzus.co/cancel')
-    expect(terms).toContain('Founding-client pricing')
+    expect(terms).toContain('Your monthly AUD rate and start date are confirmed in writing before billing starts.')
     expect(terms).toContain(
-      'If you think we used your photo, writing, or other work without permission, send the designated agent a takedown notice. Include:',
+      'If you think we used your photo, writing, or other work without permission, email',
     )
-    expect(terms).toContain('designated agent is Daniel Johnson, 2108 N St #18348, Sacramento, CA 95816')
-    expect(terms).toContain('DMCA-1085182')
-    expect(terms).toContain('https://dmca.copyright.gov/osp/')
-    expect(terms).toContain('under penalty of perjury')
-    expect(terms).toContain('<ul>')
-    expect(terms).toContain('Send copyright notices by email to')
     expect(terms).toContain('dan@danzus.co')
+    expect(terms).not.toContain('Sacramento')
+    expect(terms).not.toContain('(916)')
+    expect(terms).not.toContain('DMCA-1085182')
+    expect(terms).not.toContain('dmca.copyright.gov')
+    expect(terms).not.toContain('by phone')
+    expect(terms).not.toContain('This site does not publish an AUD subscription price.')
     expect(terms).not.toContain('DESIGNATED_AGENT')
     expect(terms).not.toContain('Daniel must register')
     expect(terms).not.toMatch(/—/)
+    expect(terms).not.toMatch(/–/)
   })
 
   it('renders each Stripe checkout with its label, disclosure, and nearby contact links', () => {
@@ -76,8 +79,9 @@ describe('compliance copy', () => {
     expect(paySource).not.toMatch(/—/)
 
     const page = read(files.home)
-    expect(page).toContain('Book a 2-Minute Demo')
-    expect(page).toContain('A$3,500+/mo')
+    expect(page).toContain('Book a quick demo')
+    expect(page).toContain('A$3,500/mo')
+    expect(page).toContain('A$47,040/yr')
     expect(page).not.toContain('buy.stripe.com')
     expect(page).not.toContain('If you cancel before month 6')
 
@@ -183,8 +187,10 @@ describe('compliance copy', () => {
   it('puts the same renewal facts on the pricing section and the cancel page', () => {
     const home = read(files.home)
     const cancel = read(files.cancel)
-    expect(home).toContain('Book a 2-Minute Demo')
+    expect(home).toContain('Book a quick demo')
+    expect(home).toContain('A$47,040/yr')
     expect(home).not.toMatch(/—/)
+    expect(home).not.toMatch(/–/)
     expect(cancel).toContain('This page is')
     expect(cancel).toContain('how you cancel online')
     expect(cancel).toContain('founding-client')
