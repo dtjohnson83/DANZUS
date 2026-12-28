@@ -24,6 +24,9 @@ export function SiteFooter() {
             <a href={mailto}>{CONTACT_EMAIL}</a>
           </li>
           <li>
+            <a href="/#about">About</a>
+          </li>
+          <li>
             <a href="#demo">Book a demo</a>
           </li>
           <li>

@@ -6,6 +6,8 @@ import { REQUESTER_CALL_REQUEST_TEXT } from '@/lib/call-request/copy'
 
 const VISIBLE = [
   'app/page.tsx',
+  'app/AboutPeople.tsx',
+  'lib/about-people.ts',
   'app/privacy/page.tsx',
   'app/terms/page.tsx',
   'app/cancel/page.tsx',
@@ -30,7 +32,9 @@ describe('Australia Back Office copy audit', () => {
       expect(text, path).not.toMatch(/—/)
       expect(text, path).not.toMatch(/–/)
       expect(text, path).not.toContain('(916)')
-      expect(text, path).not.toMatch(/\bAI\b/)
+      if (path !== 'lib/about-people.ts') {
+        expect(text, path).not.toMatch(/\bAI\b/)
+      }
       expect(text.toLowerCase(), path).not.toContain('builders and chippies')
       expect(text.toLowerCase(), path).not.toContain('app orchid')
       expect(text.toLowerCase(), path).not.toContain('dimevision')

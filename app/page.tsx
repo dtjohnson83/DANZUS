@@ -2,6 +2,7 @@ import type { Metadata } from 'next'
 import type { ReactNode } from 'react'
 import Image from 'next/image'
 import Link from 'next/link'
+import { AboutPeople } from './AboutPeople'
 import { ContactForm } from './ContactForm'
 import { MobileNav } from './MobileNav'
 import { PrimaryNav } from './PrimaryNav'
@@ -304,6 +305,8 @@ export default function Home() {
             ))}
           </div>
         </section>
+
+        <AboutPeople />
 
         <section className={`${styles.shell} ${styles.section}`} id="demo" aria-labelledby="demo-title">
           <div className={styles.demo}>
