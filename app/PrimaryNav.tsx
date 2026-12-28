@@ -11,8 +11,8 @@ export function PrimaryNav({
       <a href={`${home}#workflows`} data-track="nav_click" data-track-label="Workflows" data-track-location="desktop">
         Workflows
       </a>
-      <a href={`${home}#guarantee`} data-track="nav_click" data-track-label="Guarantee" data-track-location="desktop">
-        Guarantee
+      <a href={`${home}#guarantee`} data-track="nav_click" data-track-label="Sending" data-track-location="desktop">
+        Sending
       </a>
       <a href={`${home}#setup`} data-track="nav_click" data-track-label="Setup" data-track-location="desktop">
         Setup

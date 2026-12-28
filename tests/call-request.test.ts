@@ -279,7 +279,7 @@ describe('call request form copy', () => {
     const form = readFileSync('app/ContactForm.tsx', 'utf8')
     expect(form).toContain('method="post"')
     expect(form).toContain('action="/api/call-request"')
-    expect(form).toContain('Book a 2-Minute Demo')
+    expect(form).toContain('Send details')
     expect(form).toContain('name="companyWebsite"')
     expect(form).toContain('name="phone"')
     expect(form).toContain('required')
@@ -289,7 +289,7 @@ describe('call request form copy', () => {
     expect(form).not.toMatch(/—/)
 
     const home = readFileSync('app/page.tsx', 'utf8')
-    expect(home).toContain('Book a 2-Minute Demo')
+    expect(home).toContain('Book a quick demo')
     expect(home).not.toContain('A number on the form is optional.')
 
     const privacy = readFileSync('app/privacy/page.tsx', 'utf8').replace(/\s+/g, ' ')

@@ -3,15 +3,16 @@
 DANZUS Back Office is for Brisbane and South East Queensland builders, sparkies,
 plumbers and concreters. The promise is simple: off the tools by 5, not quoting at 9.
 
-The four workflows are missed-call text-back on a +61 4 mobile, voice-note to quote
-from the ute with 10% GST, quote and overdue invoice nudges, and written variation
-sign-off by text. Drafts wait on the phone. Nothing goes to a client until the
-tradie checks it and taps send.
+The four workflows are missed-call text-back, voice-note to quote from the ute with
+10% GST, quote and overdue invoice nudges, and written variation sign-off by text.
+A short missed-call text can go out when you cannot answer. Quotes, variations, and
+invoice reminders wait until you check them and tap send.
 
-Setup is one 45-minute screen-share show-and-tell. It sits with Xero, ServiceM8,
-Tradify, email, and SMS. A part-time office hire is often A$3,500 or more a month
-plus 12% super, which is A$46,000 or more a year. Founding-client pricing is
-tailored on a 2-minute live demo. This site does not publish an AUD subscription price.
+Setup is one 45-minute walkthrough of how you quote and chase today. It sits with
+Xero, ServiceM8, Tradify, email, and SMS. A part-time office hire at A$3,500 a
+month is A$42,000 a year. Add 12% super ($5,040) and that is A$47,040 a year.
+Founding Brisbane clients get a flat monthly rate confirmed on the call. Your
+monthly AUD rate and start date are confirmed in writing before billing starts.
 
 Contact: email dan@danzus.co or book at https://danzus.co/#demo.
 LinkedIn: https://linkedin.com/in/danjohnsondata
@@ -21,10 +22,9 @@ Operated by DANZUS Holdings LLC.
 Sample jobs on the site are fictional. Demo SMS uses the ACMA fictional mobile
 0491 570 156. Quote samples use Australian dollars and 10% GST.
 
-## Suburbs named on the site
+## Service area
 
-Paddington, Chermside, Redcliffe, North Lakes, and the wider Brisbane and South East
-Queensland trade area.
+Brisbane and South East Queensland.
 
 ## Pages
 

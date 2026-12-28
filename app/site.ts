@@ -35,3 +35,7 @@ export const BRAND_NAME = 'DANZUS Back Office'
 export const BRAND_MARK = '/brand/qld-logo.png'
 export const SAMPLE_MOBILE = '0491 570 156'
 export const SERVICE_AREA_LABEL = 'Brisbane and South East Queensland'
+
+/** Shared SMS disclosure for the demo form, footer, privacy, and terms. */
+export const SMS_DISCLOSURE =
+  'If you tick the SMS consent box, we send at most one confirmation text about your demo request. Reply STOP to opt out. Reply HELP for help.'

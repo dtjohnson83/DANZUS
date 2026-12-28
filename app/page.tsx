@@ -40,19 +40,26 @@ export const metadata: Metadata = {
   },
 }
 
-function PhoneShell({ children, time = '4:42 PM' }: { children: ReactNode; time?: string }) {
+function PhoneShell({
+  children,
+  time = '4:42 PM',
+  battery = '74%',
+}: {
+  children: ReactNode
+  time?: string
+  battery?: string
+}) {
   return (
     <div className={styles.phone} aria-hidden="true">
       <div className={styles.phoneBar}>
         <span>{time}</span>
-        <span>5G · 88%</span>
+        <span>5G · {battery}</span>
       </div>
       <div className={styles.phoneHead}>
         <div className={styles.phoneBrand}>
           <img src={BRAND_MARK} alt="" width={22} height={22} />
           DANZUS BACK OFFICE
         </div>
-        <span className={styles.ready}>READY TO OK</span>
       </div>
       {children}
     </div>
@@ -85,8 +92,8 @@ export default function Home() {
             </Link>
             <PrimaryNav />
             <MobileNav />
-            <a className={styles.headerCta} href="#demo" data-track="cta_click" data-track-label="Book a 2-Minute Demo" data-track-section="nav">
-              Book a 2-Minute Demo
+            <a className={styles.headerCta} href="#demo" data-track="cta_click" data-track-label="Book a demo" data-track-section="nav">
+              Book a demo
             </a>
           </div>
         </div>
@@ -98,53 +105,49 @@ export default function Home() {
             <p className={styles.kicker}>{SERVICE_AREA_LABEL} trades</p>
             <h1 id="hero-title">Off the tools by 5, not quoting at 9.</h1>
             <p className={styles.lead}>
-              DANZUS Back Office is for Brisbane and South East Queensland builders, sparkies, plumbers and concreters.
-              Missed calls, quotes, invoice nudges, and variations get drafted for you. You check them on your phone and
-              tap send.
+              For builders, sparkies, plumbers and concreters. Missed-call texts go out when you cannot answer. Quotes,
+              invoice nudges, and variations are drafted for you to check on your phone.
             </p>
             <div className={styles.heroActions}>
-              <a className={styles.primary} href="#demo" data-track="cta_click" data-track-label="Book a 2-Minute Demo" data-track-section="hero">
-                Book a 2-Minute Demo
+              <a className={styles.primary} href="#demo" data-track="cta_click" data-track-label="Book a quick demo" data-track-section="hero">
+                Book a quick demo
               </a>
               <a className={styles.ghost} href="#workflows">
-                See the four workflows
+                See how it works
               </a>
             </div>
           </div>
           <figure className={styles.heroPhoto}>
             <Image
               src="/trade/steel-frame.jpg"
-              alt="Low-set steel house frame on a South East Queensland site, with a ute parked on the slab"
+              alt="Builder checking plans beside his ute on a South East Queensland steel-frame slab"
               width={900}
               height={1125}
               priority
               sizes="(max-width: 859px) 100vw, 520px"
             />
-            <figcaption>Parked ute on a SEQ steel-frame job. Hands stay on the work through the arvo.</figcaption>
+            <figcaption>Builder checking plans beside his ute on a South East Queensland steel-frame slab.</figcaption>
           </figure>
         </section>
 
         <section className={`${styles.shell} ${styles.section}`} id="workflows" aria-labelledby="workflows-title">
           <p className={styles.label}>Four workflows</p>
-          <h2 id="workflows-title">Built for the ute, the site, and the arvo.</h2>
-          <p className={styles.line}>
-            Sample jobs and the mobile {SAMPLE_MOBILE} are fictional. Quote figures use Australian dollars and 10% GST.
-          </p>
+          <h2 id="workflows-title">The jobs that usually wait until knock-off.</h2>
           <div className={styles.workflows}>
             <article className={styles.card}>
               <div>
                 <h3>Missed-Call Text-Back</h3>
                 <p>
-                  You miss a call on a +61 4 mobile while your hands are full. A 10-second reply goes back, grabs the
-                  suburb and the job, and waits for you to check it.
+                  You miss a call on site. A short text goes back straight away, asks for the suburb and the job, and
+                  leaves the rest with you.
                 </p>
               </div>
-              <PhoneShell time="2:16 PM">
+              <PhoneShell time="2:16 PM" battery="91%">
                 <p className={styles.bubbleThem}>
                   Sorry I missed you. This is Reid Frame Co. What suburb is the job in, and what do you need looked at?
                 </p>
-                <p className={styles.bubbleMe}>Paddington. Rear deck boards lifting after the rain.</p>
-                <p className={styles.bubbleThem}>Got it. I will text a time once I am off the tools. Sample mobile {SAMPLE_MOBILE}.</p>
+                <p className={styles.bubbleMe}>Paddington. Looking at a new rear deck, about 24 square metres, with a roof over it.</p>
+                <p className={styles.bubbleThem}>Got it. I will text a time once I am off the tools.</p>
               </PhoneShell>
             </article>
 
@@ -152,15 +155,15 @@ export default function Home() {
               <div>
                 <h3>Voice-Note to Quote From the Ute</h3>
                 <p>
-                  Leave a 20-second voice note from the ute. It comes back as an itemised quote with 10% GST in minutes,
-                  ready for you to approve.
+                  Leave a 20-second voice note from the ute. It comes back as an itemised quote with 10% GST, ready for
+                  you to approve before it goes out.
                 </p>
               </div>
-              <PhoneShell>
+              <PhoneShell time="4:42 PM" battery="74%">
                 <div className={styles.quoteCard}>
-                  <p className={styles.quoteMeta}>Sample quote #Q-1042</p>
+                  <p className={styles.quoteMeta}>Quote #Q-1042</p>
                   <h4>Rear Deck and Roof Frame</h4>
-                  <p className={styles.quoteSuburb}>Paddington QLD 4064 · Sam and Claire Reid (sample)</p>
+                  <p className={styles.quoteSuburb}>Paddington QLD 4064 · Sam and Claire Walsh</p>
                   <div className={styles.quoteRow}>
                     <span>Merbau deck and sub-frame (24m²)</span>
                     <span>$9,600.00</span>
@@ -182,8 +185,8 @@ export default function Home() {
                     <span>$1,500.00</span>
                   </div>
                   <div className={styles.totalRow}>
-                    <span>Total (inc GST)</span>
-                    <strong>$16,500.00 AUD</strong>
+                    <span>Total</span>
+                    <strong>$16,500 inc GST</strong>
                   </div>
                   <div className={styles.quoteActions}>
                     <span className={styles.approve}>Approve and Send</span>
@@ -199,10 +202,10 @@ export default function Home() {
                 <h3>Quote and Overdue Invoice Nudges</h3>
                 <p>
                   Day 4 quote check-ins stay polite. Day 7 and Day 14 overdue invoice reminders are drafted in plain
-                  English, then wait for your tap.
+                  English, then wait for your OK.
                 </p>
               </div>
-              <PhoneShell time="8:05 AM">
+              <PhoneShell time="8:05 AM" battery="62%">
                 <div className={styles.nudgeList}>
                   <p className={styles.nudge}>
                     <small>Day 4 · Quote Q-1042 · Paddington</small>
@@ -210,7 +213,7 @@ export default function Home() {
                   </p>
                   <p className={styles.nudge}>
                     <small>Day 7 · Invoice INV-221 · Chermside</small>
-                    Friendly reminder that INV-221 for A$2,860.00 including GST is now 7 days overdue.
+                    Friendly reminder that INV-221 for $2,860 including GST is now 7 days overdue.
                   </p>
                   <p className={styles.nudge}>
                     <small>Day 14 · Invoice INV-221 · Chermside</small>
@@ -224,60 +227,67 @@ export default function Home() {
               <div>
                 <h3>Written Variation Sign-Off by Text</h3>
                 <p>
-                  Log the on-site extra, send the draft, and get a written YES by SMS before you start the extra work.
+                  Log the on-site extra, send the draft after you approve it, and get a written YES by SMS before you
+                  start the extra work.
                 </p>
               </div>
-              <PhoneShell time="11:28 AM">
+              <PhoneShell time="11:28 AM" battery="48%">
                 <div className={styles.variation}>
                   <p className={styles.variationItem}>
-                    <small>North Lakes · extra downpipe</small>
-                    Variation V-18: add two extra downpipes on the west wall. Extra A$640.00 including GST. Reply YES to
+                    <small>North Lakes · two extra downpipes</small>
+                    Variation V-18: add two extra downpipes on the west wall. Extra $640 including GST. Reply YES to
                     approve before we start.
                   </p>
                   <p className={styles.bubbleMe}>YES</p>
                   <p className={styles.variationItem}>
                     <small>Logged</small>
-                    Written YES received. Extra work can start. Nothing was sent until you approved the draft.
+                    Written YES received. Extra work can start.
                   </p>
                 </div>
               </PhoneShell>
             </article>
           </div>
+          <p className={styles.sampleNote}>
+            Sample jobs are fictional. Demo texts use the ACMA sample mobile {SAMPLE_MOBILE}. Quote figures use Australian
+            dollars and 10% GST.
+          </p>
         </section>
 
         <section className={`${styles.shell} ${styles.section}`} id="guarantee" aria-labelledby="guarantee-title">
           <div className={styles.guarantee}>
-            <p className={styles.label}>Draft-First Guarantee</p>
-            <h2 id="guarantee-title">Nothing goes out until you say so.</h2>
+            <p className={styles.label}>How sending works</p>
+            <h2 id="guarantee-title">You stay in charge of what goes out.</h2>
             <p className={styles.line}>
-              Nothing ever goes out to a client until you check it on your phone and tap send. No office hire sitting on
-              the tools. No mucking around. You stay in charge of every quote, nudge, and variation.
+              When you miss a call on site, a short text goes back so the job does not go cold. Every quote, variation,
+              and invoice reminder waits until you check it and tap send. Cancel anytime with 30 days&apos; notice. No
+              lock-in contracts.
             </p>
           </div>
         </section>
 
         <section className={`${styles.shell} ${styles.section}`} id="setup" aria-labelledby="setup-title">
-          <p className={styles.label}>The office hire math</p>
-          <h2 id="setup-title">45-minute setup. No new way of working.</h2>
+          <p className={styles.label}>The office hire maths</p>
+          <h2 id="setup-title">45-minute setup. Keep the tools you already use.</h2>
           <div className={styles.math}>
             <div className={styles.mathGrid}>
               <div className={styles.mathItem}>
                 <p className={styles.label}>Part-time office hire</p>
                 <p>
-                  <strong>A$3,500+/mo</strong> plus 12% super. That is <strong>A$46,000+/yr</strong> before you count
-                  recruitment, leave, and the nights you still spend quoting.
+                  <strong>A$3,500/mo</strong> times 12 is <strong>A$42,000/yr</strong>. Add 12% super (
+                  <strong>$5,040</strong>) and that is <strong>A$47,040/yr</strong> before you count recruitment, leave,
+                  and the nights you still spend quoting.
                 </p>
               </div>
               <div className={styles.mathItem}>
                 <p className={styles.label}>DANZUS Back Office</p>
                 <p>
-                  Built around how you already work: Xero, ServiceM8, Tradify, email, and SMS. One 45-minute screen-share
-                  show-and-tell. Founding-client pricing is tailored on the demo. No public rate card.
+                  Built around how you already work: Xero, ServiceM8, Tradify, email, and SMS. One 45-minute walkthrough
+                  of how you quote and chase today. Founding-client pricing is confirmed on the call.
                 </p>
               </div>
             </div>
             <p className={styles.fine} style={{ marginTop: 16 }}>
-              Book a 2-minute live demo for founding-client pricing. We will not invent a monthly figure on this page.
+              Founding Brisbane clients get a flat monthly rate confirmed on the call.
             </p>
           </div>
         </section>
@@ -297,12 +307,12 @@ export default function Home() {
 
         <section className={`${styles.shell} ${styles.section}`} id="demo" aria-labelledby="demo-title">
           <div className={styles.demo}>
-            <p className={styles.label}>Book a 2-minute demo</p>
+            <p className={styles.label}>Book a demo</p>
             <h2 id="demo-title">See it on a live screen share.</h2>
             <p className={styles.line}>
               Tell Dan the trade and the suburb. He will show the drafts on a phone-sized screen and talk through
-              founding-client pricing. Email <a href="mailto:dan@danzus.co">dan@danzus.co</a> if the form is easier that
-              way.
+              founding-client pricing. Prefer email? Send a note to{' '}
+              <a href="mailto:dan@danzus.co">dan@danzus.co</a>.
             </p>
             <ContactForm defaultWorkflow="The full Back Office setup" section="demo" />
           </div>

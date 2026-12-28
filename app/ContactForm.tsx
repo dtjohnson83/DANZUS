@@ -10,6 +10,7 @@ import {
   messageForCode,
   type Workflow,
 } from '@/lib/call-request/copy'
+import { SMS_DISCLOSURE } from './site'
 import styles from './au.module.css'
 
 const FORM_WORKFLOWS = WORKFLOWS.filter((workflow) => workflow !== 'Missed-call text-back')
@@ -85,8 +86,7 @@ export function ContactForm({
           <div className={styles.consent}>
             <input id="sms-consent" name="smsConsent" type="checkbox" value="yes" />
             <label htmlFor="sms-consent">
-              I agree to receive at most one confirmation text from DANZUS Holdings LLC about this request. Msg and
-              data rates may apply. Reply STOP to opt out. Consent is not a condition of booking a demo.{' '}
+              {SMS_DISCLOSURE} Consent is not a condition of booking a demo.{' '}
               <Link href="/privacy">Privacy</Link>
               {' · '}
               <Link href="/terms">Terms</Link>
@@ -126,10 +126,10 @@ export function ContactForm({
         type="submit"
         disabled={pending || state?.ok === true}
         data-track="cta_click"
-        data-track-label="Book a 2-Minute Demo"
+        data-track-label="Send details"
         data-track-section={section}
       >
-        {pending ? 'Sending your request...' : state?.ok ? 'Request sent' : 'Book a 2-Minute Demo'}
+        {pending ? 'Sending your request...' : state?.ok ? 'Request sent' : 'Send details'}
       </button>
       <div aria-live="polite">
         {state?.ok ? (

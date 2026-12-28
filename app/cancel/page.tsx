@@ -38,8 +38,8 @@ export default function CancelPage() {
         <h2>What renews</h2>
         <ul>
           <li>
-            DANZUS Back Office founding-client plans renew monthly until you cancel. Pricing is confirmed on the demo,
-            not as a public AUD rate card on this site.
+            DANZUS Back Office founding-client plans renew monthly until you cancel. Your monthly AUD rate and start
+            date are confirmed in writing before billing starts.
           </li>
         </ul>
       </section>
