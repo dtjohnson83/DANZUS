@@ -29,6 +29,12 @@ body {
   overflow-x: clip;
 }
 
+html:has(.au-home),
+body:has(.au-home) {
+  background-color: #e4e2dc;
+  color: #141614;
+}
+
 html:has(.danzus-home),
 html:has(.danzus-page),
 body:has(.danzus-home),
@@ -65,7 +71,9 @@ body:has([data-sample-site])::after,
 body:has(.danzus-home)::before,
 body:has(.danzus-home)::after,
 body:has(.danzus-page)::before,
-body:has(.danzus-page)::after {
+body:has(.danzus-page)::after,
+body:has(.au-home)::before,
+body:has(.au-home)::after {
   display: none;
 }
 

@@ -1,7 +1,7 @@
 'use client'
 
 import { useEffect, useRef, type ReactNode } from 'react'
-import styles from './home.module.css'
+import styles from './au.module.css'
 
 export function SiteHeader({ children, solid = false }: { children: ReactNode; solid?: boolean }) {
   const ref = useRef<HTMLElement>(null)
@@ -10,7 +10,7 @@ export function SiteHeader({ children, solid = false }: { children: ReactNode; s
     const el = ref.current
     if (!el) return
     const update = () => {
-      el.dataset.solid = window.scrollY > 10 ? 'true' : 'false'
+      el.dataset.solid = window.scrollY > 10 || solid ? 'true' : 'false'
       el.style.setProperty('--header-h', `${el.offsetHeight}px`)
     }
     update()
@@ -21,10 +21,10 @@ export function SiteHeader({ children, solid = false }: { children: ReactNode; s
       observer.disconnect()
       window.removeEventListener('scroll', update)
     }
-  }, [])
+  }, [solid])
 
   return (
-    <header ref={ref} className={solid ? `${styles.header} ${styles.legalHeader}` : styles.header} data-solid="false">
+    <header ref={ref} className={styles.header} data-solid="false">
       {children}
     </header>
   )

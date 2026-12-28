@@ -10,12 +10,13 @@ import {
   messageForCode,
   type Workflow,
 } from '@/lib/call-request/copy'
-import { DEMO_TRY } from '@/lib/front-desk/terms'
-import styles from './home.module.css'
+import styles from './au.module.css'
+
+const FORM_WORKFLOWS = WORKFLOWS.filter((workflow) => workflow !== 'Missed-call text-back')
 
 export function ContactForm({
   defaultWorkflow = '',
-  section = 'about',
+  section = 'demo',
   page = CALL_REQUEST_PAGE,
 }: {
   defaultWorkflow?: Workflow | ''
@@ -30,8 +31,8 @@ export function ContactForm({
     event.preventDefault()
     if (pendingRef.current || state?.ok) return
     const form = event.currentTarget
-    const page = form.elements.namedItem('page')
-    if (page instanceof HTMLInputElement) page.value = window.location.href
+    const pageField = form.elements.namedItem('page')
+    if (pageField instanceof HTMLInputElement) pageField.value = window.location.href
     pendingRef.current = true
     setPending(true)
     try {
@@ -68,16 +69,24 @@ export function ContactForm({
           Email
           <input name="email" type="email" autoComplete="email" required maxLength={160} />
         </label>
-        <div className={styles.phoneField}>
+        <div>
           <label className={styles.field}>
-            Phone
-            <input name="phone" type="tel" autoComplete="tel" inputMode="tel" required maxLength={40} />
+            Mobile
+            <input
+              name="phone"
+              type="tel"
+              autoComplete="tel"
+              inputMode="tel"
+              required
+              maxLength={40}
+              placeholder="04xx xxx xxx"
+            />
           </label>
           <div className={styles.consent}>
             <input id="sms-consent" name="smsConsent" type="checkbox" value="yes" />
             <label htmlFor="sms-consent">
               I agree to receive at most one confirmation text from DANZUS Holdings LLC about this request. Msg and
-              data rates may apply. Reply STOP to opt out. Consent is not a condition of purchase.{' '}
+              data rates may apply. Reply STOP to opt out. Consent is not a condition of booking a demo.{' '}
               <Link href="/privacy">Privacy</Link>
               {' · '}
               <Link href="/terms">Terms</Link>
@@ -91,7 +100,7 @@ export function ContactForm({
           <option value="" disabled>
             Choose one
           </option>
-          {WORKFLOWS.map((workflow) => (
+          {FORM_WORKFLOWS.map((workflow) => (
             <option key={workflow}>{workflow}</option>
           ))}
         </select>
@@ -102,7 +111,7 @@ export function ContactForm({
           name="details"
           rows={4}
           maxLength={2000}
-          placeholder="How leads come in today, and which one slips most often."
+          placeholder="Trade, suburb, and which job slips most often: missed calls, quoting, invoices, or variations."
         />
       </label>
       <div className={styles.trap} aria-hidden="true">
@@ -117,10 +126,10 @@ export function ContactForm({
         type="submit"
         disabled={pending || state?.ok === true}
         data-track="cta_click"
-        data-track-label="Request a call back"
+        data-track-label="Book a 2-Minute Demo"
         data-track-section={section}
       >
-        {pending ? 'Sending your request...' : state?.ok ? 'Request sent' : 'Request a call back'}
+        {pending ? 'Sending your request...' : state?.ok ? 'Request sent' : 'Book a 2-Minute Demo'}
       </button>
       <div aria-live="polite">
         {state?.ok ? (
@@ -134,7 +143,6 @@ export function ContactForm({
         ) : (
           <p className={styles.formHint}>{CALL_REQUEST_HINT}</p>
         )}
-        <p className={styles.formHint}>{DEMO_TRY}</p>
       </div>
     </form>
   )

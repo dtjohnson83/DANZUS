@@ -33,7 +33,7 @@
 
 .main p,
 .main li {
-  color: var(--muted);
+  color: #3d433e;
   max-width: 40rem;
 }
 

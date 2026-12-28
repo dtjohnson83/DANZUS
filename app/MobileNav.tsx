@@ -1,8 +1,7 @@
 'use client'
 
 import { useEffect, useId, useRef, useState } from 'react'
-import { SampleMenuGroup } from './SampleMenu'
-import styles from './home.module.css'
+import styles from './au.module.css'
 
 export function MobileNav({ home = '' }: { home?: string }) {
   const [open, setOpen] = useState(false)
@@ -40,7 +39,7 @@ export function MobileNav({ home = '' }: { home?: string }) {
   }, [open])
 
   useEffect(() => {
-    const wide = window.matchMedia('(min-width: 1180px)')
+    const wide = window.matchMedia('(min-width: 860px)')
     const close = () => {
       if (wide.matches) setOpen(false)
     }
@@ -73,21 +72,17 @@ export function MobileNav({ home = '' }: { home?: string }) {
         aria-label="Primary"
         inert={!open}
       >
-        <a href={`${home}#services`} data-track="nav_click" data-track-label="Services" data-track-location="mobile" onClick={() => setOpen(false)}>
-          Services
+        <a href={`${home}#workflows`} data-track="nav_click" data-track-label="Workflows" data-track-location="mobile" onClick={() => setOpen(false)}>
+          Workflows
         </a>
-        <a href={`${home}#pricing`} data-track="nav_click" data-track-label="Pricing" data-track-location="mobile" onClick={() => setOpen(false)}>
-          Pricing
+        <a href={`${home}#guarantee`} data-track="nav_click" data-track-label="Guarantee" data-track-location="mobile" onClick={() => setOpen(false)}>
+          Guarantee
         </a>
-        <a href="/small-business-ai-help" data-track="nav_click" data-track-label="AI help" data-track-location="mobile" onClick={() => setOpen(false)}>
-          AI help
+        <a href={`${home}#setup`} data-track="nav_click" data-track-label="Setup" data-track-location="mobile" onClick={() => setOpen(false)}>
+          Setup
         </a>
-        <a href="/ai-search" data-track="nav_click" data-track-label="AI search" data-track-location="mobile" onClick={() => setOpen(false)}>
-          AI search
-        </a>
-        <SampleMenuGroup onNavigate={() => setOpen(false)} />
-        <a href={`${home}#about`} data-track="nav_click" data-track-label="About" data-track-location="mobile" onClick={() => setOpen(false)}>
-          About
+        <a href={`${home}#demo`} data-track="nav_click" data-track-label="Book a 2-Minute Demo" data-track-location="mobile" onClick={() => setOpen(false)}>
+          Book a 2-Minute Demo
         </a>
       </nav>
     </>

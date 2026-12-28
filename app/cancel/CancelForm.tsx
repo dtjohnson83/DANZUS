@@ -3,14 +3,9 @@
 import { FormEvent, useState } from 'react'
 import { flushSync } from 'react-dom'
 import { CONTACT_EMAIL } from '../site'
-import styles from '../home.module.css'
+import styles from '../au.module.css'
 
-const PLANS = [
-  'Missed-call text-back, $99 a month',
-  'Website hosting and small edits, $49 a month',
-  'Google and AI search, $199 a month',
-  'DANZUS Growth, $299 a month',
-] as const
+const PLANS = ['DANZUS Back Office founding-client plan'] as const
 
 export function CancelForm() {
   const [status, setStatus] = useState('')
@@ -73,7 +68,7 @@ export function CancelForm() {
         Email the cancellation
       </button>
       {status ? (
-        <p className={styles.formStatus} role="status">
+        <p className={styles.saved} role="status">
           {status}
         </p>
       ) : (

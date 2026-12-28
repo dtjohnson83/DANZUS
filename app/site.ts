@@ -1,12 +1,11 @@
 /**
  * Homepage facts in one place.
  *
- * CONTACT_EMAIL is the address already used on danzus.co (family agent,
- * agent readiness, and the previous homepage). Change it here to retarget
- * the booking form and every homepage mailto link.
+ * CONTACT_EMAIL is the address already used on danzus.co. Change it here to
+ * retarget the demo form and every homepage mailto link.
  *
- * PORTRAIT_SRC is Dan's headshot. Replace the file at public/dan-johnson.jpg
- * to update the photo without a code change.
+ * The US business line stays in these constants for Twilio, legal notices,
+ * and existing tests. The Australia homepage leads with the demo form and email.
  */
 export const CONTACT_EMAIL = 'dan@danzus.co'
 
@@ -20,7 +19,7 @@ export const LINKEDIN_URL = 'https://linkedin.com/in/danjohnsondata'
 
 /**
  * Mail-forwarding address for DANZUS Holdings LLC.
- * Dan lives and works from Folsom. This is not a shop to visit.
+ * This is not a shop to visit.
  */
 export const MAILING_STREET = '2108 N St #18348'
 export const MAILING_LOCALITY = 'Sacramento'
@@ -31,3 +30,8 @@ export const MAILING_ADDRESS_LINE = `${MAILING_STREET}, ${MAILING_LOCALITY}, ${M
 export const PORTRAIT_SRC = '/dan-johnson.jpg'
 
 export const SITE_URL = 'https://danzus.co'
+
+export const BRAND_NAME = 'DANZUS Back Office'
+export const BRAND_MARK = '/brand/qld-logo.png'
+export const SAMPLE_MOBILE = '0491 570 156'
+export const SERVICE_AREA_LABEL = 'Brisbane and South East Queensland'
