@@ -542,6 +542,10 @@
   margin-top: 18px;
 }
 
+.guarantee .line {
+  max-width: 46rem;
+}
+
 .mathGrid,
 .faq {
   display: grid;

@@ -86,7 +86,7 @@ export function ContactForm({
           <div className={styles.consent}>
             <input id="sms-consent" name="smsConsent" type="checkbox" value="yes" />
             <label htmlFor="sms-consent">
-              I agree. {SMS_DISCLOSURE} Consent is not a condition of booking a demo.{' '}
+              {SMS_DISCLOSURE} Consent is not a condition of booking a demo.{' '}
               <Link href="/privacy">Privacy</Link>
               {' · '}
               <Link href="/terms">Terms</Link>

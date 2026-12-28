@@ -37,6 +37,10 @@ export default function PrivacyPage() {
         If you use the demo form, we keep your name, business, email, phone, and what you wrote, along with the time you
         sent it and the page address it came from. {SMS_DISCLOSURE}
       </p>
+      <p>
+        We use this information to answer you and follow up. We keep the record only as long as we need it for the
+        conversation and our own books.
+      </p>
       <section id="sms">
         <h2>Text messaging (SMS)</h2>
         <p>
@@ -45,10 +49,6 @@ export default function PrivacyPage() {
           to reply to you and provide the service you asked for.
         </p>
       </section>
-      <p>
-        We use this information to answer you and follow up. We keep the record only as long as we need it for the
-        conversation and our own books.
-      </p>
       <section id="children">
         <h2>Who this site is for</h2>
         <p>
