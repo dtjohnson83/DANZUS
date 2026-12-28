@@ -49,7 +49,8 @@ describe('search metadata', () => {
     expect(published).not.toContain('aggregateRating')
     expect(published).not.toContain('$99')
     expect(FAQS[0]?.answer).toContain('A$3,500')
-    expect(FAQS[0]?.answer).toContain('founding-client pricing')
+    expect(FAQS[0]?.answer).toContain('A$47,040')
+    expect(FAQS[0]?.answer).toContain('Founding-client pricing')
     expect(HOME_TITLE).toContain('DANZUS Back Office')
     expect(HOME_DESCRIPTION).toContain('Brisbane')
     expect(HOME_DESCRIPTION).not.toMatch(/\bAI\b/)
@@ -69,6 +70,7 @@ describe('search metadata', () => {
       expect(text.toLowerCase()).not.toContain('app orchid')
       expect(text.toLowerCase()).not.toContain('gohighlevel')
       expect(text).not.toContain('—')
+      expect(text).not.toContain('–')
       expect(text).not.toMatch(/builders and chippies/i)
     }
     for (const bot of Bots) {
@@ -86,9 +88,48 @@ describe('search metadata', () => {
     expect(sitemap).not.toContain('ai-receptionist')
     expect(sitemap).not.toContain('/demo')
     expect(home).toContain('Off the tools by 5, not quoting at 9.')
-    expect(home).toContain('Book a 2-Minute Demo')
+    expect(home).toContain('Book a quick demo')
     expect(home).toContain('SAMPLE_MOBILE')
+    expect(home).toContain('A$47,040/yr')
+    expect(home).toContain('The office hire maths')
+    expect(home).toContain('Sam and Claire Walsh')
+    expect(home).not.toContain('Sam and Claire Reid')
+    expect(home).not.toContain('READY TO OK')
+    expect(home).not.toContain('Sample quote')
+    expect(home).not.toContain('A$2,860')
+    expect(home).not.toContain('A$640')
     expect(readFileSync('app/site.ts', 'utf8')).toContain('0491 570 156')
     expect(home).not.toContain('(916)')
+  })
+
+  it('keeps visible AU copy free of em dashes, US 916 numbers, and AI wording', () => {
+    const visible = [
+      'app/page.tsx',
+      'app/privacy/page.tsx',
+      'app/terms/page.tsx',
+      'app/cancel/page.tsx',
+      'app/SiteFooter.tsx',
+      'app/ContactForm.tsx',
+      'app/LegalPage.tsx',
+      'app/layout.tsx',
+      'public/llms.txt',
+      'public/llms-full.txt',
+    ]
+    const schemaCopy = [HOME_TITLE, HOME_DESCRIPTION, ...FAQS.flatMap((item) => [item.question, item.answer])].join('\n')
+    expect(schemaCopy).not.toContain('—')
+    expect(schemaCopy).not.toContain('–')
+    expect(schemaCopy).not.toContain('(916)')
+    expect(schemaCopy).not.toMatch(/\bAI\b/)
+    for (const path of visible) {
+      const text = readFileSync(path, 'utf8')
+      expect(text, path).not.toContain('—')
+      expect(text, path).not.toContain('–')
+      expect(text, path).not.toContain('(916)')
+      expect(text, path).not.toMatch(/\bAI\b/)
+      expect(text.toLowerCase(), path).not.toContain('dimevision')
+      expect(text.toLowerCase(), path).not.toContain('app orchid')
+      expect(text.toLowerCase(), path).not.toContain('gohighlevel')
+      expect(text, path).not.toMatch(/builders and chippies/i)
+    }
   })
 })

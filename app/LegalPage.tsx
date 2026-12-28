@@ -31,7 +31,7 @@ export function LegalPage({
               </span>
             </Link>
             <a className={styles.headerCta} href="/#demo">
-              Book a 2-Minute Demo
+              Book a quick demo
             </a>
           </div>
         </div>
