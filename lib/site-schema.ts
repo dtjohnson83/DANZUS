@@ -3,7 +3,7 @@ import { BRAND_MARK, BRAND_NAME, CONTACT_EMAIL, LINKEDIN_URL, SITE_URL } from '@
 export const HOME_TITLE = 'DANZUS Back Office for Brisbane and SEQ trades | danzus.co'
 
 export const HOME_DESCRIPTION =
-  'DANZUS Back Office helps Brisbane and South East Queensland builders, sparkies, plumbers and concreters get off the tools by 5. Missed-call text-back, voice-note quotes with 10% GST, invoice nudges, and written variation sign-off. Nothing goes to a client until you check it and tap send. Book a 2-minute demo.'
+  'DANZUS Back Office helps Brisbane trade businesses get off the tools by 5. Missed-call text-back, voice-note quotes with 10% GST, invoice nudges, and written variation sign-off.'
 
 export const SERVICE_AREA = [
   'Brisbane',
@@ -18,32 +18,32 @@ export const FAQS = [
   {
     question: 'What does it cost?',
     answer:
-      'A part-time office hire in Brisbane is often A$3,500 or more a month, plus 12% super, which is A$46,000 or more a year. DANZUS Back Office founding-client pricing is tailored on a 2-minute live demo. Book the demo and Dan will walk through the setup for your trade.',
+      'A part-time office hire at A$3,500 a month is A$42,000 a year. Add 12% super (A$5,040) and the year comes to A$47,040. Founding-client pricing is a flat monthly rate confirmed on the call.',
   },
   {
     question: 'How long does setup take?',
     answer:
-      'Setup is one 45-minute screen-share show-and-tell. It is built around how you already work: Xero, ServiceM8, Tradify, email, and SMS.',
+      'Setup is one 45-minute walkthrough of how you quote and chase today. We then connect the phone, email, and job tools you already use: Xero, ServiceM8, Tradify, and SMS.',
   },
   {
     question: 'Does anything go to a client without me?',
     answer:
-      'No. Draft-First Guarantee: nothing ever goes out to a client until you check it on your phone and tap send.',
+      'Only the short missed-call text goes out when you cannot answer. Quotes, variations, and invoice reminders wait until you check the draft and tap send.',
   },
   {
     question: 'Do I need new software?',
     answer:
-      'No. It sits with the phone, email, and job tools you already use. You check drafts on your phone.',
+      'No. Drafts land on the phone you already carry. You keep the job tools and inbox you use now.',
   },
   {
-    question: 'Which trades is this for?',
+    question: 'Which jobs does this cover?',
     answer:
-      'Builders, sparkies, plumbers and concreters around Brisbane and South East Queensland, including Paddington, Chermside, Redcliffe, and North Lakes.',
+      'Missed calls while you are on site, quotes from a voice note, polite invoice reminders, and written variation sign-off before extra work starts.',
   },
   {
     question: 'How do I start?',
     answer:
-      'Book a 2-minute demo on danzus.co or email dan@danzus.co. Dan will show the four workflows on a live screen share.',
+      'Send the form on danzus.co or email dan@danzus.co. Dan replies within one business day to book a screen share.',
   },
 ] as const
 
@@ -110,13 +110,13 @@ const SERVICES = [
   {
     name: 'Missed-Call Text-Back',
     description:
-      'When a call is missed on a +61 4 mobile, a 10-second text goes back to grab the suburb and job details while your hands are full. You check the draft and tap send.',
+      'When you miss a call on site, a short text goes back straight away and asks for the suburb and the job. Quotes, variations, and invoice reminders wait for your OK.',
     anchor: '#workflows',
   },
   {
     name: 'Voice-Note to Quote From the Ute',
     description:
-      'A 20-second voice note from the ute becomes an itemised quote with 10% GST in minutes. You approve it before it goes out.',
+      'A 20-second voice note from the ute becomes an itemised quote with 10% GST. You approve it before it goes out.',
     anchor: '#workflows',
   },
   {

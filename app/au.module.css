@@ -631,10 +631,16 @@
 
 .formHint,
 .fine,
-.smsNote {
+.smsNote,
+.sampleNote {
   color: var(--grey);
   font-size: 0.88rem;
   line-height: 1.45;
+}
+
+.sampleNote {
+  margin-top: 16px;
+  max-width: 42rem;
 }
 
 .footer {
@@ -722,5 +728,47 @@
 @media (max-width: 859px) {
   .headerCta {
     display: none;
+  }
+}
+
+@media (max-width: 430px) {
+  .hero {
+    gap: 16px;
+    padding: 22px 0 14px;
+  }
+
+  .section {
+    padding: 16px 0 6px;
+  }
+
+  .section h2 {
+    margin: 6px 0 8px;
+  }
+
+  .workflows {
+    gap: 12px;
+    margin-top: 14px;
+  }
+
+  .card {
+    padding: 14px;
+    gap: 10px;
+    border-radius: 14px;
+  }
+
+  .phone {
+    padding: 12px 10px 14px;
+    border-radius: 24px;
+  }
+
+  .guarantee,
+  .math,
+  .demo {
+    padding: 16px;
+    margin-top: 12px;
+  }
+
+  .sampleNote {
+    margin-top: 12px;
   }
 }
