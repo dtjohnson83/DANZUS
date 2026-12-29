@@ -235,12 +235,15 @@
 }
 
 .heroMonitor {
-  display: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
 }
 
 .crtSvg {
   display: block;
-  width: min(100%, 460px);
+  width: 220px;
+  max-width: 100%;
   height: auto;
 }
 
@@ -1241,6 +1244,10 @@
     display: flex;
     align-items: center;
     justify-content: center;
+  }
+
+  .crtSvg {
+    width: min(100%, 460px);
   }
 
   .faqSection {

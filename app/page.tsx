@@ -43,7 +43,7 @@ export const metadata: Metadata = {
 }
 
 const HOME_FAQS = [
-  { question: 'Do you send reminders without me?', answer: 'No. You OK each follow-up first.' },
+  { question: 'Do you send reminders without me?', answer: 'No. Every follow-up waits for you.' },
   { question: 'Does this guarantee I get paid?', answer: 'No. Payment still depends on the customer.' },
   { question: 'Do I need new software?', answer: 'No. It works alongside the tools you already use.' },
   { question: 'How do I start?', answer: 'Leave your name, trade, suburb and mobile.' },
@@ -51,7 +51,7 @@ const HOME_FAQS = [
 ] as const
 
 const OFFERS = [
-  { href: '/quote-and-invoice-chasing', title: 'Chasing overdue invoices', line: 'Polite reminders you OK.' },
+  { href: '/quote-and-invoice-chasing', title: 'Chasing overdue invoices', line: 'Polite reminders in your words.' },
   { href: '/quote-and-invoice-chasing#variations', title: 'Written variations', line: 'Extras drafted, ready to sign.' },
   { href: '/missed-call-text-back', title: 'Missed-call text-back', line: "A quick text when you can't answer." },
   { href: '/tradie-websites', title: 'Tradie websites', line: 'Simple sites that get calls.' },
@@ -117,18 +117,14 @@ export default function Home() {
 
         <section className={`${styles.below} ${styles.section} ${styles.visualSection}`} id="sample-follow-up" aria-labelledby="sample-title">
           <div>
-            <h2 id="sample-title">
-              A reminder you <span className={styles.keepTogether}>can OK.</span>
-            </h2>
-            <p className={styles.line}>A sample draft. You tap Approve before it goes out.</p>
+            <h2 id="sample-title">A sample reminder.</h2>
+            <p className={styles.line}>A sample draft for a fictional customer.</p>
           </div>
           <InvoiceDraft />
         </section>
 
         <section className={`${styles.below} ${styles.section}`} id="steps" aria-labelledby="steps-title">
-          <h2 id="steps-title">
-            Three steps. You OK every <span className={styles.keepTogether}>follow-up.</span>
-          </h2>
+          <h2 id="steps-title">Three steps, start to paid.</h2>
           <ol className={styles.stepRow}>
             <li>
               <strong>Job done, invoice sent</strong>
@@ -139,8 +135,8 @@ export default function Home() {
               <span>A written variation, ready to send.</span>
             </li>
             <li>
-              <strong>You OK the reminder</strong>
-              <span>Waits for your OK.</span>
+              <strong>You check it, it goes</strong>
+              <span>One tap when it looks right.</span>
             </li>
           </ol>
         </section>
