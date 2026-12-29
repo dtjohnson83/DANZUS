@@ -16,13 +16,13 @@ export const metadata: Metadata = {
     title: TITLE,
     description: DESCRIPTION,
     url: '/privacy',
-    images: [{ url: '/og-home.jpg', width: 1200, height: 630, alt: 'DANZUS Back Office' }],
+    images: [{ url: '/og-home.png', width: 1200, height: 630, alt: 'DANZUS Back Office' }],
   },
   twitter: {
     card: 'summary_large_image',
     title: TITLE,
     description: DESCRIPTION,
-    images: ['/og-home.jpg'],
+    images: ['/og-home.png'],
   },
 }
 
@@ -34,8 +34,8 @@ export default function PrivacyPage() {
         trades.
       </p>
       <p>
-        If you use the demo form, we keep your name, business, email, phone, and what you wrote, along with the time you
-        sent it and the page address it came from. {SMS_DISCLOSURE}
+        If you use the free-check form, we keep your name, trade, suburb, and mobile, along with the time you sent it
+        and the page address it came from. {SMS_DISCLOSURE}
       </p>
       <p>
         We use this information to answer you and follow up. We keep the record only as long as we need it for the
@@ -61,8 +61,8 @@ export default function PrivacyPage() {
         <h2>Site measurement</h2>
         <p>
           We use Vercel Web Analytics to count page views, and Vercel Speed Insights to measure how fast pages load. We
-          also count clicks on demo buttons, and where on the page they were. These tools do not record a playback of
-          your visit, your screen, or what you type.
+          also count clicks on the free-check buttons, and where on the page they were. These tools don&apos;t record a
+          playback of your visit, your screen, or what you type.
         </p>
       </section>
       <section id="email">

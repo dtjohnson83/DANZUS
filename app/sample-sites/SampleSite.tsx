@@ -1,6 +1,7 @@
 import type { CSSProperties } from 'react'
 import type { Metadata } from 'next'
 import Image from 'next/image'
+import Link from 'next/link'
 import { CONTACT_PHONE_SMS } from '@/app/site'
 import { MissedCallChat } from './MissedCallChat'
 import { DEMO_HOME, DEMO_PHONE_DISPLAY, DEMO_PHONE_TEL, type TradeDemo } from './trades'
@@ -28,7 +29,7 @@ export function SampleSite({ trade, className }: { trade: TradeDemo; className?:
   return (
     <div className={`${styles.page} ${className ?? ''}`} data-sample-site="" data-brand={trade.id} style={theme}>
       <div className={styles.banner}>
-        <a
+        <Link
           className={styles.back}
           href="/"
           data-track="nav_click"
@@ -46,23 +47,23 @@ export function SampleSite({ trade, className }: { trade: TradeDemo; className?:
             />
           </svg>
           Back to DANZUS
-        </a>
+        </Link>
         <p>
           Sample site by{' '}
-          <a href="/" data-track="nav_click" data-track-label="DANZUS" data-track-location="banner">
+          <Link href="/" data-track="nav_click" data-track-label="DANZUS" data-track-location="banner">
             DANZUS
-          </a>
+          </Link>
           . Not a real business.
         </p>
-        <a
+        <Link
           className={styles.homeCta}
-          href="/#pricing"
+          href="/#demo"
           data-track="nav_click"
           data-track-label="Get a site like this"
           data-track-location="banner"
         >
           Get a site like this
-        </a>
+        </Link>
       </div>
       <header className={styles.header}>
         <div className={`${styles.shell} ${styles.bar}`}>

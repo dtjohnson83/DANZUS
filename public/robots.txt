@@ -1,5 +1,5 @@
 # robots.txt for danzus.co
-# Published by DANZUS Holdings LLC for DANZUS Back Office
+# Published for DANZUS Back Office, Brisbane and SEQ
 
 # Search engines: full access
 User-agent: *
