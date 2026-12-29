@@ -1,6 +1,7 @@
 import type { Metadata } from 'next'
 import Link from 'next/link'
 import { ContactForm } from './ContactForm'
+import { CrtMonitor } from './CrtMonitor'
 import { MobileNav } from './MobileNav'
 import { PrimaryNav } from './PrimaryNav'
 import { SiteBrand } from './SiteBrand'
@@ -94,6 +95,7 @@ export default function Home() {
             </div>
             <p className={styles.smallLine}>{HERO_COPY.smallLine}</p>
           </div>
+          <CrtMonitor />
         </section>
 
         <section className={`${styles.shell} ${styles.section}`} id="steps" aria-labelledby="steps-title">

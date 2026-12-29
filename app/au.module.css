@@ -227,6 +227,48 @@
   padding: 36px 0 28px;
 }
 
+.heroMonitor {
+  display: none;
+}
+
+.crtSvg {
+  display: block;
+  width: min(100%, 420px);
+  height: auto;
+}
+
+.crtGlyph {
+  opacity: 0;
+  animation: crtReveal 1ms linear forwards;
+}
+
+.crtCursor {
+  opacity: 0;
+  animation:
+    crtReveal 1ms linear 740ms forwards,
+    crtBlink 1s steps(1) 740ms infinite;
+}
+
+@keyframes crtReveal {
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes crtBlink {
+  50% {
+    opacity: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .crtGlyph,
+  .crtCursor {
+    opacity: 1;
+    animation: none;
+  }
+}
+
 .kicker,
 .label {
   font-family: var(--mono);
@@ -825,8 +867,6 @@
 
 @media (min-width: 860px) {
   .hero {
-    grid-template-columns: 1.05fr 0.95fr;
-    align-items: center;
     padding-top: 48px;
   }
 
@@ -848,6 +888,20 @@
   .menuPanel,
   .menuPanelOpen {
     display: none;
+  }
+}
+
+@media (min-width: 1024px) {
+  .hero {
+    grid-template-columns: minmax(0, 1.08fr) minmax(300px, 0.92fr);
+    align-items: center;
+    gap: 36px;
+  }
+
+  .heroMonitor {
+    display: flex;
+    align-items: center;
+    justify-content: center;
   }
 }
 

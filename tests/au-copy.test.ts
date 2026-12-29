@@ -7,6 +7,7 @@ import { HERO_COPY } from '@/lib/hero-copy'
 
 const VISIBLE = [
   'app/page.tsx',
+  'app/CrtMonitor.tsx',
   'app/privacy/page.tsx',
   'app/terms/page.tsx',
   'app/cancel/page.tsx',
