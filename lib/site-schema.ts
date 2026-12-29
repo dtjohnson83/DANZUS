@@ -66,6 +66,7 @@ function businessNode() {
     '@id': businessId,
     name: BRAND_NAME,
     alternateName: ['DANZUS', 'Danzus Back Office'],
+    legalName: 'DANZUS Back Office',
     url: SITE_URL,
     image: `${SITE_URL}/danzus-mark.svg`,
     logo: `${SITE_URL}/danzus-mark.svg`,

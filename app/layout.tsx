@@ -23,7 +23,10 @@ export const metadata: Metadata = {
     'overdue invoice follow-up',
     'tradie back office Brisbane',
   ],
-  authors: [{ name: 'Dan Johnson', url: 'https://www.linkedin.com/in/danjohnsondata' }],
+  authors: [
+    { name: 'Dan Johnson', url: 'https://www.linkedin.com/in/danjohnsondata' },
+    { name: 'DANZUS Back Office', url: SITE_URL },
+  ],
   creator: 'Dan Johnson',
   publisher: 'DANZUS Back Office',
   applicationName: SITE_NAME,

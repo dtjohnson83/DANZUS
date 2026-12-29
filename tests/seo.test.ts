@@ -37,6 +37,7 @@ describe('search metadata', () => {
       | {
           name?: string
           legalName?: string
+          alternateName?: string[]
           email?: string
           address?: unknown
           sameAs?: string[]
@@ -45,7 +46,8 @@ describe('search metadata', () => {
         }
       | undefined
     expect(business?.name).toBe('DANZUS Back Office')
-    expect(business?.legalName).toBeUndefined()
+    expect(business?.legalName).toBe('DANZUS Back Office')
+    expect(business?.alternateName).toEqual(['DANZUS', 'Danzus Back Office'])
     expect(business?.email).toBe('dan@danzus.co')
     expect(business?.description).toBe(ENTITY_STATEMENT)
     expect(business?.address).toEqual({
@@ -98,6 +100,13 @@ describe('search metadata', () => {
       expect(robots).toContain(`User-agent: ${bot}`)
       expect(robots).toMatch(new RegExp(`User-agent: ${bot}\\nAllow: /`))
     }
+    expect(layout).toContain("publisher: 'DANZUS Back Office'")
+    expect(layout).toContain("{ name: 'DANZUS Back Office', url: SITE_URL }")
+    expect(layout).not.toContain('DANZUS Holdings LLC')
+    expect(schema).toContain("legalName: 'DANZUS Back Office'")
+    expect(schema).not.toContain('DANZUS Holdings LLC')
+    expect(llms).not.toContain('DANZUS Holdings LLC')
+    expect(full).not.toContain('DANZUS Holdings LLC')
     expect(llms).toContain('/quote-and-invoice-chasing')
     expect(llms).toContain('/#about')
     expect(llms).not.toContain('Book a demo')
