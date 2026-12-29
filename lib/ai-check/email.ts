@@ -52,7 +52,7 @@ export async function sendCheckEmails(input: {
     'Already in place:',
     input.report.passed.map((item) => `- ${item.label}: ${item.benefit}`).join('\n') || '- Nothing we could check is in place yet.',
     '',
-    'Call (916) 404-6129, or book at https://danzus.co/#demo.',
+    'Call (916) 404-6129, or book at https://danzus.co/#about.',
     commercialEmailFooter(),
   ].join('\n')
 

@@ -1,5 +1,6 @@
 import type { Metadata } from 'next'
 import Link from 'next/link'
+import { AboutPeople } from './AboutPeople'
 import { ContactForm } from './ContactForm'
 import { CrtMonitor } from './CrtMonitor'
 import { InvoiceDraft } from './InvoiceDraft'
@@ -156,6 +157,8 @@ export default function Home() {
             ))}
           </ul>
         </section>
+
+        <AboutPeople />
 
         <section className={`${styles.shell} ${styles.section}`} id="faq" aria-labelledby="faq-title">
           <h2 id="faq-title">Before the free check.</h2>

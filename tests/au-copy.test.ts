@@ -7,6 +7,8 @@ import { HERO_COPY } from '@/lib/hero-copy'
 
 const VISIBLE = [
   'app/page.tsx',
+  'app/AboutPeople.tsx',
+  'lib/about-people.ts',
   'app/CrtMonitor.tsx',
   'app/InvoiceDraft.tsx',
   'app/privacy/page.tsx',
@@ -61,7 +63,8 @@ describe('Australia Back Office copy audit', () => {
     expect(home).not.toContain('You OK the follow-ups.')
     expect(home).toContain('Tradie websites')
     expect(home).toContain('Software audit')
-    expect(home).not.toContain('id="about"')
+    expect(home).toContain('<AboutPeople />')
+    expect(home).not.toContain('Brisbane builders, sparkies, plumbers and concreters.')
     expect(home).toContain('written variation')
     expect(home).toContain('Three steps. You OK every follow-up.')
     expect(home).toContain('It works alongside the tools you already use.')

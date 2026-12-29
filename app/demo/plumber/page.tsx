@@ -1,16 +1,16 @@
-import { Source_Sans_3, Source_Serif_4 } from 'next/font/google'
+import localFont from 'next/font/local'
 import { SampleSite, demoMetadata } from '@/app/sample-sites/SampleSite'
 import { TRADES } from '@/app/sample-sites/trades'
 
-const display = Source_Serif_4({
-  subsets: ['latin'],
+const display = localFont({
+  src: '../../fonts/source-serif-4-600.woff2',
   weight: '600',
   display: 'swap',
   variable: '--font-display',
 })
 
-const body = Source_Sans_3({
-  subsets: ['latin'],
+const body = localFont({
+  src: '../../fonts/source-sans-3-400.woff2',
   weight: '400',
   display: 'swap',
   variable: '--font-body',

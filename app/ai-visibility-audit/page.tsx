@@ -131,7 +131,7 @@ export default function AiVisibilityAuditPage() {
           submitLabel="Request the free audit"
         />
         <p>
-          Want us to fix these? <Link href="/#demo">Request a call back</Link>.
+          Want us to fix these? <Link href="/#about">Request a call back</Link>.
         </p>
       </section>
       <SearchOfferLinks />

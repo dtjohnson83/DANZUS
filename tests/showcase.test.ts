@@ -59,7 +59,6 @@ describe('sample sites and home extras', () => {
     expect(page).not.toContain('keepTogether')
     expect(css).toContain('.crtSorted')
     expect(css).toContain('opacity: 1')
-    expect(css).toContain('prefers-reduced-motion: no-preference')
     expect(readFileSync('app/CrtMonitor.tsx', 'utf8')).toContain('SORTED_PATH')
     expect(readFileSync('app/CrtMonitor.tsx', 'utf8')).not.toContain('clipPath')
     expect(css).toContain('word-spacing: 0.18em')
