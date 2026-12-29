@@ -55,9 +55,14 @@ describe('Australia Back Office copy audit', () => {
     expect(home).not.toContain('A$47,040')
     expect(home).not.toContain('$5,040')
     expect(home).toContain('Prefer email? Send a note to')
-    expect(FAQS.find((item) => item.question === 'What does it cost?')?.answer).toContain(
-      'Every setup is different, so we work it out with you on the free check.',
+    expect(FAQS.find((item) => item.question === 'What does it cost?')?.answer).toBe(
+      'Setup once, then one flat monthly fee. No lock-in. Not happy in the first 60 days? Tell us and your next month is free. We work out the numbers with you on the free check.',
     )
+    expect(home).toContain(
+      'Setup once, then one flat monthly fee. No lock-in. Not happy in the first 60 days? Tell us and your next month is free. We work out the numbers with you on the free check.',
+    )
+    expect(home).toContain('No lock-in. Not happy in the first 60 days? Tell us and your next month is free.')
+    expect(home).not.toMatch(/\$\d/)
     expect(home).toContain('Three steps, start to paid.')
     expect(home).toContain('follow-up')
     expect(home).not.toContain('You OK the follow-ups.')

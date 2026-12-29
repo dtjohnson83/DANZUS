@@ -311,6 +311,8 @@
   margin-top: 12px;
   color: var(--grey);
   font-size: var(--dz-text-sm);
+  line-height: var(--dz-leading-small);
+  font-weight: var(--dz-weight-body);
 }
 
 .extraOffers {

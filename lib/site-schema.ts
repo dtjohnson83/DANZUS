@@ -42,7 +42,8 @@ export const FAQS = [
   },
   {
     question: 'What does it cost?',
-    answer: 'Every setup is different, so we work it out with you on the free check.',
+    answer:
+      'Setup once, then one flat monthly fee. No lock-in. Not happy in the first 60 days? Tell us and your next month is free. We work out the numbers with you on the free check.',
   },
 ] as const
 

@@ -47,7 +47,11 @@ const HOME_FAQS = [
   { question: 'Does this guarantee I get paid?', answer: 'No. Payment still depends on the customer.' },
   { question: 'Do I need new software?', answer: 'No. It works alongside the tools you already use.' },
   { question: 'How do I start?', answer: 'Leave your name, trade, suburb and mobile.' },
-  { question: 'What does it cost?', answer: 'We work it out with you on the free check.' },
+  {
+    question: 'What does it cost?',
+    answer:
+      'Setup once, then one flat monthly fee. No lock-in. Not happy in the first 60 days? Tell us and your next month is free. We work out the numbers with you on the free check.',
+  },
 ] as const
 
 const OFFERS = [
@@ -167,6 +171,9 @@ export default function Home() {
               </li>
             ))}
           </ul>
+          <p className={styles.smallLine}>
+            No lock-in. Not happy in the first 60 days? Tell us and your next month is free.
+          </p>
         </section>
 
         <AboutPeople />
