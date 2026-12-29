@@ -14,3 +14,4 @@ export const HERO_COPY = {
 
 export const SIGNUP_HASH = '#demo'
 export const SIGNUP_HREF = '/#demo'
+export const FREE_CHECK_HREF = '/#free-check'

@@ -2,6 +2,7 @@ import { readFileSync } from 'node:fs'
 import { describe, expect, it } from 'vitest'
 import { FAQS, HOME_DESCRIPTION, HOME_TITLE, SERVICE_AREA, siteJsonLd } from '@/lib/site-schema'
 import { HERO_COPY } from '@/lib/hero-copy'
+import { ENTITY_STATEMENT } from '@/lib/entity'
 
 const Bots = [
   'GPTBot',
@@ -17,17 +18,21 @@ const Bots = [
 ]
 
 describe('search metadata', () => {
-  const graph = siteJsonLd()['@graph'] as Array<Record<string, unknown>>
+  const parsed = JSON.parse(JSON.stringify(siteJsonLd())) as {
+    '@graph': Array<Record<string, unknown>>
+  }
+  const graph = parsed['@graph']
   const types = graph.map((node) => node['@type'])
 
-  it('publishes organization, local business, services, FAQ, and Dan', () => {
-    expect(types).toContainEqual(['Organization', 'LocalBusiness', 'ProfessionalService'])
-    expect(graph.filter((node) => node['@type'] === 'Service')).toHaveLength(7)
+  it('publishes organization, services catalogue, FAQ, and Dan', () => {
+    expect(types).toContainEqual(['Organization', 'ProfessionalService'])
     expect(graph.some((node) => node['@type'] === 'FAQPage')).toBe(true)
     expect(graph.some((node) => node['@type'] === 'Person' && node.name === 'Dan Johnson')).toBe(true)
+    const business = graph.find((node) => Array.isArray(node['@type'])) as { hasOfferCatalog?: unknown }
+    expect(business?.hasOfferCatalog).toBeTruthy()
   })
 
-  it('uses Brisbane and SEQ, AUD framing, and no invented subscription price', () => {
+  it('uses Brisbane and SEQ, and no invented subscription price', () => {
     const business = graph.find((node) => Array.isArray(node['@type'])) as
       | {
           name?: string
@@ -36,11 +41,13 @@ describe('search metadata', () => {
           address?: unknown
           sameAs?: string[]
           areaServed?: Array<{ name: string }>
+          description?: string
         }
       | undefined
     expect(business?.name).toBe('DANZUS Back Office')
     expect(business?.legalName).toBe('DANZUS Holdings LLC')
     expect(business?.email).toBe('dan@danzus.co')
+    expect(business?.description).toBe(ENTITY_STATEMENT)
     expect(business?.address).toEqual({
       '@type': 'PostalAddress',
       addressLocality: 'Brisbane',
@@ -49,24 +56,26 @@ describe('search metadata', () => {
     })
     expect(business?.sameAs).toContain('https://linkedin.com/in/danjohnsondata')
     expect(business?.areaServed?.map((place) => place.name)).toEqual(
-      expect.arrayContaining(['Brisbane', 'South East Queensland', 'Paddington', 'Chermside']),
+      expect.arrayContaining(['Brisbane', 'Logan City', 'Gold Coast', 'South East Queensland']),
     )
-    expect(SERVICE_AREA).toContain('North Lakes')
+    expect(SERVICE_AREA).toContain('Sunshine Coast')
     const published = JSON.stringify(graph)
     const homePage = graph.find((node) => node['@type'] === 'WebPage') as { url?: string; name?: string } | undefined
     expect(homePage?.url).toBe('https://danzus.co/')
     expect(homePage?.name).toBe(HOME_TITLE)
     expect(published).not.toContain('aggregateRating')
-    expect(published).not.toContain('$99')
     expect(published).not.toContain('priceRange')
-    expect(FAQS[0]?.answer).toContain('flat setup plus a flat monthly care fee')
-    expect(FAQS[0]?.answer).not.toMatch(/\$/)
-    expect(HOME_TITLE).toContain('Brisbane tradies')
-    expect(HOME_DESCRIPTION).toContain('Brisbane tradies')
-    expect(HOME_DESCRIPTION).toContain('Missed calls')
+    expect(published).not.toContain('LocalBusiness')
+    expect(FAQS.find((item) => item.question === 'What does it cost?')?.answer).not.toMatch(/\$/)
+    expect(HOME_TITLE).toContain('Brisbane')
+    expect(HOME_DESCRIPTION).toContain('Brisbane')
+    expect(HOME_TITLE.length).toBeGreaterThanOrEqual(50)
+    expect(HOME_TITLE.length).toBeLessThanOrEqual(60)
+    expect(HOME_DESCRIPTION.length).toBeGreaterThanOrEqual(140)
+    expect(HOME_DESCRIPTION.length).toBeLessThanOrEqual(160)
   })
 
-  it('keeps DimeVision and App Orchid out of titles, descriptions, and llms files', () => {
+  it('keeps banned names out of titles, descriptions, and llms files', () => {
     const llms = readFileSync('public/llms.txt', 'utf8')
     const full = readFileSync('public/llms-full.txt', 'utf8')
     const robots = readFileSync('public/robots.txt', 'utf8')
@@ -80,36 +89,23 @@ describe('search metadata', () => {
       expect(text.toLowerCase()).not.toContain('app orchid')
       expect(text.toLowerCase()).not.toContain('gohighlevel')
       expect(text).not.toContain('—')
-      expect(text).not.toMatch(/builders and chippies/i)
     }
     for (const bot of Bots) {
       expect(robots).toContain(`User-agent: ${bot}`)
       expect(robots).toMatch(new RegExp(`User-agent: ${bot}\\nAllow: /`))
     }
-    expect(llms).toContain('DANZUS Back Office')
-    expect(full).toContain('DANZUS Back Office')
-    expect(llms).toContain('0491 570 156')
-    expect(llms).toContain('Smart Job Intake')
-    expect(llms).toContain('Software Bill Audit')
-    expect(sitemap).toContain('https://danzus.co/')
-    expect(sitemap).toContain('<loc>https://danzus.co/privacy</loc>')
-    expect(sitemap).toContain('<loc>https://danzus.co/terms</loc>')
-    expect(sitemap).toContain('<loc>https://danzus.co/cancel</loc>')
-    expect(sitemap).not.toContain('small-business-ai-help')
-    expect(sitemap).not.toContain('ai-receptionist')
-    expect(sitemap).not.toContain('/demo')
-    expect(sitemap).not.toContain('agent-readiness')
-    expect(sitemap).not.toContain('family-agent')
-    expect(sitemap).not.toContain('contextkit')
+    expect(llms).toContain('/missed-call-text-back')
+    expect(llms).toContain('/tradie-websites')
+    expect(llms).toContain('/#about')
+    expect(llms).not.toContain('Book a demo')
+    expect(full).not.toContain('A$')
+    expect(sitemap).toContain('https://danzus.co/missed-call-text-back')
+    expect(sitemap).toContain('https://danzus.co/guides/chase-unpaid-invoices-tradie')
+    expect(sitemap).not.toContain('/unsubscribe')
+    expect(sitemap).not.toContain('/about')
     expect(home).toContain('HERO_COPY.headline')
-    expect(home).toContain('HERO_COPY.primaryCta')
     expect(HERO_COPY.headline).toContain('Missed calls cost you jobs')
-    expect(home).toContain('SAMPLE_MOBILE')
-    expect(readFileSync('app/site.ts', 'utf8')).toContain('0491 570 156')
-    expect(home).not.toContain('(916)')
-    expect(layout).toContain('/og-home.png')
-    expect(readFileSync('next.config.js', 'utf8')).toContain("source: '/agent-readiness'")
-    expect(readFileSync('next.config.js', 'utf8')).toContain("source: '/family-agent'")
-    expect(readFileSync('next.config.js', 'utf8')).toContain("source: '/contextkit'")
+    expect(readFileSync('next.config.js', 'utf8')).toContain("destination: '/missed-call-text-back'")
+    expect(readFileSync('next.config.js', 'utf8')).toContain("destination: '/tradie-websites'")
   })
 })

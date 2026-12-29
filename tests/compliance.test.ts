@@ -52,7 +52,7 @@ describe('compliance copy', () => {
     expect(terms).toContain('renews each month until you cancel')
     expect(terms).toContain('Consent is not a condition of purchase.')
     expect(terms).toContain('https://danzus.co/cancel')
-    expect(terms).toContain('Your setup fee and monthly care fee are confirmed in writing before billing starts.')
+    expect(terms).toContain('Setup and monthly care are confirmed in writing before billing starts.')
     expect(terms).toContain(
       'If you think we used your photo, writing, or other work without permission, email',
     )
@@ -78,8 +78,8 @@ describe('compliance copy', () => {
 
     const page = read(files.home)
     expect(page).toContain('HERO_COPY.primaryCta')
-    expect(page).toContain('A$3,500/mo')
-    expect(page).toContain('A$47,040/yr')
+    expect(page).not.toContain('A$3,500/mo')
+    expect(page).not.toContain('A$47,040/yr')
     expect(page).not.toContain('buy.stripe.com')
     expect(page).not.toContain('If you cancel before month 6')
 
@@ -186,7 +186,7 @@ describe('compliance copy', () => {
     const home = read(files.home)
     const cancel = read(files.cancel)
     expect(home).toContain('HERO_COPY.primaryCta')
-    expect(home).toContain('A$47,040/yr')
+    expect(home).not.toContain('A$47,040/yr')
     expect(home).not.toMatch(/—/)
     expect(home).not.toMatch(/–/)
     expect(cancel).toContain('This page is')

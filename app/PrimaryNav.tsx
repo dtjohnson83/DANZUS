@@ -1,4 +1,6 @@
+import Link from 'next/link'
 import styles from './au.module.css'
+import { ABOUT_HREF } from '@/lib/entity'
 
 export function PrimaryNav({
   home = '',
@@ -8,14 +10,17 @@ export function PrimaryNav({
 }) {
   return (
     <nav className={styles.deskLinks} aria-label="Primary">
-      <a href={`${home}#workflows`} data-track="nav_click" data-track-label="Workflows" data-track-location="desktop">
-        Workflows
-      </a>
-      <a href={`${home}#guarantee`} data-track="nav_click" data-track-label="How it works" data-track-location="desktop">
-        How it works
-      </a>
-      <a href={`${home}#setup`} data-track="nav_click" data-track-label="Setup" data-track-location="desktop">
-        Setup
+      <Link href="/missed-call-text-back" data-track="nav_click" data-track-label="What you get" data-track-location="desktop">
+        What you get
+      </Link>
+      <Link href="/tradies" data-track="nav_click" data-track-label="Who it's for" data-track-location="desktop">
+        Who it&apos;s for
+      </Link>
+      <Link href="/brisbane-seq" data-track="nav_click" data-track-label="Areas" data-track-location="desktop">
+        Areas
+      </Link>
+      <a href={home ? ABOUT_HREF : ABOUT_HREF} data-track="nav_click" data-track-label="About" data-track-location="desktop">
+        About
       </a>
     </nav>
   )

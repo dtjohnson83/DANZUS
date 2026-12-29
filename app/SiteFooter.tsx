@@ -1,7 +1,8 @@
 import Link from 'next/link'
 import styles from './au.module.css'
-import { BRAND_MARK, CONTACT_EMAIL, LINKEDIN_URL } from './site'
-import { HERO_COPY, SIGNUP_HASH } from '@/lib/hero-copy'
+import { CONTACT_EMAIL, LINKEDIN_URL } from './site'
+import { ABOUT_HREF, GUIDE_LINKS, SERVICE_LINKS } from '@/lib/entity'
+import { HERO_COPY, SIGNUP_HREF } from '@/lib/hero-copy'
 
 const mailto = `mailto:${CONTACT_EMAIL}?subject=${encodeURIComponent('Free missed-call check')}`
 
@@ -10,19 +11,37 @@ export function SiteFooter() {
     <footer className={styles.footer} id="shop-footer">
       <div className={styles.shell}>
         <div className={styles.footerBrand}>
-          <img src={BRAND_MARK} alt="DANZUS Back Office Queensland mark" width={56} height={56} />
           <div>
-            <p className={styles.brandName}>DANZUS Back Office</p>
-            <p className={styles.fine}>Brisbane and South East Queensland</p>
+            <p className={styles.brandName}>DANZUS BACK OFFICE</p>
+            <p className={styles.brandPlace}>BRISBANE AND SEQ</p>
           </div>
         </div>
         <p className={styles.fine}>DANZUS Back Office, Brisbane and SEQ</p>
         <ul className={styles.footerLinks}>
+          {SERVICE_LINKS.map((item) => (
+            <li key={item.href}>
+              <Link href={item.href}>{item.label}</Link>
+            </li>
+          ))}
+          <li>
+            <Link href="/tradies">Builders, sparkies, plumbers and concreters</Link>
+          </li>
+          <li>
+            <Link href="/brisbane-seq">Brisbane and SEQ</Link>
+          </li>
+          {GUIDE_LINKS.map((item) => (
+            <li key={item.href}>
+              <Link href={item.href}>{item.label}</Link>
+            </li>
+          ))}
+          <li>
+            <a href={ABOUT_HREF}>About</a>
+          </li>
           <li>
             <a href={mailto}>{CONTACT_EMAIL}</a>
           </li>
           <li>
-            <a href={SIGNUP_HASH}>{HERO_COPY.primaryCta}</a>
+            <a href={SIGNUP_HREF}>{HERO_COPY.primaryCta}</a>
           </li>
           <li>
             <a

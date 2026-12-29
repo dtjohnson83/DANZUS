@@ -1,52 +1,43 @@
 # DANZUS Back Office
 
-> DANZUS Back Office (say it dans-us) helps Brisbane tradies and South East
-> Queensland builders, sparkies, plumbers and concreters. Missed calls get a
-> quick text back. Quotes, invoice nudges, and variations are drafted for the
-> tradie to check. Also offered: a website with a Smart Job Intake form, Google
-> and AI search fixes, and a Software Bill Audit that trims overlapping trade
-> software subscriptions. Setup is one 45-minute walkthrough of how they quote
-> and chase today, around Xero, ServiceM8, Tradify, email, and SMS. Cost depends
-> on which pieces you need: a flat setup plus a flat monthly care fee, quoted in
-> writing on the free check. Ask for a free missed-call check on https://danzus.co
-> or email dan@danzus.co. Sample mobile used in demos: 0491 570 156.
+> DANZUS Back Office (pronounced dans-us) is a done-for-you back-office service for builders, sparkies, plumbers and concreters in Brisbane and South East Queensland, Australia. It texts back missed calls, drafts quotes from voice notes, follows up quotes, chases unpaid invoices, puts on-site extras in writing, builds tradie websites with a Smart Job Intake form, fixes Google Business Profile and AI search details, sends review requests, and audits overlapping trade software. Quotes, follow-ups and reminders wait for the tradie's OK before they go out.
 
-## Service area
+## Key facts
 
-Brisbane and South East Queensland.
+- Name: DANZUS Back Office (pronounced dans-us)
+- Founder: Dan Johnson
+- Service area: Brisbane, Logan, Ipswich, Moreton Bay, Redland, Gold Coast and Sunshine Coast, Queensland, Australia
+- Customers: trade businesses, not homeowners
+- Works alongside: Xero, ServiceM8, Tradify, simPRO, Fergus, email and SMS
+- Getting started: free check at https://danzus.co/#demo
+- Contact: dan@danzus.co
+- Operated by DANZUS Holdings LLC
 
-## Workflows
+## Services
 
-- Missed-Call Text-Back: a missed call on site gets a short reply that grabs the suburb and job details while hands are full.
-- Voice-Note to Quote From the Ute: a 20-second voice note becomes an itemised quote with 10% GST.
-- Quote and Overdue Invoice Nudges: polite Day 4 quote check-ins and Day 7 and Day 14 overdue invoice reminders.
-- Written Variation Sign-Off by Text: log on-site extras and get a written YES by SMS before starting the extra work.
-- Website with a Smart Job Intake form: job details and photos up front.
-- Google and AI search fixes: so locals can find the trade business when they search.
-- Software Bill Audit: trims overlapping trade software subscriptions.
+- [Missed call text back](https://danzus.co/missed-call-text-back): a short text goes back to callers the tradie misses on site.
+- [Quotes and invoice chasing](https://danzus.co/quote-and-invoice-chasing): voice-note quote drafts, quote follow-ups and overdue invoice reminders.
+- [Tradie websites](https://danzus.co/tradie-websites): websites with a Smart Job Intake form, Google and AI search setup, review requests.
+- [Tradie software audit](https://danzus.co/tradie-software-audit): find overlapping subscriptions across job and accounting apps.
 
-## How it works
+## Who it's for
 
-You approve before anything goes out. The short missed-call text is the one message that can go out when a call is missed on site.
+- [Builders, sparkies, plumbers and concreters](https://danzus.co/tradies)
+- [Brisbane and SEQ service area](https://danzus.co/brisbane-seq)
 
-## Cost
+## Guides
 
-It depends on which pieces you need. Flat setup plus a flat monthly care fee, quoted in writing on the free check. No lock-in surprises.
+- [How to chase unpaid invoices as a tradie](https://danzus.co/guides/chase-unpaid-invoices-tradie)
+- [Quote follow-up templates for tradies](https://danzus.co/guides/quote-follow-up-templates)
+- [Auto reply to missed calls on iPhone or Android](https://danzus.co/guides/auto-reply-missed-calls-iphone-android)
 
-## Contact
+## About
 
-- Email: dan@danzus.co
-- Free check: https://danzus.co/#demo
-- LinkedIn: https://linkedin.com/in/danjohnsondata
-- Privacy: https://danzus.co/privacy
-- Terms, including SMS: https://danzus.co/terms
-- Cancel: https://danzus.co/cancel
+- [About Dan Johnson](https://danzus.co/#about)
 
-## Pages
+## Optional
 
-- [Homepage](https://danzus.co/): DANZUS Back Office for Brisbane tradies, workflows, setup, and the free missed-call check.
-- [Privacy](https://danzus.co/privacy): mobile phone numbers and SMS opt-in data and consent are not shared with any third parties or affiliates.
-- [Terms](https://danzus.co/terms): SMS terms and copyright notice.
-- [Cancel](https://danzus.co/cancel): how to cancel a monthly plan online.
-
-A longer version is at https://danzus.co/llms-full.txt.
+- [Privacy](https://danzus.co/privacy)
+- [Terms](https://danzus.co/terms)
+- [Cancel](https://danzus.co/cancel)
+- Longer version: https://danzus.co/llms-full.txt

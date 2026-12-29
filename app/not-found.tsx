@@ -12,6 +12,8 @@ export default function NotFound() {
         background: '#E4E2DC',
         color: '#141614',
         fontFamily: 'var(--font-plex-sans), system-ui, sans-serif',
+        padding: '32px',
+        textAlign: 'center',
       }}
     >
       <h1
@@ -28,17 +30,20 @@ export default function NotFound() {
         404
       </h1>
       <p style={{ color: '#555B56', fontSize: '16px' }}>Page not found.</p>
-      <Link
-        href="/"
-        style={{
-          marginTop: '32px',
-          color: '#165B38',
-          fontSize: '14px',
-          fontWeight: 700,
-        }}
-      >
-        Return home
-      </Link>
+      <p style={{ marginTop: '24px' }}>
+        <Link href="/" style={{ color: '#165B38', fontWeight: 700 }}>
+          Return home
+        </Link>
+      </p>
+      <p style={{ marginTop: '12px', lineHeight: 1.6 }}>
+        <Link href="/missed-call-text-back">Missed call text back</Link>
+        {' · '}
+        <Link href="/quote-and-invoice-chasing">Quotes and invoice chasing</Link>
+        {' · '}
+        <Link href="/tradie-websites">Tradie websites</Link>
+        {' · '}
+        <Link href="/tradie-software-audit">Tradie software audit</Link>
+      </p>
     </div>
   )
 }

@@ -5,9 +5,11 @@ import Link from 'next/link'
 import { ContactForm } from './ContactForm'
 import { MobileNav } from './MobileNav'
 import { PrimaryNav } from './PrimaryNav'
+import { SiteBrand } from './SiteBrand'
 import { SiteFooter } from './SiteFooter'
 import { SiteHeader } from './SiteHeader'
-import { BRAND_MARK, BRAND_NAME, SAMPLE_MOBILE, SITE_URL } from './site'
+import { BRAND_NAME, SAMPLE_MOBILE, SITE_URL } from './site'
+import { ABOUT_HREF } from '@/lib/entity'
 import { HERO_COPY, SIGNUP_HASH } from '@/lib/hero-copy'
 import { FAQS, HOME_DESCRIPTION, HOME_TITLE, siteJsonLd } from '@/lib/site-schema'
 import styles from './au.module.css'
@@ -17,11 +19,10 @@ export const metadata: Metadata = {
   description: HOME_DESCRIPTION,
   keywords: [
     'DANZUS Back Office',
-    'Brisbane tradies',
-    'South East Queensland builders',
+    'tradie admin support Brisbane',
+    'tradie back office Brisbane',
     'missed call text back Brisbane',
-    'tradie quoting Brisbane',
-    'sparkies plumbers concreters SEQ',
+    'South East Queensland builders',
   ],
   alternates: { canonical: '/' },
   openGraph: {
@@ -57,10 +58,7 @@ function PhoneShell({
         <span>5G · {battery}</span>
       </div>
       <div className={styles.phoneHead}>
-        <div className={styles.phoneBrand}>
-          <img src={BRAND_MARK} alt="" width={22} height={22} />
-          DANZUS BACK OFFICE
-        </div>
+        <div className={styles.phoneBrand}>DANZUS BACK OFFICE</div>
       </div>
       {children}
     </div>
@@ -84,13 +82,7 @@ export default function Home() {
       <SiteHeader>
         <div className={styles.shell}>
           <div className={styles.headerInner}>
-            <Link className={styles.brand} href="/" aria-label="DANZUS Back Office home">
-              <img src={BRAND_MARK} alt="DANZUS Back Office" width={44} height={44} />
-              <span className={styles.brandText}>
-                <span className={styles.brandName}>DANZUS Back Office</span>
-                <span className={styles.brandPlace}>Brisbane and SEQ</span>
-              </span>
-            </Link>
+            <SiteBrand />
             <PrimaryNav />
             <MobileNav />
             <a
@@ -110,6 +102,7 @@ export default function Home() {
         <section className={`${styles.shell} ${styles.hero}`} aria-labelledby="hero-title">
           <div>
             <p className={styles.kicker}>{HERO_COPY.eyebrow}</p>
+            <p className={styles.smallLine}>Done-for-you back office for Brisbane and SEQ tradies</p>
             <h1 id="hero-title">{HERO_COPY.headline}</h1>
             <p className={styles.lead}>{HERO_COPY.subhead}</p>
             <div className={styles.heroActions}>
@@ -142,12 +135,14 @@ export default function Home() {
         </section>
 
         <section className={`${styles.shell} ${styles.section}`} id="workflows" aria-labelledby="workflows-title">
-          <p className={styles.label}>What we handle</p>
+          <p className={styles.label}>What you get</p>
           <h2 id="workflows-title">The jobs that usually wait until knock-off.</h2>
           <div className={styles.workflows}>
             <article className={styles.card}>
               <div>
-                <h3>Missed-Call Text-Back</h3>
+                <h3>
+                  <Link href="/missed-call-text-back">Missed call text back</Link>
+                </h3>
                 <p>
                   You miss a call on site. A short text goes back straight away, asks for the suburb and the job, and
                   leaves the rest with you.
@@ -164,40 +159,30 @@ export default function Home() {
 
             <article className={styles.card}>
               <div>
-                <h3>Voice-Note to Quote From the Ute</h3>
-                <p>Leave a 20-second voice note from the ute. It comes back as an itemised quote with 10% GST.</p>
+                <h3>
+                  <Link href="/quote-and-invoice-chasing">Quotes and invoice chasing</Link>
+                </h3>
+                <p>Leave a 20-second voice note from the ute. It comes back as an itemised quote draft with 10% GST.</p>
               </div>
               <PhoneShell time="4:42 PM" battery="74%">
                 <div className={styles.quoteCard}>
-                  <p className={styles.quoteMeta}>Quote #Q-1042</p>
+                  <p className={styles.quoteMeta}>Quote draft Q-1042</p>
                   <h4>Rear Deck and Roof Frame</h4>
                   <p className={styles.quoteSuburb}>Paddington QLD 4064 · Sam and Claire Walsh</p>
                   <div className={styles.quoteRow}>
                     <span>Merbau deck and sub-frame (24m²)</span>
-                    <span>$9,600.00</span>
+                    <span>Itemised</span>
                   </div>
                   <div className={styles.quoteRow}>
                     <span>Colorbond skillion roof and flashing</span>
-                    <span>$4,200.00</span>
+                    <span>Itemised</span>
                   </div>
                   <div className={styles.quoteRow}>
                     <span>Site prep, fixings and waste removal</span>
-                    <span>$1,200.00</span>
-                  </div>
-                  <div className={styles.quoteRow}>
-                    <span>Subtotal (ex GST)</span>
-                    <span>$15,000.00</span>
-                  </div>
-                  <div className={styles.quoteRow}>
-                    <span>GST (10%)</span>
-                    <span>$1,500.00</span>
-                  </div>
-                  <div className={styles.totalRow}>
-                    <span>Total</span>
-                    <strong>$16,500 inc GST</strong>
+                    <span>Itemised</span>
                   </div>
                   <div className={styles.quoteActions}>
-                    <span className={styles.approve}>Approve and Send</span>
+                    <span className={styles.approve}>Check and send</span>
                     <span className={styles.edit}>Edit</span>
                   </div>
                   <p className={styles.sync}>Xero and ServiceM8 synced · Voice note 0:24</p>
@@ -207,7 +192,9 @@ export default function Home() {
 
             <article className={styles.card}>
               <div>
-                <h3>Quote and Overdue Invoice Nudges</h3>
+                <h3>
+                  <Link href="/quote-and-invoice-chasing">Quote follow-ups and invoice reminders</Link>
+                </h3>
                 <p>Day 4 quote check-ins stay polite. Day 7 and Day 14 overdue invoice reminders are drafted in plain English.</p>
               </div>
               <PhoneShell time="8:05 AM" battery="62%">
@@ -218,7 +205,7 @@ export default function Home() {
                   </p>
                   <p className={styles.nudge}>
                     <small>Day 7 · Invoice INV-221 · Chermside</small>
-                    Friendly reminder that INV-221 for $2,860 including GST is now 7 days overdue.
+                    Friendly reminder that INV-221 is now 7 days overdue.
                   </p>
                   <p className={styles.nudge}>
                     <small>Day 14 · Invoice INV-221 · Chermside</small>
@@ -230,20 +217,24 @@ export default function Home() {
 
             <article className={styles.card}>
               <div>
-                <h3>Written Variation Sign-Off by Text</h3>
-                <p>Log the on-site extra, send the draft, and get a written YES by SMS before you start the extra work.</p>
+                <h3>
+                  <Link href="/quote-and-invoice-chasing">Extras in writing</Link>
+                </h3>
+                <p>
+                  Log the on-site extra and get a written variation draft with the details, price change and date, ready
+                  for you to send and keep on file.
+                </p>
               </div>
               <PhoneShell time="11:28 AM" battery="48%">
                 <div className={styles.variation}>
                   <p className={styles.variationItem}>
                     <small>North Lakes · two extra downpipes</small>
-                    Variation V-18: add two extra downpipes on the west wall. Extra $640 including GST. Reply YES to
-                    approve before we start.
+                    Variation draft V-18: add two extra downpipes on the west wall. Includes the date, the price change
+                    and when it is paid. Ready for you to send and keep on file.
                   </p>
-                  <p className={styles.bubbleMe}>YES</p>
                   <p className={styles.variationItem}>
-                    <small>Logged</small>
-                    Written YES received. Extra work can start.
+                    <small>Check your contract</small>
+                    Check your contract and QBCC requirements for variations.
                   </p>
                 </div>
               </PhoneShell>
@@ -251,56 +242,78 @@ export default function Home() {
           </div>
           <ul className={styles.extraOffers}>
             <li>
-              <strong>Website with a Smart Job Intake form.</strong> Job details and photos up front.
+              <strong>
+                <Link href="/tradie-websites">Website with a Smart Job Intake form.</Link>
+              </strong>{' '}
+              Job details and photos up front.
             </li>
             <li>
-              <strong>Google and AI search fixes.</strong> So locals can find you when they search.
+              <strong>
+                <Link href="/tradie-websites">Google and AI search fixes.</Link>
+              </strong>{' '}
+              So locals can find you when they search.
             </li>
             <li>
-              <strong>Software Bill Audit.</strong> Trims overlapping trade software subscriptions.
+              <strong>
+                <Link href="/tradie-software-audit">Software Bill Audit.</Link>
+              </strong>{' '}
+              Trims overlapping trade software subscriptions.
             </li>
           </ul>
           <p className={styles.sampleNote}>
-            Sample jobs are fictional. Demo texts use the ACMA sample mobile {SAMPLE_MOBILE}. Quote figures use Australian
-            dollars and 10% GST.
+            Sample jobs are fictional. Demo texts use the ACMA sample mobile {SAMPLE_MOBILE}.
           </p>
         </section>
 
         {/* About Dan sits here, after the workflows. */}
+        <section className={`${styles.shell} ${styles.section}`} id="about" aria-labelledby="about-title">
+          <p className={styles.label}>About</p>
+          <h2 id="about-title">Dan runs the back office with you.</h2>
+          <p className={styles.line}>
+            DANZUS Back Office is run by Dan Johnson in Brisbane. The short version is here for now.{' '}
+            <a href={ABOUT_HREF}>About Dan</a>.
+          </p>
+        </section>
+
+        <section className={`${styles.shell} ${styles.section}`} id="tradies" aria-labelledby="tradies-title">
+          <p className={styles.label}>Who it&apos;s for</p>
+          <h2 id="tradies-title">Built for the trades that still do admin after knock-off.</h2>
+          <ul className={styles.extraOffers}>
+            <li>
+              <Link href="/tradies#builders">Builders and chippies</Link>: quotes that eat the night, and extras agreed on
+              site.
+            </li>
+            <li>
+              <Link href="/tradies#electricians">Sparkies</Link>: calls missed up a ladder or in a roof.
+            </li>
+            <li>
+              <Link href="/tradies#plumbers">Plumbers</Link>: urgent calls that go to whoever answers first.
+            </li>
+            <li>
+              <Link href="/tradies#concreters">Concreters</Link>: weather, site photos, and quote requests that need the
+              details up front.
+            </li>
+          </ul>
+        </section>
 
         <section className={`${styles.shell} ${styles.section}`} id="guarantee" aria-labelledby="guarantee-title">
           <div className={styles.guarantee}>
-            <p className={styles.label}>How it works</p>
+            <p className={styles.label}>You&apos;re in control</p>
             <h2 id="guarantee-title">You approve before anything goes out.</h2>
             <p className={styles.line}>
-              When you miss a call on site, a short text goes back so the job doesn&apos;t go cold. Quotes, variations, and
-              invoice reminders wait until you check them. Cancel anytime with 30 days&apos; notice. No lock-in contracts.
+              When you miss a call on site, a short text goes back so the job doesn&apos;t go cold. Quotes, follow-ups,
+              invoice reminders and variation drafts wait until you check them.
             </p>
           </div>
         </section>
 
-        <section className={`${styles.shell} ${styles.section}`} id="setup" aria-labelledby="setup-title">
-          <p className={styles.label}>The office hire maths</p>
-          <h2 id="setup-title">45-minute setup. Keep the tools you already use.</h2>
-          <div className={styles.math}>
-            <div className={styles.mathGrid}>
-              <div className={styles.mathItem}>
-                <p className={styles.label}>Part-time office hire</p>
-                <p>
-                  <strong>A$3,500/mo</strong> times 12 is <strong>A$42,000/yr</strong>. Add 12% super (
-                  <strong>$5,040</strong>) and that is <strong>A$47,040/yr</strong> before you count recruitment, leave,
-                  and the nights you still spend quoting.
-                </p>
-              </div>
-              <div className={styles.mathItem}>
-                <p className={styles.label}>DANZUS Back Office</p>
-                <p>
-                  Built around how you already work: Xero, ServiceM8, Tradify, email, and SMS. One 45-minute walkthrough
-                  of how you quote and chase today.
-                </p>
-              </div>
-            </div>
-          </div>
+        <section className={`${styles.shell} ${styles.section}`} id="areas" aria-labelledby="areas-title">
+          <p className={styles.label}>Areas</p>
+          <h2 id="areas-title">Brisbane and South East Queensland.</h2>
+          <p className={styles.line}>
+            Brisbane, Logan, Ipswich, Moreton Bay, Redland, Gold Coast and Sunshine Coast.{' '}
+            <Link href="/brisbane-seq">See the service area</Link>.
+          </p>
         </section>
 
         <section className={`${styles.shell} ${styles.section}`} id="faq" aria-labelledby="faq-title">
@@ -317,6 +330,7 @@ export default function Home() {
         </section>
 
         <section className={`${styles.shell} ${styles.section}`} id="demo" aria-labelledby="demo-title">
+          <span id="free-check" />
           <div className={styles.demo}>
             <p className={styles.label}>Free missed-call check</p>
             <h2 id="demo-title">Tell us the trade and the suburb.</h2>

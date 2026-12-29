@@ -695,8 +695,71 @@
   margin: 14px 0;
 }
 
-.legalMain {
+.legalMain,
+.marketingMain {
   padding: 48px 0 72px;
+}
+
+.marketingMain h1 {
+  font-family: var(--display);
+  font-weight: 900;
+  letter-spacing: -0.02em;
+  text-transform: uppercase;
+  line-height: 0.95;
+  font-size: clamp(2.2rem, 5vw, 3.4rem);
+  margin: 8px 0 16px;
+  max-width: 16ch;
+}
+
+.marketingBody h2 {
+  font-family: var(--display);
+  text-transform: uppercase;
+  letter-spacing: -0.02em;
+  margin: 28px 0 8px;
+}
+
+.marketingBody p,
+.marketingBody li {
+  max-width: 42rem;
+  line-height: 1.55;
+  margin-bottom: 10px;
+}
+
+.marketingBody a,
+.crumbs a {
+  text-decoration: underline;
+}
+
+.crumbs {
+  color: var(--grey);
+  font-size: 0.88rem;
+  margin-bottom: 16px;
+}
+
+.compareTable {
+  width: 100%;
+  max-width: 42rem;
+  border-collapse: collapse;
+  margin: 12px 0 18px;
+  font-size: 0.95rem;
+}
+
+.compareTable th,
+.compareTable td {
+  border: 1px solid rgba(20, 22, 20, 0.12);
+  padding: 10px 12px;
+  text-align: left;
+  vertical-align: top;
+}
+
+.template {
+  background: var(--workshop);
+  border: 1px solid rgba(20, 22, 20, 0.08);
+  border-radius: 14px;
+  padding: 14px 16px;
+  margin: 0 0 12px;
+  max-width: 42rem;
+  white-space: pre-wrap;
 }
 
 .legalMain h1 {

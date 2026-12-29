@@ -29,10 +29,10 @@ export default function TermsPage() {
   return (
     <LegalPage kicker="DANZUS Back Office" title="Terms">
       <p>
-        DANZUS Back Office drafts missed-call replies, quotes, invoice nudges, and variation sign-off for trade
-        businesses. A short missed-call text can go out when you can&apos;t answer. Quotes, variations, and invoice
-        reminders wait until you check them. Your setup fee and monthly care fee are confirmed in writing before
-        billing starts.
+        DANZUS Back Office drafts missed-call replies, quotes, invoice nudges, and written variation drafts for trade
+        businesses. A short missed-call text can go out when you can&apos;t answer. Quotes, variation drafts, and invoice
+        reminders wait until you check them. Check your contract and QBCC requirements for variations. Setup and monthly
+        care are confirmed in writing before billing starts.
       </p>
       <section id="sms">
         <h2>DANZUS text messages</h2>

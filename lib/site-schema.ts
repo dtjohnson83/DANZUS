@@ -1,49 +1,55 @@
-import { BRAND_MARK, BRAND_NAME, CONTACT_EMAIL, LINKEDIN_URL, SITE_URL } from '@/app/site'
+import { BRAND_NAME, CONTACT_EMAIL, LINKEDIN_URL, SITE_URL } from '@/app/site'
+import { ENTITY_STATEMENT, SERVICE_LINKS } from '@/lib/entity'
 import { HERO_COPY } from '@/lib/hero-copy'
 
-export const HOME_TITLE = 'Missed-call text-back for Brisbane tradies | DANZUS Back Office'
+export const HOME_TITLE = 'Tradie Admin Support Brisbane | DANZUS Back Office'
 
 export const HOME_DESCRIPTION =
-  'DANZUS Back Office helps Brisbane tradies and SEQ sparkies, plumbers, builders and concreters. Missed calls get a quick text back. Quotes and unpaid invoices are drafted for you to check. Get a free missed-call check.'
+  'Done-for-you back office for Brisbane and SEQ builders, sparkies, plumbers and concreters. Missed-call text-back, quotes, invoice chasing and more. Free check.'
 
 export const SERVICE_AREA = [
   'Brisbane',
-  'Paddington',
-  'Chermside',
-  'Redcliffe',
-  'North Lakes',
+  'Logan City',
+  'Ipswich',
+  'City of Moreton Bay',
+  'Redland City',
+  'Gold Coast',
+  'Sunshine Coast',
   'South East Queensland',
 ] as const
 
 export const FAQS = [
   {
-    question: 'What does it cost?',
+    question: 'What does DANZUS Back Office do?',
     answer:
-      'It depends on which pieces you need. There is a flat setup plus a flat monthly care fee, quoted in writing on the free check. No lock-in surprises.',
+      'DANZUS Back Office is a done-for-you back office for Brisbane and SEQ tradies. We text back missed calls, turn voice notes into quote drafts, follow up quotes, chase unpaid invoices, put extras in writing, and can build your website and fix how you show up on Google and AI search.',
   },
   {
-    question: 'How long does setup take?',
+    question: 'Who is it for?',
     answer:
-      'Setup is one 45-minute walkthrough of how you quote and chase today. Dan does it on a live screen share, using the phone, email, and job tools you already have.',
+      'Builders and chippies, sparkies, plumbers and concreters in Brisbane and South East Queensland, mostly owner-operators and small crews who do their admin after knock-off.',
   },
   {
-    question: 'Does anything go to a client without me?',
+    question: 'Is this an AI receptionist?',
     answer:
-      'The short missed-call text can go out when you miss a call on site. Quotes, variations, and invoice reminders wait for you.',
+      "No. We don't answer your calls with a robot voice. When you miss a call, a short text goes back to the caller so they can tell you the suburb and the job. You ring back when you're free.",
   },
   {
     question: 'Do I need new software?',
-    answer:
-      "No. It sits with Xero, ServiceM8, Tradify, email, and SMS. You check drafts on the phone already in your pocket.",
+    answer: 'No. It works alongside Xero, ServiceM8, Tradify, simPRO, Fergus, email and SMS.',
   },
   {
-    question: 'Which trades is this for?',
+    question: 'Does anything go to a customer without me?',
     answer:
-      'Owner-operators who still quote at night after a day on site. The work is missed calls, quotes, invoice chasing, and written extras.',
+      "Only the short missed-call text goes out when you can't answer. Quotes, follow-ups, invoice reminders and variation drafts wait until you check them and tap send.",
   },
   {
     question: 'How do I start?',
-    answer: `Ask for a free missed-call check on the form, or email ${CONTACT_EMAIL}. Dan or Kel will be in touch within one business day.`,
+    answer: 'Get the free check. Tell us your name, trade, suburb and mobile, and Dan gets back to you within one business day.',
+  },
+  {
+    question: 'What does it cost?',
+    answer: 'Every setup is different, so we work it out with you on the free check.',
   },
 ] as const
 
@@ -51,28 +57,25 @@ const businessId = `${SITE_URL}/#business`
 const personId = `${SITE_URL}/#dan-johnson`
 
 function areaServed() {
-  return [
-    { '@type': 'City', name: 'Brisbane', containedInPlace: { '@type': 'State', name: 'Queensland' } },
-    { '@type': 'AdministrativeArea', name: 'South East Queensland' },
-    ...SERVICE_AREA.filter((name) => name !== 'Brisbane' && name !== 'South East Queensland').map((name) => ({
-      '@type': 'Place',
-      name,
-      containedInPlace: { '@type': 'City', name: 'Brisbane' },
-    })),
-  ]
+  return SERVICE_AREA.map((name) =>
+    name === 'South East Queensland'
+      ? { '@type': 'AdministrativeArea', name }
+      : { '@type': 'City', name, containedInPlace: { '@type': 'State', name: 'Queensland' } },
+  )
 }
 
 function businessNode() {
   return {
-    '@type': ['Organization', 'LocalBusiness', 'ProfessionalService'],
+    '@type': ['Organization', 'ProfessionalService'],
     '@id': businessId,
     name: BRAND_NAME,
+    alternateName: ['DANZUS', 'Danzus Back Office'],
     legalName: 'DANZUS Holdings LLC',
     url: SITE_URL,
-    image: `${SITE_URL}${BRAND_MARK}`,
-    logo: `${SITE_URL}${BRAND_MARK}`,
+    image: `${SITE_URL}/danzus-mark.svg`,
+    logo: `${SITE_URL}/danzus-mark.svg`,
     email: CONTACT_EMAIL,
-    description: HOME_DESCRIPTION,
+    description: ENTITY_STATEMENT,
     address: {
       '@type': 'PostalAddress',
       addressLocality: 'Brisbane',
@@ -87,8 +90,29 @@ function businessNode() {
       availableLanguage: 'English',
     },
     areaServed: areaServed(),
+    knowsAbout: [
+      'missed call text back',
+      'tradie admin',
+      'quote follow-up',
+      'invoice chasing',
+      'tradie websites',
+      'Google Business Profile',
+      'tradie software',
+    ],
     founder: { '@id': personId },
     sameAs: [LINKEDIN_URL],
+    hasOfferCatalog: {
+      '@type': 'OfferCatalog',
+      name: 'DANZUS Back Office services',
+      itemListElement: SERVICE_LINKS.map((item) => ({
+        '@type': 'Offer',
+        itemOffered: {
+          '@type': 'Service',
+          name: item.label,
+          url: `${SITE_URL}${item.href}`,
+        },
+      })),
+    },
   }
 }
 
@@ -102,58 +126,6 @@ function personNode() {
     email: CONTACT_EMAIL,
     worksFor: { '@id': businessId },
     sameAs: [LINKEDIN_URL],
-  }
-}
-
-const SERVICES = [
-  {
-    name: 'Missed-Call Text-Back',
-    description:
-      'When you miss a call on site, a short text goes back straight away to grab the suburb and job details while your hands are full.',
-    anchor: '#workflows',
-  },
-  {
-    name: 'Voice-Note to Quote From the Ute',
-    description: 'A 20-second voice note from the ute becomes an itemised quote with 10% GST.',
-    anchor: '#workflows',
-  },
-  {
-    name: 'Quote and Overdue Invoice Nudges',
-    description: 'Polite Day 4 quote check-ins and Day 7 and Day 14 overdue invoice reminders, drafted for you to send.',
-    anchor: '#workflows',
-  },
-  {
-    name: 'Written Variation Sign-Off by Text',
-    description: 'Log on-site extras and get a written YES by SMS before starting the extra work.',
-    anchor: '#workflows',
-  },
-  {
-    name: 'Website with Smart Job Intake',
-    description: 'A trade website with a Smart Job Intake form that collects job details and photos up front.',
-    anchor: '#workflows',
-  },
-  {
-    name: 'Google and AI search fixes',
-    description: 'Fixes so your trade business is easier to find on Google and in AI search.',
-    anchor: '#workflows',
-  },
-  {
-    name: 'Software Bill Audit',
-    description: 'A Software Bill Audit that trims overlapping trade software subscriptions.',
-    anchor: '#workflows',
-  },
-] as const
-
-function serviceNode(service: (typeof SERVICES)[number]) {
-  return {
-    '@type': 'Service',
-    '@id': `${SITE_URL}/#service-${service.name.toLowerCase().replace(/[^a-z0-9]+/g, '-')}`,
-    name: service.name,
-    description: service.description,
-    serviceType: service.name,
-    provider: { '@id': businessId },
-    areaServed: areaServed(),
-    url: `${SITE_URL}/${service.anchor}`,
   }
 }
 
@@ -181,7 +153,7 @@ export function siteJsonLd() {
         '@id': `${SITE_URL}/#website`,
         name: BRAND_NAME,
         url: SITE_URL,
-        description: HOME_DESCRIPTION,
+        description: ENTITY_STATEMENT,
         publisher: { '@id': businessId },
         inLanguage: 'en-AU',
       },
@@ -190,12 +162,11 @@ export function siteJsonLd() {
         '@id': `${SITE_URL}/#webpage`,
         url: `${SITE_URL}/`,
         name: HOME_TITLE,
-        description: HOME_DESCRIPTION,
+        description: ENTITY_STATEMENT,
         isPartOf: { '@id': `${SITE_URL}/#website` },
         about: { '@id': businessId },
         inLanguage: 'en-AU',
       },
-      ...SERVICES.map((service) => serviceNode(service)),
       faqNode(),
     ],
   }
@@ -206,8 +177,12 @@ export const AI_HELP_PATH = '/small-business-ai-help'
 export const AI_HELP_TITLE = HOME_TITLE
 export const AI_HELP_DESCRIPTION = HOME_DESCRIPTION
 export const AI_HELP_FAQS = FAQS
-export const NATIONAL_OFFERS: Array<(typeof SERVICES)[number]> = []
-export const PACKAGE_SERVICES = SERVICES
+export const NATIONAL_OFFERS: Array<{ name: string; description: string; anchor: string }> = []
+export const PACKAGE_SERVICES = SERVICE_LINKS.map((item) => ({
+  name: item.label,
+  description: item.label,
+  anchor: item.href,
+}))
 
 export function aiHelpPageJsonLd() {
   return siteJsonLd()
