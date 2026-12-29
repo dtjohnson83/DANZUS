@@ -34,9 +34,9 @@ export const DAN_JOHNSON: AboutPerson = {
   photoAlt: DAN_PHOTO_ALT,
   paragraphs: [
     'Dan Johnson is the founder of DANZUS, pronounced dans-us.',
-    'Dan is a lead engineer who builds and rolls out AI systems for large companies. He served in the Royal Australian Air Force until 2012. From 2013 to 2015 he worked QA/QC on the Chevron Wheatstone LNG project in Perth, so he knows how real worksites, specs and paperwork run.',
+    'Dan spent years on large construction and engineering projects, starting in the Royal Australian Air Force, so he knows how worksites and paperwork really run. These days he builds AI systems for big companies.',
     'He is an Australian and US citizen, based in Folsom, California, with family roots in Brisbane, Queensland.',
-    'He started DANZUS to take the same AI tools big companies pay for and set them up simply for small local crews and businesses, so they stop losing jobs to missed calls and paperwork.',
+    'He started DANZUS to take the same AI tools big companies pay for and set them up simply for small local crews and businesses, so they get paid on time and stop spending Fridays on paperwork.',
   ],
   linkedinHref: DAN_LINKEDIN_URL,
   linkedinLabel: 'Connect on LinkedIn',
