@@ -41,7 +41,7 @@ const nextConfig = {
       { source: '/agent-readiness/:path*', destination: '/', permanent: true },
       { source: '/family-agent', destination: '/', permanent: true },
       { source: '/family-agent/:path*', destination: '/', permanent: true },
-      { source: '/about', destination: '/#about', permanent: false },
+      { source: '/about', destination: '/#demo', permanent: false },
       { source: '/front-desk', destination: '/missed-call-text-back', permanent: true },
       { source: '/ai-receptionist', destination: '/missed-call-text-back', permanent: true },
       { source: '/hvac-answering-service', destination: '/missed-call-text-back', permanent: true },

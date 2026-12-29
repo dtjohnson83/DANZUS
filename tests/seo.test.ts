@@ -96,7 +96,7 @@ describe('search metadata', () => {
     }
     expect(llms).toContain('/missed-call-text-back')
     expect(llms).toContain('/tradie-websites')
-    expect(llms).toContain('/#about')
+    expect(llms).toContain('/#demo')
     expect(llms).not.toContain('Book a demo')
     expect(full).not.toContain('A$')
     expect(sitemap).toContain('https://danzus.co/missed-call-text-back')

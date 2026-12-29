@@ -237,25 +237,29 @@
   height: auto;
 }
 
-.crtSortedReveal {
-  transform-box: fill-box;
-  transform-origin: left center;
-  animation: crtType 900ms steps(9) forwards;
+.crtSorted {
+  opacity: 1;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .crtSorted {
+    animation: crtType 900ms steps(9) forwards;
+  }
 }
 
 @keyframes crtType {
   from {
-    transform: scaleX(0);
+    opacity: 0;
   }
   to {
-    transform: scaleX(1);
+    opacity: 1;
   }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .crtSortedReveal {
+  .crtSorted {
     animation: none;
-    transform: none;
+    opacity: 1;
   }
 }
 
@@ -390,6 +394,10 @@
   font-size: clamp(1.8rem, 4vw, 2.8rem);
   margin: 0 0 14px;
   max-width: 22ch;
+}
+
+#steps-title {
+  max-width: none;
 }
 
 .workflows {
@@ -1087,8 +1095,9 @@
 
   .visualSection {
     display: grid;
-    grid-template-columns: minmax(0, 1fr) minmax(260px, 340px);
-    gap: 28px;
+    grid-template-columns: minmax(16rem, 22rem) minmax(260px, 320px);
+    justify-content: start;
+    gap: 36px;
     align-items: center;
   }
 

@@ -44,7 +44,7 @@ export const metadata: Metadata = {
 const HOME_FAQS = [
   { question: 'Do you send reminders without me?', answer: 'No. You OK each follow-up first.' },
   { question: 'Does this guarantee I get paid?', answer: 'No. Payment still depends on the customer.' },
-  { question: 'Do I need new software?', answer: 'No. It sits with Xero, ServiceM8, Tradify and SMS.' },
+  { question: 'Do I need new software?', answer: 'No. It works alongside the tools you already use.' },
   { question: 'How do I start?', answer: 'Leave your name, trade, suburb and mobile.' },
   { question: 'What does it cost?', answer: 'We work it out with you on the free check.' },
 ] as const
@@ -115,14 +115,15 @@ export default function Home() {
         </section>
 
         <section className={`${styles.shell} ${styles.section} ${styles.visualSection}`} id="sample-follow-up" aria-labelledby="sample-title">
-          <h2 id="sample-title">A reminder you can OK.</h2>
+          <div>
+            <h2 id="sample-title">A reminder you can OK.</h2>
+            <p className={styles.line}>A sample draft. You tap Approve before it goes out.</p>
+          </div>
           <InvoiceDraft />
         </section>
 
         <section className={`${styles.shell} ${styles.section}`} id="steps" aria-labelledby="steps-title">
-          <h2 id="steps-title">
-            Three steps. You OK every <span className={styles.keepTogether}>follow-up</span>.
-          </h2>
+          <h2 id="steps-title">Three steps. You OK every follow-up.</h2>
           <ol className={styles.stepRow}>
             <li>
               <strong>Job done, invoice sent</strong>
@@ -166,11 +167,6 @@ export default function Home() {
               </details>
             ))}
           </div>
-        </section>
-
-        <section className={`${styles.shell} ${styles.section}`} id="about" aria-labelledby="about-title">
-          <h2 id="about-title">Dan Johnson</h2>
-          <p className={styles.line}>Brisbane builders, sparkies, plumbers and concreters.</p>
         </section>
 
         <section className={`${styles.shell} ${styles.section}`} id="demo" aria-labelledby="demo-title">

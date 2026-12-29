@@ -22,7 +22,7 @@ export type Workflow = (typeof WORKFLOWS)[number]
 
 export const CALL_REQUEST_PAGE = 'https://danzus.co/#demo'
 
-export const CALL_REQUEST_SUCCESS = 'Sorted. Dan or Kel will be in touch within one business day.'
+export const CALL_REQUEST_SUCCESS = 'Dan will be in touch within one business day.'
 
 export const CALL_REQUEST_SAVE_ERROR = `We couldn't save that. Email Dan at ${CONTACT_EMAIL}.`
 
@@ -30,7 +30,7 @@ export const CALL_REQUEST_INVALID = `Check the name, trade, suburb, and mobile. 
 
 export const CALL_REQUEST_RATE = `Too many requests from this network. Email Dan at ${CONTACT_EMAIL}.`
 
-export const CALL_REQUEST_HINT = 'This sends your free check request. Dan or Kel will be in touch within one business day.'
+export const CALL_REQUEST_HINT = 'Dan will be in touch within one business day.'
 
 export const FORM_SUBMIT_LABEL = HERO_COPY.primaryCta
 

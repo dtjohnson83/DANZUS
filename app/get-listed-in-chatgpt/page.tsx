@@ -300,7 +300,7 @@ export default function GetListedInChatGptPage() {
           </p>
           <p>Google and AI search stays $199 a month when you want the work done and kept up.</p>
           <p>
-            Want us to fix these? <Link href="/#about">Request a call back</Link>.
+            Want us to fix these? <Link href="/#demo">Request a call back</Link>.
           </p>
         </section>
 

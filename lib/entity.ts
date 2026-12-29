@@ -1,7 +1,7 @@
 export const ENTITY_STATEMENT =
   "DANZUS Back Office (pronounced dans-us) lines up polite overdue invoice follow-ups and written variation drafts for builders, sparkies, plumbers and concreters in Brisbane and South East Queensland. Quote drafts and missed-call text-back sit alongside that. Nothing goes out without the tradie's OK."
 
-export const ABOUT_HREF = '/#about'
+export const ABOUT_HREF = '/#demo'
 
 export const SERVICE_LINKS = [
   { href: '/missed-call-text-back', label: 'Missed call text back' },

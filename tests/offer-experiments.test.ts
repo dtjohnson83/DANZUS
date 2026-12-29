@@ -50,7 +50,7 @@ describe('AI visibility and Google Business Profile offers', () => {
     for (const page of [free, paid, read('app/ai-search/page.tsx'), read('app/get-listed-in-chatgpt/page.tsx')]) {
       expect(page).toContain('REPORT_CREDIT')
       expect(page).toContain('Want us to fix these?')
-      expect(page).toContain('href="/#about"')
+      expect(page).toContain('href="/#demo"')
     }
     expect(gbp).toContain('Google My Business')
     expect(gbp).toContain('We never ask for your Google password.')

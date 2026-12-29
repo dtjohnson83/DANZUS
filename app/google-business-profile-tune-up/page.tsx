@@ -171,7 +171,7 @@ export default function GoogleBusinessProfileTuneUpPage() {
           submitLabel="Request the tune-up"
         />
         <p>
-          Want us to fix these? <Link href="/#about">Request a call back</Link>.
+          Want us to fix these? <Link href="/#demo">Request a call back</Link>.
         </p>
       </section>
       <SearchOfferLinks />
