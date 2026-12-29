@@ -22,7 +22,7 @@ export type DeliverDeps = {
 export function callRequestEmailContent(record: CallRequest): { subject: string; text: string } {
   const subject = `Free check request: ${oneLine(record.trade || record.business)}`
   const text = [
-    'New free missed-call check request',
+    'New free overdue invoice check request',
     '',
     contactLeadBody({
       name: record.name,

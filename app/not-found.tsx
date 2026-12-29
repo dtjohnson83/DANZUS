@@ -9,8 +9,8 @@ export default function NotFound() {
         flexDirection: 'column',
         alignItems: 'center',
         justifyContent: 'center',
-        background: '#E4E2DC',
-        color: '#141614',
+        background: '#F3EFE6',
+        color: '#1C352D',
         fontFamily: 'var(--font-plex-sans), system-ui, sans-serif',
         padding: '32px',
         textAlign: 'center',
@@ -18,9 +18,9 @@ export default function NotFound() {
     >
       <h1
         style={{
-          fontFamily: 'var(--font-archivo), sans-serif',
+          fontFamily: 'var(--font-barlow-condensed), sans-serif',
           fontSize: '96px',
-          fontWeight: 900,
+          fontWeight: 700,
           textTransform: 'uppercase',
           letterSpacing: '0',
           wordSpacing: '0.18em',
@@ -30,20 +30,16 @@ export default function NotFound() {
       >
         404
       </h1>
-      <p style={{ color: '#555B56', fontSize: '16px' }}>Page not found.</p>
+      <p style={{ color: '#7E8580', fontSize: '16px' }}>Page not found.</p>
       <p style={{ marginTop: '24px' }}>
-        <Link href="/" style={{ color: '#165B38', fontWeight: 700 }}>
+        <Link href="/" style={{ color: '#B85D2B', fontWeight: 700 }}>
           Return home
         </Link>
       </p>
       <p style={{ marginTop: '12px', lineHeight: 1.6 }}>
-        <Link href="/missed-call-text-back">Missed call text back</Link>
-        {' · '}
         <Link href="/quote-and-invoice-chasing">Quotes and invoice chasing</Link>
         {' · '}
-        <Link href="/tradie-websites">Tradie websites</Link>
-        {' · '}
-        <Link href="/tradie-software-audit">Tradie software audit</Link>
+        <Link href="/brisbane-seq">Brisbane and SEQ</Link>
       </p>
     </div>
   )

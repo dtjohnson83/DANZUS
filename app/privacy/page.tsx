@@ -30,8 +30,7 @@ export default function PrivacyPage() {
   return (
     <LegalPage kicker="DANZUS Back Office" title="Privacy">
       <p>
-        DANZUS Holdings LLC runs DANZUS Back Office and the site at danzus.co for Brisbane and South East Queensland
-        trades.
+        DANZUS Back Office runs the site at danzus.co for Brisbane and South East Queensland trades.
       </p>
       <p>
         If you use the free-check form, we keep your name, trade, suburb, and mobile, along with the time you sent it

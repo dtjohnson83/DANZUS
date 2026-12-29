@@ -20,7 +20,7 @@ function walk(dir: string, out: string[] = []) {
 
 describe('Front Desk offer pages', () => {
   it('uses the approved plumber headline, the live form, and the hang-up demo', () => {
-    const plumber = read('app/front-desk/page.tsx')
+    const plumber = read('app/us/front-desk/page.tsx')
     const shell = read('app/offers/OfferShell.tsx')
     expect(plumber).toContain('You were under a sink. The lead texted the next guy.')
     expect(plumber).toContain('Front Desk for plumbers')
@@ -42,20 +42,20 @@ describe('Front Desk offer pages', () => {
   })
 
   it('keeps each offer URL distinct and honest about text-back', () => {
-    const receptionist = read('app/ai-receptionist/page.tsx')
-    const hvac = read('app/hvac-answering-service/page.tsx')
-    const answering = read('app/plumber-answering-service/page.tsx')
+    const receptionist = read('app/us/ai-receptionist/page.tsx')
+    const hvac = read('app/us/hvac-answering-service/page.tsx')
+    const answering = read('app/us/plumber-answering-service/page.tsx')
     expect(receptionist).toContain("canonical: PATH")
-    expect(receptionist).toContain("const PATH = '/ai-receptionist'")
-    expect(hvac).toContain("const PATH = '/hvac-answering-service'")
-    expect(answering).toContain("const PATH = '/plumber-answering-service'")
-    expect(read('app/front-desk/page.tsx')).toContain("const PATH = '/front-desk'")
+    expect(receptionist).toContain("const PATH = '/us/ai-receptionist'")
+    expect(hvac).toContain("const PATH = '/us/hvac-answering-service'")
+    expect(answering).toContain("const PATH = '/us/plumber-answering-service'")
+    expect(read('app/us/front-desk/page.tsx')).toContain("const PATH = '/us/front-desk'")
     expect(receptionist).toContain('It does not pick up the phone and talk')
     expect(receptionist).toContain('not a live voice receptionist')
     expect(hvac).toContain('HVAC answering service')
     expect(answering).toContain('Plumber answering service')
-    expect(answering).toContain('href="/front-desk"')
-    for (const page of [receptionist, hvac, answering, read('app/front-desk/page.tsx')]) {
+    expect(answering).toContain('href="/us/front-desk"')
+    for (const page of [receptionist, hvac, answering, read('app/us/front-desk/page.tsx')]) {
       expect(page).not.toMatch(/hours-based|callback window|Jobber|Housecall Pro|Google Calendar/i)
       expect(page).not.toContain('—')
       expect(page.toLowerCase()).not.toContain('dimevision')
@@ -68,7 +68,7 @@ describe('Front Desk offer pages', () => {
   it('links the new pages from the homepage and drops the card-up-front pilot', () => {
     const home = read('app/page.tsx')
     expect(home).toContain('HERO_COPY.primaryCta')
-    expect(home).toContain('Missed-call text-back')
+    expect(home).not.toContain('Missed-call text-back')
     expect(home).not.toContain('href="/front-desk"')
     expect(home).not.toContain('30-day')
     expect(home).not.toContain('Add a card')

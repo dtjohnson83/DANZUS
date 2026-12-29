@@ -45,7 +45,7 @@ export type TradeDemo = {
 export const TRADES: TradeDemo[] = [
   {
     id: 'plumber',
-    path: '/demo/plumber',
+    path: '/us/demo/plumber',
     name: 'Ridgeline Plumbing Co.',
     trade: 'Plumbing',
     accent: '#1d4e89',
@@ -129,7 +129,7 @@ export const TRADES: TradeDemo[] = [
   },
   {
     id: 'hvac',
-    path: '/demo/hvac',
+    path: '/us/demo/hvac',
     name: 'Comfort Peak Heating & Air',
     trade: 'Heating and air',
     accent: '#c45c26',
@@ -212,7 +212,7 @@ export const TRADES: TradeDemo[] = [
   },
   {
     id: 'auto',
-    path: '/demo/auto',
+    path: '/us/demo/auto',
     name: 'Oak Avenue Auto Works',
     trade: 'Auto repair',
     accent: '#e0a24a',
@@ -296,7 +296,7 @@ export const TRADES: TradeDemo[] = [
   },
   {
     id: 'salon',
-    path: '/demo/salon',
+    path: '/us/demo/salon',
     name: 'Willow & Brass Studio',
     trade: 'Hair studio',
     accent: '#8c4a55',

@@ -1,17 +1,16 @@
 import type { Metadata } from 'next'
-import Link from 'next/link'
 import { AboutPeople } from './AboutPeople'
 import { ContactForm } from './ContactForm'
-import { CrtMonitor } from './CrtMonitor'
 import { InvoiceDraft } from './InvoiceDraft'
 import { MobileNav } from './MobileNav'
 import { PrimaryNav } from './PrimaryNav'
 import { SiteBrand } from './SiteBrand'
 import { SiteFooter } from './SiteFooter'
 import { SiteHeader } from './SiteHeader'
+import { SpecCursor } from './SpecCursor'
 import { BRAND_NAME, SITE_URL } from './site'
 import { HERO_COPY, SIGNUP_HASH } from '@/lib/hero-copy'
-import { HOME_DESCRIPTION, HOME_TITLE, siteJsonLd } from '@/lib/site-schema'
+import { FAQS, HOME_DESCRIPTION, HOME_TITLE, siteJsonLd } from '@/lib/site-schema'
 import styles from './au.module.css'
 
 export const metadata: Metadata = {
@@ -19,10 +18,9 @@ export const metadata: Metadata = {
   description: HOME_DESCRIPTION,
   keywords: [
     'DANZUS Back Office',
-    'tradie admin support Brisbane',
-    'overdue invoice follow-up Brisbane',
     'tradie back office Brisbane',
-    'South East Queensland builders',
+    'overdue invoice follow-up Brisbane',
+    'South East Queensland tradies',
   ],
   alternates: { canonical: '/' },
   openGraph: {
@@ -42,20 +40,35 @@ export const metadata: Metadata = {
   },
 }
 
-const HOME_FAQS = [
-  { question: 'Do you send reminders without me?', answer: 'No. Every follow-up waits for you.' },
-  { question: 'Does this guarantee I get paid?', answer: 'No. Payment still depends on the customer.' },
-  { question: 'Do I need new software?', answer: 'No. It works alongside the tools you already use.' },
-  { question: 'How do I start?', answer: 'Leave your name, trade, suburb and mobile.' },
-  { question: 'What does it cost?', answer: 'We work it out with you on the free check.' },
+const PILLARS = [
+  { title: 'Get paid', line: 'Polite follow-ups on overdue invoices, lined up in your own words.' },
+  { title: 'Knock off on time', line: 'After-hours admin handled so evenings and Fridays stay yours.' },
+  {
+    title: 'No job left hanging',
+    line: 'Quote follow-ups queued automatically, like polite check-ins on day 2 and day 5.',
+  },
 ] as const
 
-const OFFERS = [
-  { href: '/quote-and-invoice-chasing', title: 'Chasing overdue invoices', line: 'Polite reminders in your words.' },
-  { href: '/quote-and-invoice-chasing#variations', title: 'Written variations', line: 'Extras drafted, ready to sign.' },
-  { href: '/missed-call-text-back', title: 'Missed-call text-back', line: "A quick text when you can't answer." },
-  { href: '/tradie-websites', title: 'Tradie websites', line: 'Simple sites that get calls.' },
-  { href: '/tradie-software-audit', title: 'Software audit', line: 'Check what you pay for.' },
+const STEPS = [
+  {
+    title: 'Set up around your existing tools.',
+    line: 'Works with Xero, MYOB, and QuickBooks. We never replace your accounting or compliance tools.',
+  },
+  {
+    title: 'You check every message.',
+    line: 'Follow-ups are drafted for your review, and nothing goes out without your OK.',
+  },
+  {
+    title: 'Looked after every month.',
+    line: 'We keep it running and send a short monthly report: money chased, time saved, and jobs followed up.',
+  },
+] as const
+
+const WHY = [
+  'Setup fitted to your business and how you talk.',
+  'Ongoing upkeep so you never think about it.',
+  'A local person in Brisbane to ring when you need a tweak.',
+  'Proof every month in a clear, short report.',
 ] as const
 
 export default function Home() {
@@ -82,10 +95,10 @@ export default function Home() {
               className={styles.headerCta}
               href={SIGNUP_HASH}
               data-track="cta_click"
-              data-track-label={HERO_COPY.primaryCta}
+              data-track-label={HERO_COPY.headerCta}
               data-track-section="nav"
             >
-              {HERO_COPY.primaryCta}
+              {HERO_COPY.headerCta}
             </a>
           </div>
         </div>
@@ -93,8 +106,11 @@ export default function Home() {
 
       <main id="content">
         <section className={`${styles.shell} ${styles.hero}`} aria-labelledby="hero-title">
-          <div>
-            <p className={styles.kicker}>{HERO_COPY.eyebrow}</p>
+          <div className={styles.heroCopy}>
+            <p className={styles.heroKicker}>
+              {HERO_COPY.eyebrow}
+              <SpecCursor />
+            </p>
             <h1 id="hero-title">{HERO_COPY.headline}</h1>
             <p className={styles.lead}>{HERO_COPY.subhead}</p>
             <div className={styles.heroActions}>
@@ -107,74 +123,76 @@ export default function Home() {
               >
                 {HERO_COPY.primaryCta}
               </a>
-              <a className={styles.ghost} href="#steps">
-                {HERO_COPY.secondaryCta}
-              </a>
             </div>
-          </div>
-          <CrtMonitor />
-        </section>
-
-        <section className={`${styles.below} ${styles.section} ${styles.visualSection}`} id="sample-follow-up" aria-labelledby="sample-title">
-          <div>
-            <h2 id="sample-title">A sample reminder.</h2>
-            <p className={styles.line}>A sample draft for a fictional customer.</p>
+            <p className={styles.smallLine}>{HERO_COPY.microCopy}</p>
           </div>
           <InvoiceDraft />
         </section>
 
-        <section className={`${styles.below} ${styles.section}`} id="steps" aria-labelledby="steps-title">
-          <h2 id="steps-title">Three steps, start to paid.</h2>
-          <ol className={styles.stepRow}>
-            <li>
-              <strong>Job done, invoice sent</strong>
-              <span>Customer has the invoice.</span>
-            </li>
-            <li>
-              <strong>Extras drafted in writing</strong>
-              <span>A written variation, ready to send.</span>
-            </li>
-            <li>
-              <strong>You check it, it goes</strong>
-              <span>One tap when it looks right.</span>
-            </li>
-          </ol>
-        </section>
-
-        <section className={`${styles.below} ${styles.proof}`} aria-label="Industry survey">
-          <p>
-            In a{' '}
-            <a
-              href="https://www.servicetitan.com/guides/australian-state-of-the-trades-report-2026"
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              2026 ServiceTitan survey
-            </a>{' '}
-            of 1,000+ Aussie tradies, 57% named billing and getting paid their top pain.
-          </p>
-        </section>
-
-        <section className={`${styles.below} ${styles.section}`} id="offers" aria-labelledby="offers-title">
-          <h2 id="offers-title">What we do.</h2>
-          <ul className={styles.offerGrid}>
-            {OFFERS.map((offer) => (
-              <li key={offer.href}>
-                <Link className={styles.offerCard} href={offer.href}>
-                  <strong>{offer.title}</strong>
-                  <span>{offer.line}</span>
-                </Link>
+        <section className={`${styles.shell} ${styles.section}`} id="pillars" aria-labelledby="pillars-title">
+          <h2 id="pillars-title">The back office, done for you.</h2>
+          <ul className={styles.pillarGrid}>
+            {PILLARS.map((pillar) => (
+              <li key={pillar.title} className={styles.pillarCard}>
+                <strong>{pillar.title}</strong>
+                <span>{pillar.line}</span>
               </li>
             ))}
           </ul>
         </section>
 
+        <section className={`${styles.shell} ${styles.section} ${styles.howSection}`} id="how-it-works" aria-labelledby="steps-title">
+          <div>
+            <h2 id="steps-title">How it works.</h2>
+            <ol className={styles.stepRow}>
+              {STEPS.map((step, index) => (
+                <li key={step.title}>
+                  <span className={styles.stepNum}>{index + 1}</span>
+                  <strong>{step.title}</strong>
+                  <span>{step.line}</span>
+                </li>
+              ))}
+            </ol>
+          </div>
+        </section>
+
+        <section className={`${styles.shell} ${styles.section}`} id="why" aria-labelledby="why-title">
+          <h2 id="why-title">Same reason you pay a bookkeeper.</h2>
+          <ul className={styles.whyList}>
+            {WHY.map((item) => (
+              <li key={item}>{item}</li>
+            ))}
+          </ul>
+        </section>
+
+        <section className={`${styles.shell} ${styles.section}`} id="pricing" aria-labelledby="pricing-title">
+          <h2 id="pricing-title">Pricing.</h2>
+          <table className={styles.specTable}>
+            <caption className={styles.specCaption}>DANZUS Back Office · AUD</caption>
+            <tbody>
+              <tr>
+                <th scope="row">One-off setup</th>
+                <td>A$1,500 to A$2,500 (paid 50/50)</td>
+              </tr>
+              <tr>
+                <th scope="row">Monthly care</th>
+                <td>A$500 to A$750 a month (one flat fee)</td>
+              </tr>
+            </tbody>
+          </table>
+          <ul className={styles.priceNotes}>
+            <li>No lock-in. Cancel any time.</li>
+            <li>Own tools. You pay your own tool subscriptions separately.</li>
+            <li>Our promise: Not happy in the first 60 days? Tell us and your next month is free.</li>
+          </ul>
+        </section>
+
         <AboutPeople />
 
-        <section className={`${styles.below} ${styles.section} ${styles.faqSection}`} id="faq" aria-labelledby="faq-title">
+        <section className={`${styles.shell} ${styles.section} ${styles.faqSection}`} id="faq" aria-labelledby="faq-title">
           <h2 id="faq-title">Before the free check.</h2>
           <div className={styles.faqList}>
-            {HOME_FAQS.map((item) => (
+            {FAQS.map((item) => (
               <details key={item.question} className={styles.faqItem}>
                 <summary>{item.question}</summary>
                 <p>{item.answer}</p>
@@ -183,7 +201,7 @@ export default function Home() {
           </div>
         </section>
 
-        <section className={`${styles.below} ${styles.section}`} id="demo" aria-labelledby="demo-title">
+        <section className={`${styles.shell} ${styles.section}`} id="demo" aria-labelledby="demo-title">
           <span id="free-check" />
           <div className={styles.demo}>
             <h2 id="demo-title">Tell us the trade and the suburb.</h2>

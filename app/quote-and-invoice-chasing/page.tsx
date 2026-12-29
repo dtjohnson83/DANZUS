@@ -6,7 +6,7 @@ import { marketingJsonLd, pageMetadata } from '@/lib/page-schema'
 const PATH = '/quote-and-invoice-chasing'
 const TITLE = 'Quote Follow-Up and Invoice Chasing for Tradies | DANZUS'
 const DESCRIPTION =
-  'Voice-note quote drafts, polite quote follow-ups and overdue invoice reminders for Brisbane tradies, drafted for you to check and send. Free check.'
+  'Polite quote follow-ups and overdue invoice reminders for Brisbane tradies, drafted for you to check. Works with Xero, MYOB and QuickBooks.'
 
 const FAQS = [
   {
@@ -25,7 +25,7 @@ const FAQS = [
   },
   {
     question: 'Does it work with Xero?',
-    answer: 'Yes. It works alongside Xero and job apps like ServiceM8 and Tradify.',
+    answer: 'Yes. It works with Xero, MYOB and QuickBooks.',
   },
 ] as const
 
@@ -56,8 +56,7 @@ export default function QuoteAndInvoiceChasingPage() {
       jsonLd={jsonLd}
     >
       <p>
-        Send a voice note from the ute and get an itemised quote draft back with 10% GST. We draft the follow-ups and
-        reminders too, and nothing goes out until you say so.
+        We draft quote follow-ups and overdue invoice reminders in your words. You check each one before it goes out.
       </p>
 
       <h2>Voice note to quote draft</h2>
@@ -86,12 +85,11 @@ export default function QuoteAndInvoiceChasingPage() {
 
       <h2>Works with the tools you already use</h2>
       <p>
-        Setup is one walkthrough of how you invoice and follow up today, using Xero, ServiceM8, Tradify, email and SMS.
-        You keep the tools you already use.
+        Setup is one walkthrough of how you invoice and follow up today, using Xero, MYOB or QuickBooks. You keep the
+        tools you already use.
       </p>
       <p>
-        Related: <Link href="/missed-call-text-back">missed call text back</Link>,{' '}
-        <Link href="/tradie-software-audit">tradie software audit</Link>, and <Link href="/tradies">who it&apos;s for</Link>.
+        Related: <Link href="/tradies">who it&apos;s for</Link> and <Link href="/brisbane-seq">Brisbane and SEQ</Link>.
       </p>
     </MarketingPage>
   )

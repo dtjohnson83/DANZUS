@@ -29,10 +29,9 @@ export default function TermsPage() {
   return (
     <LegalPage kicker="DANZUS Back Office" title="Terms">
       <p>
-        DANZUS Back Office drafts missed-call replies, quotes, invoice nudges, and written variation drafts for trade
-        businesses. A short missed-call text can go out when you can&apos;t answer. Quotes, variation drafts, and invoice
-        reminders wait until you check them. Check your contract and QBCC requirements for variations. Setup and monthly
-        care are confirmed in writing before billing starts.
+        DANZUS Back Office lines up overdue invoice follow-ups, quote follow-ups, and after-hours admin for trade
+        businesses in Brisbane and SEQ. Follow-ups wait until you check them. Setup and monthly care are confirmed in
+        writing before billing starts.
       </p>
       <section id="sms">
         <h2>DANZUS text messages</h2>
@@ -62,7 +61,7 @@ export default function TermsPage() {
       <section id="copyright">
         <h2>Copyright</h2>
         <p>
-          The writing, photos, and marks on this site belong to DANZUS Holdings LLC unless noted otherwise. If you think
+          The writing, photos, and marks on this site belong to DANZUS Back Office unless noted otherwise. If you think
           we used your photo, writing, or other work without permission, email{' '}
           <a href={`mailto:${CONTACT_EMAIL}`}>dan@danzus.co</a> with the page address and a short description of the
           work.

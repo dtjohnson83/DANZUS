@@ -2,13 +2,13 @@ import localFont from 'next/font/local'
 
 /**
  * Site-wide faces. Files live in the repo so the production build does not
- * fetch Google Fonts. Archivo is a variable face; CSS uses 800 and 900.
+ * fetch Google Fonts.
  */
-export const archivo = localFont({
-  src: './fonts/archivo-latin.woff2',
-  weight: '100 900',
+export const barlowCondensed = localFont({
+  src: './fonts/barlow-condensed-700.woff2',
+  weight: '700',
   display: 'swap',
-  variable: '--font-archivo',
+  variable: '--font-barlow-condensed',
   adjustFontFallback: 'Arial',
 })
 

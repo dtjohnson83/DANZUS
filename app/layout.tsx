@@ -2,7 +2,7 @@ import './globals.css'
 import type { Metadata } from 'next'
 import { Analytics } from '@vercel/analytics/next'
 import { SpeedInsights } from '@vercel/speed-insights/next'
-import { archivo, plexMono, plexSans } from './brand-fonts'
+import { barlowCondensed, plexMono, plexSans } from './brand-fonts'
 import { ClickTracker } from './ClickTracker'
 import { HOME_DESCRIPTION, HOME_TITLE } from '@/lib/site-schema'
 
@@ -20,15 +20,12 @@ export const metadata: Metadata = {
     'DANZUS Back Office',
     'Brisbane tradies',
     'South East Queensland',
-    'builders sparkies plumbers concreters',
-    'missed call text back Brisbane',
+    'overdue invoice follow-up',
+    'tradie back office Brisbane',
   ],
-  authors: [
-    { name: 'Dan Johnson', url: 'https://linkedin.com/in/danjohnsondata' },
-    { name: 'DANZUS Holdings LLC', url: SITE_URL },
-  ],
+  authors: [{ name: 'Dan Johnson', url: 'https://www.linkedin.com/in/danjohnsondata' }],
   creator: 'Dan Johnson',
-  publisher: 'DANZUS Holdings LLC',
+  publisher: 'DANZUS Back Office',
   applicationName: SITE_NAME,
   category: 'business',
   alternates: {
@@ -84,7 +81,7 @@ export default function RootLayout({
   return (
     <html
       lang="en-AU"
-      className={`${archivo.variable} ${plexSans.variable} ${plexMono.variable}`}
+      className={`${barlowCondensed.variable} ${plexSans.variable} ${plexMono.variable}`}
     >
       <body>
         {children}

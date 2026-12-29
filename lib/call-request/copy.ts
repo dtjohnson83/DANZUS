@@ -55,5 +55,5 @@ export function confirmationView(status: string | undefined): {
   if (status === 'invalid') return { tone: 'problem', message: CALL_REQUEST_INVALID }
   if (status === 'limited') return { tone: 'problem', message: CALL_REQUEST_RATE }
   if (status === 'error') return { tone: 'problem', message: CALL_REQUEST_SAVE_ERROR }
-  return { tone: 'info', message: 'Use the form on the homepage to ask for a free missed-call check.' }
+  return { tone: 'info', message: 'Use the form on the homepage to ask for a free overdue invoice check.' }
 }

@@ -1,6 +1,6 @@
 import { readFileSync } from 'node:fs'
 import { describe, expect, it } from 'vitest'
-import { FAQS } from '@/lib/site-schema'
+import { FAQS, COST_FAQ_ANSWER } from '@/lib/site-schema'
 import { SMS_DISCLOSURE } from '@/app/site'
 import { REQUESTER_CALL_REQUEST_TEXT } from '@/lib/call-request/copy'
 import { HERO_COPY } from '@/lib/hero-copy'
@@ -9,7 +9,6 @@ const VISIBLE = [
   'app/page.tsx',
   'app/AboutPeople.tsx',
   'lib/about-people.ts',
-  'app/CrtMonitor.tsx',
   'app/InvoiceDraft.tsx',
   'app/privacy/page.tsx',
   'app/terms/page.tsx',
@@ -42,48 +41,40 @@ describe('Australia Back Office copy audit', () => {
     }
   })
 
-  it('uses Australian spelling, no DANZUS prices, and the interim hero copy', () => {
+  it('uses Australian spelling, AUD pricing, and the approved hero copy', () => {
     const home = read('app/page.tsx')
     expect(home).toContain('HERO_COPY')
     expect(HERO_COPY.headline).toBe("Stop spending Friday chasing money you're owed.")
     expect(HERO_COPY.primaryCta).toBe('Get my free overdue invoice check')
-    expect(home).toContain('Chasing overdue invoices')
-    expect(home).toContain('Missed-call text-back')
+    expect(HERO_COPY.headerCta).toBe('Free invoice check')
+    expect(home).toContain('Get paid')
+    expect(home).toContain('Knock off on time')
+    expect(home).toContain('No job left hanging')
     expect(home).not.toContain('get paid every time')
     expect(home).not.toContain('never chase again')
-    expect(home).not.toContain('The office hire maths')
-    expect(home).not.toContain('A$47,040')
-    expect(home).not.toContain('$5,040')
     expect(home).toContain('Prefer email? Send a note to')
-    expect(FAQS.find((item) => item.question === 'What does it cost?')?.answer).toContain(
-      'Every setup is different, so we work it out with you on the free check.',
-    )
-    expect(home).toContain('Three steps, start to paid.')
-    expect(home).toContain('follow-up')
-    expect(home).not.toContain('You OK the follow-ups.')
-    expect(home).not.toContain('You OK every')
-    expect(home).not.toContain('Polite reminders you OK.')
-    expect(home).not.toContain('Waits for your OK.')
-    expect(home).toContain('Tradie websites')
-    expect(home).toContain('Software audit')
+    expect(FAQS.find((item) => item.question === 'What does it cost?')?.answer).toBe(COST_FAQ_ANSWER)
+    expect(COST_FAQ_ANSWER).toContain('A$1,500 to A$2,500')
+    expect(COST_FAQ_ANSWER).toContain('A$500 to A$750')
+    expect(COST_FAQ_ANSWER).toContain('Not happy in the first 60 days? Tell us and your next month is free.')
+    expect(home).toContain('A$1,500 to A$2,500')
+    expect(home).toContain('A$500 to A$750')
+    expect(home).toContain('Our promise: Not happy in the first 60 days? Tell us and your next month is free.')
+    expect(home).toContain('Xero, MYOB')
+    expect(home).toContain('QuickBooks')
+    expect(home).not.toMatch(/\$99|\$149|\$199|\$299|\$49\/mo|\$1,500 site/)
+    expect(home).toContain('How it works.')
+    expect(home).toContain('Same reason you pay a bookkeeper.')
     expect(home).toContain('<AboutPeople />')
-    expect(home).not.toContain('Brisbane builders, sparkies, plumbers and concreters.')
-    expect(home).toContain('written variation')
-    expect(home).toContain('Three steps, start to paid.')
-    expect(home).toContain('You check it, it goes')
-    expect(home).toContain('One tap when it looks right.')
-    expect(home).toContain('No. Every follow-up waits for you.')
-    expect(home).toContain('https://www.servicetitan.com/guides/australian-state-of-the-trades-report-2026')
-    expect(home).toContain('Polite reminders in your words.')
-    expect(home).toContain('It works alongside the tools you already use.')
-    expect(home).not.toContain('Kel')
+    expect(FAQS.find((item) => item.question === 'Does this guarantee I get paid?')?.answer).toBe(
+      'No. Payment still depends on the customer.',
+    )
     expect(home).toContain('<details')
-    expect(home).toContain('57%')
-    expect(home).not.toContain('About Dan sits here')
-    expect(home).not.toContain('written YES by SMS')
-    expect(home).not.toContain('Written Variation Sign-Off by Text')
-    expect(HERO_COPY.subhead.split(/\s+/).length).toBeGreaterThanOrEqual(12)
-    expect(HERO_COPY.subhead.split(/\s+/).length).toBeLessThanOrEqual(15)
+    expect(home).not.toContain('Missed-call text-back')
+    expect(home).not.toContain('Tradie websites')
+    expect(home).not.toContain('Software audit')
+    expect(HERO_COPY.subhead).toContain('Done-for-you back office')
+    expect(HERO_COPY.microCopy).toBe('Works with Xero, MYOB & QuickBooks · Nothing goes out without your OK.')
   })
 
   it('keeps sample labels on the invoice draft and off live customer claims', () => {
@@ -91,14 +82,12 @@ describe('Australia Back Office copy audit', () => {
     const draft = read('app/InvoiceDraft.tsx')
     expect(draft).toContain('Sample')
     expect(draft).toContain('INV-221')
-    expect(draft).toContain('7 days overdue')
-    expect(draft).toContain('quick friendly reminder')
-    expect(draft).toContain('Approve')
+    expect(draft).toContain('Approve & send')
+    expect(draft).toContain('Edit')
     expect(draft).toContain('Sam Walsh')
+    expect(draft).toContain('Sample. Fictional names and amounts.')
     expect(home).toContain('InvoiceDraft')
     expect(home).not.toContain('Sam and Claire Walsh')
-    expect(home).not.toContain('$2,860')
-    expect(draft).not.toContain('$')
   })
 
   it('aligns SMS disclosures and drops leftover US legal boilerplate', () => {
@@ -114,13 +103,12 @@ describe('Australia Back Office copy audit', () => {
     expect(form).toContain('SMS_DISCLOSURE')
     expect(terms).not.toContain('Sacramento')
     expect(terms).toContain('Setup and monthly care are confirmed in writing before billing starts.')
-    expect(terms).toContain('Check your contract and QBCC requirements for variations.')
     expect(footer).toContain('SiteBrand')
-    expect(footer).toContain('What we do')
-    expect(read('lib/entity.ts')).toContain('Chasing overdue invoices')
+    expect(footer).toContain('Brisbane & SEQ, Australia')
     expect(footer).toContain('© 2026 DANZUS')
-    expect(footer).not.toContain('DANZUS Back Office, Brisbane and SEQ')
     expect(footer).not.toContain('Operated by DANZUS Holdings LLC')
-    expect(footer).not.toContain('HERO_COPY.primaryCta')
+    expect(footer).not.toContain('(916)')
+    expect(privacy).not.toContain('Holdings LLC')
+    expect(terms).not.toContain('Holdings LLC')
   })
 })

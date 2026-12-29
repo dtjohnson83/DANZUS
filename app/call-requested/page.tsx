@@ -6,7 +6,7 @@ import { confirmationView } from '@/lib/call-request/copy'
 import { CONTACT_EMAIL } from '../site'
 
 const TITLE = 'Free check request | DANZUS Back Office'
-const DESCRIPTION = 'Confirmation for a DANZUS Back Office free missed-call check.'
+const DESCRIPTION = 'Confirmation for a DANZUS Back Office free overdue invoice check.'
 
 export const dynamic = 'force-dynamic'
 

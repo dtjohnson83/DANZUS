@@ -41,7 +41,7 @@ const FAQS = [
   },
 ] as const
 
-export const metadata: Metadata = pageMetadata({ title: TITLE, description: DESCRIPTION, path: PATH })
+export const metadata: Metadata = pageMetadata({ title: TITLE, description: DESCRIPTION, path: PATH, index: false })
 
 export default function MissedCallTextBackPage() {
   const jsonLd = marketingJsonLd({

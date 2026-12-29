@@ -1,9 +1,8 @@
 /**
  * About cards for the homepage.
  *
- * Drop a real portrait at public/team/dan.jpg to replace the DJ monogram.
- * A later local contact can use public/team/kel.jpg with the same card.
- * Only Dan is listed for now.
+ * Dan uses the portrait at public/team/dan.jpg.
+ * Shane and the local team use a text-only card, never a photo.
  */
 
 export const DAN_PHOTO_FILE = 'team/dan.jpg'
@@ -22,6 +21,7 @@ export type AboutPerson = {
   paragraphs: readonly string[]
   linkedinHref?: string
   linkedinLabel?: string
+  plate?: boolean
 }
 
 export const DAN_JOHNSON: AboutPerson = {
@@ -33,12 +33,24 @@ export const DAN_JOHNSON: AboutPerson = {
   photoSrc: DAN_PHOTO_SRC,
   photoAlt: DAN_PHOTO_ALT,
   paragraphs: [
-    'Dan Johnson, founder of DANZUS (pronounced dans-us). Ex-RAAF, years on big construction and engineering projects, now builds AI systems for large companies.',
-    'He started DANZUS so local tradies get paid on time and stop spending Fridays on paperwork.',
+    'Ex-RAAF, with a QA/QC background on oil and gas projects. Builds AI back-office systems.',
   ],
   linkedinHref: DAN_LINKEDIN_URL,
   linkedinLabel: 'Connect on LinkedIn',
 }
 
-/** Homepage cards. Add a second person here when a local contact is ready. */
-export const ABOUT_PEOPLE: readonly AboutPerson[] = [DAN_JOHNSON]
+export const SHANE_AND_TEAM: AboutPerson = {
+  id: 'shane-coffey',
+  name: 'Shane Coffey and local team',
+  initials: 'SC',
+  role: 'Brisbane partner',
+  photoFile: '',
+  photoSrc: '',
+  photoAlt: 'Shane Coffey and local team plate',
+  paragraphs: [
+    'Brisbane carpenter, first client and local partner, backed by our local team in Brisbane.',
+  ],
+  plate: true,
+}
+
+export const ABOUT_PEOPLE: readonly AboutPerson[] = [DAN_JOHNSON, SHANE_AND_TEAM]

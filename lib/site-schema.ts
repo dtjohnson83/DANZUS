@@ -2,10 +2,10 @@ import { BRAND_NAME, CONTACT_EMAIL, LINKEDIN_URL, SITE_URL } from '@/app/site'
 import { ENTITY_STATEMENT, SERVICE_LINKS } from '@/lib/entity'
 import { HERO_COPY } from '@/lib/hero-copy'
 
-export const HOME_TITLE = 'Tradie Admin Support Brisbane: Invoice Follow-Up | DANZUS'
+export const HOME_TITLE = 'Back Office for Brisbane Tradies: Invoice Follow-Up | DANZUS'
 
 export const HOME_DESCRIPTION =
-  'Tradie admin support for Brisbane builders, sparkies, plumbers and concreters. Polite overdue invoice follow-ups and written variations, lined up for you to OK.'
+  'Done-for-you back office for Brisbane and SEQ tradies. Overdue invoice chasing, quote follow-ups, and after-hours admin, with Xero, MYOB and QuickBooks.'
 
 export const SERVICE_AREA = [
   'Brisbane',
@@ -18,23 +18,26 @@ export const SERVICE_AREA = [
   'South East Queensland',
 ] as const
 
+export const COST_FAQ_ANSWER =
+  'One-off setup is A$1,500 to A$2,500, paid 50/50. Monthly care is A$500 to A$750 a month as one flat fee. No lock-in. Cancel any time. You pay your own tool subscriptions separately. Not happy in the first 60 days? Tell us and your next month is free.'
+
 export const FAQS = [
   {
     question: 'What does the free overdue invoice check cover?',
     answer:
-      'A quick chat about how you follow up late invoices and get extras in writing. We line up polite follow-ups in your words. You OK them before anything goes out.',
+      'A quick chat about how you follow up late invoices and quotes. We line up polite follow-ups in your words. You check each one before it goes out.',
   },
   {
     question: 'Do you send reminders without me?',
-    answer: 'No. We line up the follow-ups. You check each one and OK it before it goes out.',
+    answer: 'No. We line up the follow-ups. You check each one before it goes out.',
   },
   {
     question: 'Does this guarantee I get paid?',
-    answer: 'No. We line up polite follow-ups on overdue invoices. Payment still depends on the customer.',
+    answer: 'No. Payment still depends on the customer.',
   },
   {
     question: 'Do I need new software?',
-    answer: 'No. It works alongside Xero, ServiceM8, Tradify, simPRO, Fergus, email and SMS.',
+    answer: 'No. It works with Xero, MYOB and QuickBooks. We never replace your accounting or compliance tools.',
   },
   {
     question: 'How do I start?',
@@ -42,7 +45,7 @@ export const FAQS = [
   },
   {
     question: 'What does it cost?',
-    answer: 'Every setup is different, so we work it out with you on the free check.',
+    answer: COST_FAQ_ANSWER,
   },
 ] as const
 
@@ -63,7 +66,6 @@ function businessNode() {
     '@id': businessId,
     name: BRAND_NAME,
     alternateName: ['DANZUS', 'Danzus Back Office'],
-    legalName: 'DANZUS Holdings LLC',
     url: SITE_URL,
     image: `${SITE_URL}/danzus-mark.svg`,
     logo: `${SITE_URL}/danzus-mark.svg`,
@@ -84,13 +86,12 @@ function businessNode() {
     },
     areaServed: areaServed(),
     knowsAbout: [
-      'missed call text back',
-      'tradie admin',
+      'tradie back office',
+      'overdue invoice follow-up',
       'quote follow-up',
-      'invoice chasing',
-      'tradie websites',
-      'Google Business Profile',
-      'tradie software',
+      'Xero',
+      'MYOB',
+      'QuickBooks',
     ],
     founder: { '@id': personId },
     sameAs: [LINKEDIN_URL],
@@ -165,8 +166,8 @@ export function siteJsonLd() {
   }
 }
 
-/** Legacy US offer exports kept so older routes still typecheck if hit during redirect. */
-export const AI_HELP_PATH = '/small-business-ai-help'
+/** Legacy US offer exports kept so quarantined routes still typecheck. */
+export const AI_HELP_PATH = '/us/small-business-ai-help'
 export const AI_HELP_TITLE = HOME_TITLE
 export const AI_HELP_DESCRIPTION = HOME_DESCRIPTION
 export const AI_HELP_FAQS = FAQS
