@@ -233,39 +233,29 @@
 
 .crtSvg {
   display: block;
-  width: min(100%, 420px);
+  width: min(100%, 460px);
   height: auto;
 }
 
-.crtGlyph {
-  opacity: 0;
-  animation: crtReveal 1ms linear forwards;
+.crtSortedReveal {
+  transform-box: fill-box;
+  transform-origin: left center;
+  animation: crtType 900ms steps(9) forwards;
 }
 
-.crtCursor {
-  opacity: 0;
-  animation:
-    crtReveal 1ms linear 740ms forwards,
-    crtBlink 1s steps(1) 740ms infinite;
-}
-
-@keyframes crtReveal {
-  to {
-    opacity: 1;
+@keyframes crtType {
+  from {
+    transform: scaleX(0);
   }
-}
-
-@keyframes crtBlink {
-  50% {
-    opacity: 0;
+  to {
+    transform: scaleX(1);
   }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .crtGlyph,
-  .crtCursor {
-    opacity: 1;
+  .crtSortedReveal {
     animation: none;
+    transform: none;
   }
 }
 
@@ -902,6 +892,22 @@
     display: flex;
     align-items: center;
     justify-content: center;
+  }
+}
+
+@media (min-width: 1024px) and (max-width: 1279px) {
+  .hero {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 39%);
+    gap: 24px;
+  }
+
+  .hero h1 {
+    font-size: clamp(2.35rem, 4.4vw, 3.05rem);
+    max-width: 18ch;
+  }
+
+  .crtSvg {
+    width: 100%;
   }
 }
 

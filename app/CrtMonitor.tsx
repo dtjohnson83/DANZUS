@@ -1,205 +1,78 @@
-import type { ReactNode } from 'react'
 import styles from './au.module.css'
 
-const GLYPHS: Record<string, readonly string[]> = {
-  '>': ['10000', '01000', '00100', '00010', '00100', '01000', '10000'],
-  A: ['01110', '10001', '10001', '11111', '10001', '10001', '10001'],
-  B: ['11110', '10001', '10001', '11110', '10001', '10001', '11110'],
-  C: ['01110', '10001', '10000', '10000', '10000', '10001', '01110'],
-  D: ['11110', '10001', '10001', '10001', '10001', '10001', '11110'],
-  E: ['11111', '10000', '10000', '11110', '10000', '10000', '11111'],
-  F: ['11111', '10000', '10000', '11110', '10000', '10000', '10000'],
-  I: ['01110', '00100', '00100', '00100', '00100', '00100', '01110'],
-  K: ['10001', '10010', '10100', '11000', '10100', '10010', '10001'],
-  N: ['10001', '11001', '10101', '10011', '10001', '10001', '10001'],
-  O: ['01110', '10001', '10001', '10001', '10001', '10001', '01110'],
-  R: ['11110', '10001', '10001', '11110', '10100', '10010', '10001'],
-  S: ['01111', '10000', '10000', '01110', '00001', '00001', '11110'],
-  T: ['11111', '00100', '00100', '00100', '00100', '00100', '00100'],
-  U: ['10001', '10001', '10001', '10001', '10001', '10001', '01110'],
-  Z: ['11111', '00001', '00010', '00100', '01000', '10000', '11111'],
-}
+const SORTED_PATH =
+  'M309 334H771V427H309ZM334 350H351V359H360V367H369V376H377V385H369V393H360V402H351V410H334V402H343V393H351V385H360V376H351V367H343V359H334ZM390 359H399V350H425V359H433V367H425V359H407V376H425V385H433V402H425V410H399V402H416V385H399V376H390ZM390 393H399V402H390ZM442 359H451V350H477V359H485V402H477V410H451V402H442ZM459 359V402H468V359ZM494 350H529V359H537V376H529V385H537V410H520V385H511V410H494ZM511 359V376H520V359ZM546 350H589V359H572V410H563V359H546ZM598 350H641V359H615V376H633V385H615V402H641V410H598ZM650 350H685V359H693V402H685V410H650ZM667 359V402H676V359ZM711 340H746V421H711Z'
 
-function glyphWidth(pixel: number, tracking: number) {
-  return pixel * (5 + tracking)
-}
+const DANZUS_PATH =
+  'M261 475H332V487H344V546H332V558H261ZM285 499V535H320V499ZM356 499H368V487H380V475H415V487H427V499H439V558H415V535H380V558H356ZM380 511V523H415V511H403V499H392V511ZM451 475H475V487H487V499H498V523H510V475H534V558H510V546H498V535H487V511H475V558H451ZM546 475H629V511H617V523H605V535H593V546H629V558H546V546H558V535H570V523H582V511H593V499H546ZM641 475H665V535H700V475H724V546H712V558H653V546H641ZM736 487H748V475H807V487H819V499H760V511H807V523H819V546H807V558H748V546H736V535H795V523H748V511H736Z'
 
-function textWidth(text: string, pixel: number, tracking: number) {
-  let width = 0
-  for (const char of text) {
-    width += char === ' ' ? pixel * 3 : glyphWidth(pixel, tracking)
-  }
-  return width - (text.endsWith(' ') ? 0 : pixel * tracking)
-}
-
-function PixelText({
-  text,
-  x,
-  y,
-  pixel,
-  fill,
-  tracking = 1,
-  typed = false,
-}: {
-  text: string
-  x: number
-  y: number
-  pixel: number
-  fill: string
-  tracking?: number
-  typed?: boolean
-}) {
-  let cursor = x
-  const glyphs = []
-
-  for (const [index, char] of [...text].entries()) {
-    if (char === ' ') {
-      cursor += pixel * 3
-      continue
-    }
-
-    const rows = GLYPHS[char]
-    const rects: ReactNode[] = []
-    rows.forEach((row, rowIndex) => {
-      ;[...row].forEach((bit, colIndex) => {
-        if (bit !== '1') return
-        rects.push(
-          <rect
-            key={`${char}-${index}-${rowIndex}-${colIndex}`}
-            x={cursor + colIndex * pixel}
-            y={y + rowIndex * pixel}
-            width={pixel}
-            height={pixel}
-            fill={fill}
-          />,
-        )
-      })
-    })
-
-    glyphs.push(
-      <g
-        key={`${char}-${index}`}
-        className={typed ? styles.crtGlyph : undefined}
-        style={typed ? { animationDelay: `${180 + index * 70}ms` } : undefined}
-      >
-        {rects}
-      </g>,
-    )
-    cursor += glyphWidth(pixel, tracking)
-  }
-
-  return <g>{glyphs}</g>
-}
+const OFFICE_PATH =
+  'M261 592H819V598H261ZM281 639H307V646H313V659H307V665H313V678H307V685H281ZM294 646V659H300V646ZM294 665V678H300V665ZM333 646H339V639H359V646H365V685H352V665H346V685H333ZM346 646V659H352V646ZM384 646H391V639H410V646H417V652H404V646H397V678H404V672H417V678H410V685H391V678H384ZM436 639H449V652H456V639H469V652H462V659H456V665H462V672H469V685H456V672H449V685H436ZM521 646H527V639H546V646H553V678H546V685H527V678H521ZM534 646V678H540V646ZM572 639H605V646H585V659H598V665H585V685H572ZM624 639H657V646H637V659H650V665H637V685H624ZM676 639H696V646H689V678H696V685H676V678H683V646H676ZM715 646H721V639H741V646H747V652H734V646H728V678H734V672H747V678H741V685H721V678H715ZM767 639H799V646H780V659H793V665H780V678H799V685H767Z'
 
 export function CrtMonitor() {
-  const sorted = '>SORTED'
-  const sortedPixel = 4
-  const sortedTracking = 1
-  const sortedWidth = textWidth(sorted, sortedPixel, sortedTracking)
-  const sortedX = 210 - sortedWidth / 2 - 6
-  const cursorX = sortedX + sortedWidth + 6
-
-  const danzus = 'DANZUS'
-  const danzusPixel = 5.5
-  const danzusTracking = 1
-  const danzusX = 210 - textWidth(danzus, danzusPixel, danzusTracking) / 2
-
-  const office = 'BACK OFFICE'
-  const officePixel = 3.2
-  const officeTracking = 1.4
-  const officeX = 210 - textWidth(office, officePixel, officeTracking) / 2
-
   return (
     <div className={styles.heroMonitor}>
       <svg
-        viewBox="0 0 420 460"
+        xmlns="http://www.w3.org/2000/svg"
+        viewBox="0 0 1000 1000"
         role="img"
         aria-label="DANZUS Back Office"
         className={styles.crtSvg}
       >
         <defs>
-          <filter id="crtShadow" x="-8%" y="-6%" width="116%" height="118%">
-            <feDropShadow dx="0" dy="8" stdDeviation="8" floodColor="#141614" floodOpacity="0.16" />
-          </filter>
+          <clipPath id="crtSortedReveal" clipPathUnits="userSpaceOnUse">
+            <rect className={styles.crtSortedReveal} x="300" y="328" width="480" height="106" />
+          </clipPath>
         </defs>
 
-        <g filter="url(#crtShadow)">
-          <polygon
-            points="86,16 334,16 372,58 48,58"
-            fill="#E4E2DC"
-            stroke="#141614"
-            strokeWidth="2.4"
-            strokeLinejoin="round"
-          />
-          <rect
-            x="28"
-            y="50"
-            width="364"
-            height="382"
-            rx="28"
-            fill="#E4E2DC"
-            stroke="#141614"
-            strokeWidth="2.4"
-          />
-          <rect
-            x="29.5"
-            y="51.5"
-            width="361"
-            height="379"
-            rx="26.5"
-            fill="none"
-            stroke="#C8C5BD"
-            strokeWidth="1"
-          />
-        </g>
+        <path d="M236 118 H764 L902 204 H98 Z" fill="#E4E2DC" />
+        <rect x="70" y="204" width="860" height="612" rx="38" fill="#E4E2DC" />
+        <path
+          d="M236 118 H764 L902 204 H98 Z"
+          fill="none"
+          stroke="#141614"
+          strokeWidth="12"
+          strokeLinejoin="round"
+        />
+        <rect x="70" y="204" width="860" height="612" rx="38" fill="none" stroke="#141614" strokeWidth="12" />
 
-        <rect x="58" y="82" width="304" height="278" rx="18" fill="#E4E2DC" stroke="#141614" strokeWidth="2.2" />
-        <rect x="72" y="96" width="276" height="250" rx="12" fill="#D9D6CE" stroke="#141614" strokeWidth="1.8" />
+        <path
+          d="M196 300 Q500 289 804 300 Q816 300 816 312 L816 686 Q816 698 804 698 Q500 709 196 698 Q184 698 184 686 L184 312 Q184 300 196 300 Z"
+          fill="#0E1411"
+        />
+        <path
+          d="M168 272 Q500 260 832 272 Q846 272 846 286 L846 712 Q846 726 832 726 Q500 738 168 726 Q154 726 154 712 L154 286 Q154 272 168 272 Z"
+          fill="none"
+          stroke="#141614"
+          strokeWidth="12"
+          strokeLinejoin="round"
+        />
+        <path
+          d="M196 300 Q500 289 804 300 Q816 300 816 312 L816 686 Q816 698 804 698 Q500 709 196 698 Q184 698 184 686 L184 312 Q184 300 196 300 Z"
+          fill="none"
+          stroke="#141614"
+          strokeWidth="9"
+          strokeLinejoin="round"
+        />
+        <path d="M162 280 L186 302" stroke="#141614" strokeWidth="6.6" strokeLinecap="round" />
+        <path d="M838 280 L814 302" stroke="#141614" strokeWidth="6.6" strokeLinecap="round" />
+        <path d="M162 718 L186 696" stroke="#141614" strokeWidth="6.6" strokeLinecap="round" />
+        <path d="M838 718 L814 696" stroke="#141614" strokeWidth="6.6" strokeLinecap="round" />
 
-        <path d="M78 112 V102 H88" fill="none" stroke="#141614" strokeWidth="1.6" />
-        <path d="M342 112 V102 H332" fill="none" stroke="#141614" strokeWidth="1.6" />
-        <path d="M78 330 V340 H88" fill="none" stroke="#141614" strokeWidth="1.6" />
-        <path d="M342 330 V340 H332" fill="none" stroke="#141614" strokeWidth="1.6" />
+        <rect x="812" y="762" width="38" height="12" rx="6" fill="#141614" />
+        <circle cx="784" cy="768" r="8.5" fill="#165B38" />
 
-        <clipPath id="crtScreen">
-          <rect x="84" y="108" width="252" height="226" rx="8" />
-        </clipPath>
-        <rect x="84" y="108" width="252" height="226" rx="8" fill="#0E1411" />
-
-        <g clipPath="url(#crtScreen)">
-          <rect x="100" y="132" width="220" height="40" rx="2" fill="#42CD87" />
-          <PixelText
-            text={sorted}
-            x={sortedX}
-            y={140}
-            pixel={sortedPixel}
-            tracking={sortedTracking}
-            fill="#0E1411"
-            typed
-          />
-          <rect
-            className={styles.crtCursor}
-            x={cursorX}
-            y={140}
-            width={sortedPixel * 3}
-            height={sortedPixel * 7}
-            fill="#0E1411"
-          />
-
-          <PixelText text={danzus} x={danzusX} y={196} pixel={danzusPixel} tracking={danzusTracking} fill="#70D6A3" />
-          <rect x="132" y="250" width="156" height="2" fill="#42CD87" />
-          <PixelText
-            text={office}
-            x={officeX}
-            y={268}
-            pixel={officePixel}
-            tracking={officeTracking}
+        <g transform="scale(0.925925926)">
+          <path
             fill="#42CD87"
+            fillRule="evenodd"
+            shapeRendering="crispEdges"
+            clipPath="url(#crtSortedReveal)"
+            d={SORTED_PATH}
           />
+          <path fill="#70D6A3" shapeRendering="crispEdges" d={DANZUS_PATH} />
+          <path fill="#42CD87" shapeRendering="crispEdges" d={OFFICE_PATH} />
         </g>
-
-        <circle cx="78" cy="392" r="6" fill="#165B38" stroke="#141614" strokeWidth="1.4" />
-        <rect x="292" y="386" width="58" height="12" rx="3" fill="#141614" />
       </svg>
     </div>
   )
