@@ -13,7 +13,7 @@ describe('About Dan', () => {
     expect(DAN_PHOTO_SRC).toBe('/team/dan.jpg')
     expect(DAN_PHOTO_ALT).toBe('Dan Johnson, founder of DANZUS')
     expect(DAN_LINKEDIN_URL).toBe('https://www.linkedin.com/in/danjohnsondata')
-    expect(existsSync('public/team/dan.jpg')).toBe(false)
+    expect(existsSync('public/team/dan.jpg')).toBe(true)
   })
 
   it('uses only the approved founder facts, with no dashes or banned names', () => {
