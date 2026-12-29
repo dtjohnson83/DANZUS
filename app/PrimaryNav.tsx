@@ -19,7 +19,7 @@ export function PrimaryNav({
       <Link href="/brisbane-seq" data-track="nav_click" data-track-label="Areas" data-track-location="desktop">
         Areas
       </Link>
-      <a href={home ? ABOUT_HREF : ABOUT_HREF} data-track="nav_click" data-track-label="About" data-track-location="desktop">
+      <a href={ABOUT_HREF} data-track="nav_click" data-track-label="About" data-track-location="desktop">
         About
       </a>
     </nav>

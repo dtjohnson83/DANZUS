@@ -1,16 +1,16 @@
-import { IBM_Plex_Sans, Oswald } from 'next/font/google'
+import localFont from 'next/font/local'
 import { SampleSite, demoMetadata } from '@/app/sample-sites/SampleSite'
 import { TRADES } from '@/app/sample-sites/trades'
 
-const display = Oswald({
-  subsets: ['latin'],
+const display = localFont({
+  src: '../../fonts/oswald-500.woff2',
   weight: '500',
   display: 'swap',
   variable: '--font-display',
 })
 
-const body = IBM_Plex_Sans({
-  subsets: ['latin'],
+const body = localFont({
+  src: '../../fonts/ibm-plex-sans-latin.woff2',
   weight: '400',
   display: 'swap',
   variable: '--font-body',

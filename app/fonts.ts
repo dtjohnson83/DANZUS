@@ -1,19 +1,19 @@
-import { Barlow_Semi_Condensed, Inter } from 'next/font/google'
+import localFont from 'next/font/local'
 
 /** Condensed headings for the homepage. Not used as a body face. */
-export const condensed = Barlow_Semi_Condensed({
-  subsets: ['latin'],
+export const condensed = localFont({
+  src: './fonts/barlow-semi-condensed-700.woff2',
   weight: '700',
   display: 'swap',
   variable: '--font-display',
-  adjustFontFallback: true,
+  adjustFontFallback: 'Arial',
 })
 
 /** Body face for the homepage. */
-export const sans = Inter({
-  subsets: ['latin'],
+export const sans = localFont({
+  src: './fonts/inter-400.woff2',
   weight: '400',
   display: 'swap',
   variable: '--font-body',
-  adjustFontFallback: true,
+  adjustFontFallback: 'Arial',
 })

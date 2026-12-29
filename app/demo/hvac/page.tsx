@@ -1,16 +1,16 @@
-import { Fraunces, Nunito_Sans } from 'next/font/google'
+import localFont from 'next/font/local'
 import { SampleSite, demoMetadata } from '@/app/sample-sites/SampleSite'
 import { TRADES } from '@/app/sample-sites/trades'
 
-const display = Fraunces({
-  subsets: ['latin'],
+const display = localFont({
+  src: '../../fonts/fraunces-600.woff2',
   weight: '600',
   display: 'swap',
   variable: '--font-display',
 })
 
-const body = Nunito_Sans({
-  subsets: ['latin'],
+const body = localFont({
+  src: '../../fonts/nunito-sans-400.woff2',
   weight: '400',
   display: 'swap',
   variable: '--font-body',

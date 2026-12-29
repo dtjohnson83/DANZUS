@@ -1,5 +1,6 @@
 import type { Metadata } from 'next'
 import Link from 'next/link'
+import { AboutPeople } from './AboutPeople'
 import { ContactForm } from './ContactForm'
 import { CrtMonitor } from './CrtMonitor'
 import { MobileNav } from './MobileNav'
@@ -168,13 +169,7 @@ export default function Home() {
         </section>
 
         {/* About Dan sits here, after setup. */}
-        <section className={`${styles.shell} ${styles.section}`} id="about" aria-labelledby="about-title">
-          <p className={styles.label}>About</p>
-          <h2 id="about-title">Dan runs the back office with you.</h2>
-          <p className={styles.line}>
-            DANZUS Back Office is run by Dan Johnson in Brisbane. The short version sits here for the About Dan section.
-          </p>
-        </section>
+        <AboutPeople />
 
         <section className={`${styles.shell} ${styles.section}`} id="other-services" aria-labelledby="other-title">
           <p className={styles.label}>Other services</p>
