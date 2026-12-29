@@ -73,11 +73,15 @@
   margin: 0 auto;
 }
 
-.below,
-.footer .shell {
+.below {
   width: min(1040px, calc(100% - 32px));
   margin-left: max(16px, calc((100% - min(1120px, 100% - 32px)) / 2));
   margin-right: auto;
+}
+
+.footer .shell {
+  width: min(1120px, calc(100% - 32px));
+  margin: 0 auto;
 }
 
 .header {
@@ -1407,10 +1411,13 @@
 
   .guarantee,
   .math,
-  .demo,
-  .aboutCard {
+  .demo {
     padding: 16px;
     margin-top: 12px;
+  }
+
+  .aboutCard {
+    padding: 16px;
   }
 
   .aboutPhoto {
@@ -1559,7 +1566,7 @@
 .specCaption {
   caption-side: top;
   text-align: left;
-  padding: 10px 12px;
+  padding: 10px 0;
   border-bottom: 1px solid var(--danzus-eucalyptus);
 }
 
@@ -1588,7 +1595,8 @@
 
 .aboutCardText {
   align-content: start;
-  height: 100%;
+  align-self: start;
+  height: auto;
 }
 
 .aboutPlate {
@@ -1653,11 +1661,12 @@
   }
 
   .aboutList[data-count='2'] {
-    align-items: stretch;
+    align-items: start;
   }
 
-  .aboutList[data-count='2'] .aboutCard {
-    height: 100%;
+  .aboutList[data-count='2'] .aboutCardText {
+    align-self: start;
+    height: auto;
   }
 
   .specTable th,
