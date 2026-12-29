@@ -2,7 +2,7 @@
  * About cards for the homepage.
  *
  * Dan uses the portrait at public/team/dan.jpg.
- * Shane and the local team use a plate, never a photo.
+ * Shane and the local team use a text-only card, never a photo.
  */
 
 export const DAN_PHOTO_FILE = 'team/dan.jpg'

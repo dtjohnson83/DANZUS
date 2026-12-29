@@ -106,24 +106,27 @@ export default function Home() {
 
       <main id="content">
         <section className={`${styles.shell} ${styles.hero}`} aria-labelledby="hero-title">
-          <p className={styles.heroKicker}>
-            {HERO_COPY.eyebrow}
-            <SpecCursor />
-          </p>
-          <h1 id="hero-title">{HERO_COPY.headline}</h1>
-          <p className={styles.lead}>{HERO_COPY.subhead}</p>
-          <div className={styles.heroActions}>
-            <a
-              className={styles.primary}
-              href={SIGNUP_HASH}
-              data-track="cta_click"
-              data-track-label={HERO_COPY.primaryCta}
-              data-track-section="hero"
-            >
-              {HERO_COPY.primaryCta}
-            </a>
+          <div className={styles.heroCopy}>
+            <p className={styles.heroKicker}>
+              {HERO_COPY.eyebrow}
+              <SpecCursor />
+            </p>
+            <h1 id="hero-title">{HERO_COPY.headline}</h1>
+            <p className={styles.lead}>{HERO_COPY.subhead}</p>
+            <div className={styles.heroActions}>
+              <a
+                className={styles.primary}
+                href={SIGNUP_HASH}
+                data-track="cta_click"
+                data-track-label={HERO_COPY.primaryCta}
+                data-track-section="hero"
+              >
+                {HERO_COPY.primaryCta}
+              </a>
+            </div>
+            <p className={styles.smallLine}>{HERO_COPY.microCopy}</p>
           </div>
-          <p className={styles.smallLine}>{HERO_COPY.microCopy}</p>
+          <InvoiceDraft />
         </section>
 
         <section className={`${styles.shell} ${styles.section}`} id="pillars" aria-labelledby="pillars-title">
@@ -151,7 +154,6 @@ export default function Home() {
               ))}
             </ol>
           </div>
-          <InvoiceDraft />
         </section>
 
         <section className={`${styles.shell} ${styles.section}`} id="why" aria-labelledby="why-title">

@@ -36,8 +36,8 @@ function PersonPortrait({ person }: { person: AboutPerson }) {
 
 function PersonCard({ person }: { person: AboutPerson }) {
   return (
-    <article className={styles.aboutCard}>
-      <PersonPortrait person={person} />
+    <article className={person.plate ? `${styles.aboutCard} ${styles.aboutCardText}` : styles.aboutCard}>
+      {person.plate ? null : <PersonPortrait person={person} />}
       <div className={styles.aboutCopy}>
         <p className={styles.aboutName}>{person.name}</p>
         <p className={styles.aboutRole}>{person.role}</p>

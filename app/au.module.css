@@ -272,8 +272,14 @@
 
 .hero {
   display: grid;
-  gap: 12px;
+  gap: 20px;
   padding: 28px 0 20px;
+}
+
+.heroCopy {
+  display: grid;
+  gap: 12px;
+  min-width: 0;
 }
 
 .heroMonitor {
@@ -1313,10 +1319,10 @@
 
 @media (min-width: 1024px) {
   .hero {
-    grid-template-columns: minmax(0, 1fr);
-    align-items: start;
-    gap: 14px;
-    max-width: 46rem;
+    grid-template-columns: minmax(0, 1.08fr) minmax(280px, 0.92fr);
+    align-items: center;
+    gap: 36px;
+    max-width: none;
   }
 
   .faqSection {
@@ -1413,8 +1419,15 @@
 
 .pillarGrid,
 .whyList,
-.priceNotes {
+.priceNotes,
+.stepRow {
   list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.pillarGrid,
+.whyList {
   display: grid;
   gap: 12px;
   margin-top: 16px;
@@ -1429,7 +1442,7 @@
   background: var(--danzus-paper-raised);
   border: 1px solid var(--danzus-eucalyptus);
   border-radius: 0;
-  padding: 16px;
+  padding: 18px;
 }
 
 .pillarCard {
@@ -1452,7 +1465,6 @@
 }
 
 .stepRow {
-  list-style: none;
   display: grid;
   gap: 14px;
   margin-top: 16px;
@@ -1549,8 +1561,15 @@
 }
 
 .priceNotes {
-  margin-top: 14px;
+  display: grid;
+  gap: 8px;
+  margin-top: 20px;
   color: var(--danzus-eucalyptus);
+}
+
+.aboutCardText {
+  align-content: start;
+  height: 100%;
 }
 
 .aboutPlate {
@@ -1610,9 +1629,16 @@
     grid-template-columns: repeat(3, minmax(0, 1fr));
   }
 
-  .howSection {
-    grid-template-columns: minmax(0, 1.1fr) minmax(260px, 0.9fr);
-    align-items: start;
+  .whyList {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .aboutList[data-count='2'] {
+    align-items: stretch;
+  }
+
+  .aboutList[data-count='2'] .aboutCard {
+    height: 100%;
   }
 
   .specTable th,
