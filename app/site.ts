@@ -2,10 +2,10 @@
  * Homepage facts in one place.
  *
  * CONTACT_EMAIL is the address already used on danzus.co. Change it here to
- * retarget the demo form and every homepage mailto link.
+ * retarget the free-check form and every homepage mailto link.
  *
  * The US business line stays in these constants for Twilio, legal notices,
- * and existing tests. The Australia homepage leads with the demo form and email.
+ * and existing tests. The Australia homepage leads with the free-check form and email.
  */
 export const CONTACT_EMAIL = 'dan@danzus.co'
 
@@ -36,6 +36,6 @@ export const BRAND_MARK = '/brand/qld-logo.png'
 export const SAMPLE_MOBILE = '0491 570 156'
 export const SERVICE_AREA_LABEL = 'Brisbane and South East Queensland'
 
-/** Shared SMS disclosure for the demo form, footer, privacy, and terms. */
+/** Shared SMS disclosure for the free-check form, privacy, and terms. */
 export const SMS_DISCLOSURE =
-  'If you tick the SMS consent box, we send at most one confirmation text about your demo request. Reply STOP to opt out. Reply HELP for help.'
+  'If you tick the SMS consent box, we send at most one confirmation text about your free check. Reply STOP to opt out. Reply HELP for help.'

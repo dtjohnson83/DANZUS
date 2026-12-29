@@ -7,14 +7,16 @@ export function contactLeadBody(input: {
   workflow: string
   details: string
   smsConsent: boolean
+  trade?: string
+  suburb?: string
 }) {
   return [
     `Name: ${input.name}`,
-    `Business: ${input.business}`,
-    `Email: ${input.email}`,
-    `Phone: ${input.phone || 'not provided'}`,
+    `Trade: ${input.trade || input.business}`,
+    `Suburb: ${input.suburb || 'not provided'}`,
+    `Mobile: ${input.phone || 'not provided'}`,
     `SMS consent: ${input.smsConsent ? 'yes' : 'no'}`,
-    `First workflow: ${input.workflow}`,
+    `Request: ${input.workflow}`,
     '',
     input.details || 'No extra details.',
   ].join('\n')

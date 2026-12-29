@@ -2,25 +2,24 @@
 
 import Link from 'next/link'
 import { FormEvent, useRef, useState } from 'react'
+import { isAuMobile } from '@/lib/call-request/au-mobile'
 import {
   CALL_REQUEST_HINT,
+  CALL_REQUEST_INVALID,
   CALL_REQUEST_PAGE,
   CALL_REQUEST_SUCCESS,
-  WORKFLOWS,
+  FORM_SUBMIT_LABEL,
+  TRADES,
   messageForCode,
-  type Workflow,
 } from '@/lib/call-request/copy'
 import { SMS_DISCLOSURE } from './site'
 import styles from './au.module.css'
 
-const FORM_WORKFLOWS = WORKFLOWS.filter((workflow) => workflow !== 'Missed-call text-back')
-
 export function ContactForm({
-  defaultWorkflow = '',
   section = 'demo',
   page = CALL_REQUEST_PAGE,
 }: {
-  defaultWorkflow?: Workflow | ''
+  defaultWorkflow?: string
   section?: string
   page?: string
 }) {
@@ -32,6 +31,12 @@ export function ContactForm({
     event.preventDefault()
     if (pendingRef.current || state?.ok) return
     const form = event.currentTarget
+    const phoneField = form.elements.namedItem('phone')
+    const phone = phoneField instanceof HTMLInputElement ? phoneField.value : ''
+    if (!isAuMobile(phone)) {
+      setState({ ok: false, message: CALL_REQUEST_INVALID })
+      return
+    }
     const pageField = form.elements.namedItem('page')
     if (pageField instanceof HTMLInputElement) pageField.value = window.location.href
     pendingRef.current = true
@@ -61,59 +66,44 @@ export function ContactForm({
           <input name="name" type="text" autoComplete="name" required maxLength={120} />
         </label>
         <label className={styles.field}>
-          Business
-          <input name="business" type="text" autoComplete="organization" required maxLength={160} />
+          Trade
+          <select name="trade" required defaultValue="">
+            <option value="" disabled>
+              Choose one
+            </option>
+            {TRADES.map((trade) => (
+              <option key={trade}>{trade}</option>
+            ))}
+          </select>
         </label>
       </div>
       <div className={styles.formRow}>
         <label className={styles.field}>
-          Email
-          <input name="email" type="email" autoComplete="email" required maxLength={160} />
+          Suburb
+          <input name="suburb" type="text" autoComplete="address-level2" required maxLength={80} />
         </label>
-        <div>
-          <label className={styles.field}>
-            Mobile
-            <input
-              name="phone"
-              type="tel"
-              autoComplete="tel"
-              inputMode="tel"
-              required
-              maxLength={40}
-              placeholder="04xx xxx xxx"
-            />
-          </label>
-          <div className={styles.consent}>
-            <input id="sms-consent" name="smsConsent" type="checkbox" value="yes" />
-            <label htmlFor="sms-consent">
-              {SMS_DISCLOSURE} Consent is not a condition of booking a demo.{' '}
-              <Link href="/privacy">Privacy</Link>
-              {' · '}
-              <Link href="/terms">Terms</Link>
-            </label>
-          </div>
-        </div>
+        <label className={styles.field}>
+          Mobile
+          <input
+            name="phone"
+            type="tel"
+            autoComplete="tel"
+            inputMode="tel"
+            required
+            maxLength={40}
+            placeholder="04xx xxx xxx"
+          />
+        </label>
       </div>
-      <label className={styles.field}>
-        What should we start with?
-        <select name="workflow" required defaultValue={defaultWorkflow}>
-          <option value="" disabled>
-            Choose one
-          </option>
-          {FORM_WORKFLOWS.map((workflow) => (
-            <option key={workflow}>{workflow}</option>
-          ))}
-        </select>
-      </label>
-      <label className={styles.field}>
-        Anything else? <span className={styles.optional}>(optional)</span>
-        <textarea
-          name="details"
-          rows={4}
-          maxLength={2000}
-          placeholder="Trade, suburb, and which job slips most often: missed calls, quoting, invoices, or variations."
-        />
-      </label>
+      <div className={styles.consent}>
+        <input id="sms-consent" name="smsConsent" type="checkbox" value="yes" />
+        <label htmlFor="sms-consent">
+          {SMS_DISCLOSURE} Consent is not a condition of the free check.{' '}
+          <Link href="/privacy">Privacy</Link>
+          {' · '}
+          <Link href="/terms">Terms</Link>
+        </label>
+      </div>
       <div className={styles.trap} aria-hidden="true">
         <label>
           Company website
@@ -126,10 +116,10 @@ export function ContactForm({
         type="submit"
         disabled={pending || state?.ok === true}
         data-track="cta_click"
-        data-track-label="Send details"
+        data-track-label={FORM_SUBMIT_LABEL}
         data-track-section={section}
       >
-        {pending ? 'Sending your request...' : state?.ok ? 'Request sent' : 'Send details'}
+        {pending ? 'Sending your request...' : state?.ok ? 'Request sent' : FORM_SUBMIT_LABEL}
       </button>
       <div aria-live="polite">
         {state?.ok ? (

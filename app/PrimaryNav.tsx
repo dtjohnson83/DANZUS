@@ -1,3 +1,4 @@
+import Link from 'next/link'
 import styles from './au.module.css'
 
 export function PrimaryNav({
@@ -8,20 +9,17 @@ export function PrimaryNav({
 }) {
   return (
     <nav className={styles.deskLinks} aria-label="Primary">
-      <a href={`${home}#workflows`} data-track="nav_click" data-track-label="Workflows" data-track-location="desktop">
-        Workflows
-      </a>
-      <a href={`${home}#guarantee`} data-track="nav_click" data-track-label="Sending" data-track-location="desktop">
-        Sending
-      </a>
-      <a href={`${home}#setup`} data-track="nav_click" data-track-label="Setup" data-track-location="desktop">
-        Setup
-      </a>
-      <a href={`${home}#about`} data-track="nav_click" data-track-label="About" data-track-location="desktop">
+      <Link href="/missed-call-text-back" data-track="nav_click" data-track-label="What you get" data-track-location="desktop">
+        What you get
+      </Link>
+      <Link href="/tradies" data-track="nav_click" data-track-label="Who it's for" data-track-location="desktop">
+        Who it&apos;s for
+      </Link>
+      <Link href="/brisbane-seq" data-track="nav_click" data-track-label="Areas" data-track-location="desktop">
+        Areas
+      </Link>
+      <a href="/#about" data-track="nav_click" data-track-label="About" data-track-location="desktop">
         About
-      </a>
-      <a href={`${home}#demo`} data-track="nav_click" data-track-label="Book a demo" data-track-location="desktop">
-        Book a demo
       </a>
     </nav>
   )

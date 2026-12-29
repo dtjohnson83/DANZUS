@@ -1,33 +1,47 @@
 import Link from 'next/link'
 import styles from './au.module.css'
-import { BRAND_MARK, CONTACT_EMAIL, LINKEDIN_URL, SMS_DISCLOSURE } from './site'
+import { CONTACT_EMAIL, LINKEDIN_URL } from './site'
+import { GUIDE_LINKS, SERVICE_LINKS } from '@/lib/entity'
+import { HERO_COPY, SIGNUP_HREF } from '@/lib/hero-copy'
 
-const mailto = `mailto:${CONTACT_EMAIL}?subject=${encodeURIComponent('Book a demo')}`
+const mailto = `mailto:${CONTACT_EMAIL}?subject=${encodeURIComponent('Free overdue invoice check')}`
 
 export function SiteFooter() {
   return (
     <footer className={styles.footer} id="shop-footer">
       <div className={styles.shell}>
         <div className={styles.footerBrand}>
-          <img src={BRAND_MARK} alt="DANZUS Back Office Queensland mark" width={56} height={56} />
           <div>
-            <p className={styles.brandName}>DANZUS Back Office</p>
-            <p className={styles.fine}>Brisbane and South East Queensland</p>
+            <p className={styles.brandName}>DANZUS BACK OFFICE</p>
+            <p className={styles.brandPlace}>BRISBANE AND SEQ</p>
           </div>
         </div>
-        <p className={styles.fine}>
-          Operated by DANZUS Holdings LLC. Missed-call texts can go out when you cannot answer. Quotes, variations, and
-          invoice reminders wait for your OK.
-        </p>
+        <p className={styles.fine}>DANZUS Back Office, Brisbane and SEQ</p>
         <ul className={styles.footerLinks}>
+          {SERVICE_LINKS.map((item) => (
+            <li key={item.href}>
+              <Link href={item.href}>{item.label}</Link>
+            </li>
+          ))}
           <li>
-            <a href={mailto}>{CONTACT_EMAIL}</a>
+            <Link href="/tradies">Builders, sparkies, plumbers and concreters</Link>
           </li>
+          <li>
+            <Link href="/brisbane-seq">Brisbane and SEQ</Link>
+          </li>
+          {GUIDE_LINKS.map((item) => (
+            <li key={item.href}>
+              <Link href={item.href}>{item.label}</Link>
+            </li>
+          ))}
           <li>
             <a href="/#about">About</a>
           </li>
           <li>
-            <a href="#demo">Book a demo</a>
+            <a href={mailto}>{CONTACT_EMAIL}</a>
+          </li>
+          <li>
+            <a href={SIGNUP_HREF}>{HERO_COPY.primaryCta}</a>
           </li>
           <li>
             <a
@@ -50,7 +64,6 @@ export function SiteFooter() {
             <Link href="/cancel">Cancel</Link>
           </li>
         </ul>
-        <p className={styles.smsNote}>{SMS_DISCLOSURE}</p>
         <p className={styles.fine}>© 2026 DANZUS Holdings LLC</p>
       </div>
     </footer>

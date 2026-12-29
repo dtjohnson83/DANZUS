@@ -20,9 +20,9 @@ export type DeliverDeps = {
 }
 
 export function callRequestEmailContent(record: CallRequest): { subject: string; text: string } {
-  const subject = `Call back request: ${oneLine(record.business)}`
+  const subject = `Free check request: ${oneLine(record.trade || record.business)}`
   const text = [
-    'New call-back request',
+    'New free missed-call check request',
     '',
     contactLeadBody({
       name: record.name,
@@ -32,6 +32,8 @@ export function callRequestEmailContent(record: CallRequest): { subject: string;
       workflow: record.workflow,
       details: record.message,
       smsConsent: record.smsConsent,
+      trade: record.trade,
+      suburb: record.suburb,
     }),
     '',
     `Page: ${record.pageUrl}`,
@@ -43,10 +45,10 @@ export function callRequestEmailContent(record: CallRequest): { subject: string;
 export function ownerCallRequestText(record: CallRequest): string {
   const detail = record.message.replace(/\s+/g, ' ').trim()
   const text = [
-    'DANZUS call-back request.',
-    `${record.name} at ${record.business}.`,
+    'DANZUS free check request.',
+    `${record.name}, ${record.trade || record.business}.`,
     formatPhone(record.phone) + '.',
-    `Start with: ${record.workflow}.`,
+    record.suburb ? `Suburb: ${record.suburb}.` : '',
     detail,
   ]
     .filter(Boolean)
@@ -118,7 +120,7 @@ export async function sendCallRequestEmail(record: CallRequest): Promise<{ sent:
     {
       from: FROM,
       to: LEAD_TO,
-      replyTo: record.email,
+      ...(record.email ? { replyTo: record.email } : {}),
       subject,
       text,
       html: `<pre style="font-family:Georgia,serif;white-space:pre-wrap">${escapeHtml(text)}</pre>`,

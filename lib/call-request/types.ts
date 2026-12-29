@@ -1,8 +1,11 @@
 export type CallRequest = {
   id: string
   name: string
-  /** E.164, so Dan can call and so a later text can match this number. */
+  /** E.164 AU mobile, so Dan can text and so a later reply can match this number. */
   phone: string
+  trade: string
+  suburb: string
+  /** Trade and suburb, kept so older notice templates still have a business line. */
   business: string
   email: string
   workflow: string

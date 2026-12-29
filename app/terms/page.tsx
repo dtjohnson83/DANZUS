@@ -15,13 +15,13 @@ export const metadata: Metadata = {
     title: TITLE,
     description: DESCRIPTION,
     url: '/terms',
-    images: [{ url: '/og-home.jpg', width: 1200, height: 630, alt: 'DANZUS Back Office' }],
+    images: [{ url: '/og-home.png', width: 1200, height: 630, alt: 'DANZUS Back Office' }],
   },
   twitter: {
     card: 'summary_large_image',
     title: TITLE,
     description: DESCRIPTION,
-    images: ['/og-home.jpg'],
+    images: ['/og-home.png'],
   },
 }
 
@@ -29,13 +29,13 @@ export default function TermsPage() {
   return (
     <LegalPage kicker="DANZUS Back Office" title="Terms">
       <p>
-        DANZUS Back Office drafts missed-call replies, quotes, invoice nudges, and variation sign-off for trade
-        businesses. A short missed-call text can go out when you cannot answer. Quotes, variations, and invoice
-        reminders wait until you check them and tap send. Your monthly AUD rate and start date are confirmed in writing
-        before billing starts.
+        DANZUS Back Office drafts missed-call replies, quotes, invoice nudges, and written variation drafts for trade
+        businesses. A short missed-call text can go out when you can&apos;t answer. Quotes, variation drafts, and invoice
+        reminders wait until you check them. Check your contract and QBCC requirements for variations. Setup and monthly
+        care are confirmed in writing before billing starts.
       </p>
       <section id="sms">
-        <h2>DANZUS Text Messaging Program</h2>
+        <h2>DANZUS text messages</h2>
         <p>
           {SMS_DISCLOSURE} You will get one confirmation and no further messages. Contact{' '}
           <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a> if you need help. Carriers are not liable for delayed
@@ -49,7 +49,7 @@ export default function TermsPage() {
         <h2>Billing & cancellation</h2>
         <p>
           If you start a monthly plan, it renews each month until you cancel. Cancel any time online or by email, or
-          reply to your back-office chat. Your monthly AUD rate and start date are confirmed in writing before billing
+          reply to your back-office chat. Your setup fee and monthly care fee are confirmed in writing before billing
           starts.
         </p>
         <p>

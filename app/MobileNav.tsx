@@ -1,6 +1,7 @@
 'use client'
 
 import { useEffect, useId, useRef, useState } from 'react'
+import { HERO_COPY, SIGNUP_HREF } from '@/lib/hero-copy'
 import styles from './au.module.css'
 
 export function MobileNav({ home = '' }: { home?: string }) {
@@ -72,20 +73,26 @@ export function MobileNav({ home = '' }: { home?: string }) {
         aria-label="Primary"
         inert={!open}
       >
-        <a href={`${home}#workflows`} data-track="nav_click" data-track-label="Workflows" data-track-location="mobile" onClick={() => setOpen(false)}>
-          Workflows
+        <a href="/missed-call-text-back" data-track="nav_click" data-track-label="What you get" data-track-location="mobile" onClick={() => setOpen(false)}>
+          What you get
         </a>
-        <a href={`${home}#guarantee`} data-track="nav_click" data-track-label="Sending" data-track-location="mobile" onClick={() => setOpen(false)}>
-          Sending
+        <a href="/tradies" data-track="nav_click" data-track-label="Who it's for" data-track-location="mobile" onClick={() => setOpen(false)}>
+          Who it&apos;s for
         </a>
-        <a href={`${home}#setup`} data-track="nav_click" data-track-label="Setup" data-track-location="mobile" onClick={() => setOpen(false)}>
-          Setup
+        <a href="/brisbane-seq" data-track="nav_click" data-track-label="Areas" data-track-location="mobile" onClick={() => setOpen(false)}>
+          Areas
         </a>
-        <a href={`${home}#about`} data-track="nav_click" data-track-label="About" data-track-location="mobile" onClick={() => setOpen(false)}>
+        <a href="/#about" data-track="nav_click" data-track-label="About" data-track-location="mobile" onClick={() => setOpen(false)}>
           About
         </a>
-        <a href={`${home}#demo`} data-track="nav_click" data-track-label="Book a demo" data-track-location="mobile" onClick={() => setOpen(false)}>
-          Book a demo
+        <a
+          href={home ? SIGNUP_HREF : SIGNUP_HREF}
+          data-track="nav_click"
+          data-track-label={HERO_COPY.primaryCta}
+          data-track-location="mobile"
+          onClick={() => setOpen(false)}
+        >
+          {HERO_COPY.primaryCta}
         </a>
       </nav>
     </>
