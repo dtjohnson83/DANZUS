@@ -1,5 +1,6 @@
 import Link from 'next/link'
 import styles from './au.module.css'
+import { ABOUT_HREF } from '@/lib/entity'
 
 export function PrimaryNav({
   home = '',
@@ -18,7 +19,7 @@ export function PrimaryNav({
       <Link href="/brisbane-seq" data-track="nav_click" data-track-label="Areas" data-track-location="desktop">
         Areas
       </Link>
-      <a href="/#about" data-track="nav_click" data-track-label="About" data-track-location="desktop">
+      <a href={ABOUT_HREF} data-track="nav_click" data-track-label="About" data-track-location="desktop">
         About
       </a>
     </nav>

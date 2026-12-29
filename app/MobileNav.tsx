@@ -1,6 +1,7 @@
 'use client'
 
 import { useEffect, useId, useRef, useState } from 'react'
+import { ABOUT_HREF } from '@/lib/entity'
 import { HERO_COPY, SIGNUP_HREF } from '@/lib/hero-copy'
 import styles from './au.module.css'
 
@@ -82,7 +83,7 @@ export function MobileNav({ home = '' }: { home?: string }) {
         <a href="/brisbane-seq" data-track="nav_click" data-track-label="Areas" data-track-location="mobile" onClick={() => setOpen(false)}>
           Areas
         </a>
-        <a href="/#about" data-track="nav_click" data-track-label="About" data-track-location="mobile" onClick={() => setOpen(false)}>
+        <a href={ABOUT_HREF} data-track="nav_click" data-track-label="About" data-track-location="mobile" onClick={() => setOpen(false)}>
           About
         </a>
         <a

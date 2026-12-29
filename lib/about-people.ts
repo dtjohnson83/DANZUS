@@ -33,10 +33,8 @@ export const DAN_JOHNSON: AboutPerson = {
   photoSrc: DAN_PHOTO_SRC,
   photoAlt: DAN_PHOTO_ALT,
   paragraphs: [
-    'Dan Johnson is the founder of DANZUS, pronounced dans-us.',
-    'Dan spent years on large construction and engineering projects, starting in the Royal Australian Air Force, so he knows how worksites and paperwork really run. These days he builds AI systems for big companies.',
-    'He is an Australian and US citizen, based in Folsom, California, with family roots in Brisbane, Queensland.',
-    'He started DANZUS to take the same AI tools big companies pay for and set them up simply for small local crews and businesses, so they get paid on time and stop spending Fridays on paperwork.',
+    'Dan Johnson, founder of DANZUS (pronounced dans-us). Ex-RAAF, years on big construction and engineering projects, now builds AI systems for large companies.',
+    'He started DANZUS so local tradies get paid on time and stop spending Fridays on paperwork.',
   ],
   linkedinHref: DAN_LINKEDIN_URL,
   linkedinLabel: 'Connect on LinkedIn',

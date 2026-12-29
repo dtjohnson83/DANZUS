@@ -1,7 +1,7 @@
 import Link from 'next/link'
 import styles from './au.module.css'
 import { CONTACT_EMAIL, LINKEDIN_URL } from './site'
-import { GUIDE_LINKS, SERVICE_LINKS } from '@/lib/entity'
+import { ABOUT_HREF, GUIDE_LINKS, SERVICE_LINKS } from '@/lib/entity'
 import { HERO_COPY, SIGNUP_HREF } from '@/lib/hero-copy'
 
 const mailto = `mailto:${CONTACT_EMAIL}?subject=${encodeURIComponent('Free overdue invoice check')}`
@@ -35,7 +35,7 @@ export function SiteFooter() {
             </li>
           ))}
           <li>
-            <a href="/#about">About</a>
+            <a href={ABOUT_HREF}>About</a>
           </li>
           <li>
             <a href={mailto}>{CONTACT_EMAIL}</a>
