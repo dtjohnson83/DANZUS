@@ -4,7 +4,7 @@ import { MobileNav } from '../MobileNav'
 import { PrimaryNav } from '../PrimaryNav'
 import { SiteFooter } from '../SiteFooter'
 import { SiteHeader } from '../SiteHeader'
-import { condensed, sans } from '../fonts'
+import { archivo, plexSans } from '../fonts'
 import home from '../home.module.css'
 import { CHECKS, READINESS_NOTE } from '@/lib/ai-check/copy'
 import { REPORT_CREDIT } from '@/lib/audit-request/copy'
@@ -123,7 +123,7 @@ const SIGNS = [
 
 export default function AiSearchPage() {
   return (
-    <div className={`${home.page} ${styles.page} ${condensed.variable} ${sans.variable}`}>
+    <div className={`${home.page} ${styles.page} ${archivo.variable} ${plexSans.variable}`}>
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, '\\u003c') }}

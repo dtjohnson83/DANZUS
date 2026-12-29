@@ -6,12 +6,12 @@
   --muted: #d9d0c0;
   --rule: rgba(243, 236, 223, 0.16);
   --clay: #b08d57;
-  --display: var(--font-display), 'Barlow Semi Condensed', sans-serif;
+  --display: var(--font-display), 'Archivo', 'Arial Narrow', sans-serif;
   background-color: var(--bg);
   background-image: none;
   color: var(--paper);
   color-scheme: dark;
-  font-family: var(--font-body), Inter, system-ui, sans-serif;
+  font-family: var(--font-body), 'IBM Plex Sans', system-ui, sans-serif;
   font-weight: 400;
   font-size: 17px;
   line-height: 1.5;
@@ -1947,7 +1947,7 @@
 .footer {
   padding: 28px 0 48px;
   border-top: 1px solid var(--rule);
-  font-family: var(--font-hanken), system-ui, sans-serif;
+  font-family: var(--font-body), 'IBM Plex Sans', system-ui, sans-serif;
   font-size: 1rem;
   font-weight: 400;
   letter-spacing: normal;
@@ -2259,7 +2259,7 @@
   border: 1px solid rgba(243, 236, 223, 0.82);
   background: transparent;
   color: #f3ecdf;
-  font-family: var(--font-body), Inter, system-ui, sans-serif;
+  font-family: var(--font-body), 'IBM Plex Sans', system-ui, sans-serif;
   font-size: 13px;
   font-weight: 600;
   letter-spacing: 0.12em;
