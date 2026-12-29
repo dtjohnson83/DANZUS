@@ -1,6 +1,6 @@
 # DANZUS Back Office
 
-> DANZUS Back Office (pronounced dans-us) is a done-for-you back-office service for builders, sparkies, plumbers and concreters in Brisbane and South East Queensland, Australia. It texts back missed calls, drafts quotes from voice notes, follows up quotes, chases unpaid invoices, puts on-site extras in writing, builds tradie websites with a Smart Job Intake form, fixes Google Business Profile and AI search details, sends review requests, and audits overlapping trade software. Quotes, follow-ups and reminders wait for the tradie's OK before they go out.
+> DANZUS Back Office (pronounced dans-us) lines up polite overdue invoice follow-ups and written variation drafts for builders, sparkies, plumbers and concreters in Brisbane and South East Queensland, Australia. Quote drafts from voice notes and missed-call text-back sit alongside that. It can also build tradie websites with a Smart Job Intake form, fix Google Business Profile and AI search details, and audit overlapping trade software. Follow-ups and reminders wait for the tradie's OK before they go out.
 
 ## Key facts
 

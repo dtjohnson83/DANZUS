@@ -1,15 +1,14 @@
 /**
- * Homepage hero copy. Swap these strings when the lead message is locked.
- * The primary CTA label is reused on the header, nav, form, and footer.
+ * Homepage hero copy. The primary CTA label is reused on the header, form, and footer.
  */
 export const HERO_COPY = {
   eyebrow: 'For Brisbane and SEQ tradies',
-  headline: 'Missed calls cost you jobs. We text them back for you.',
+  headline: "Stop spending Friday chasing money you're owed.",
   subhead:
-    'DANZUS Back Office (say it dans-us) answers your missed calls with a quick text, then drafts your quotes and chases unpaid invoices. Built for sparkies, plumbers, builders and concreters. You check everything before it goes out.',
-  primaryCta: 'Get my free missed-call check',
+    'We get extras signed off in writing and line up polite follow-ups on overdue invoices, in your words. Nothing goes out without your OK. For Brisbane builders, sparkies, plumbers and concreters.',
+  primaryCta: 'Get my free overdue invoice check',
   secondaryCta: 'See how it works',
-  smallLine: 'Free check, no obligation.',
+  smallLine: 'A quick chat about how you follow up late invoices. No need to hand over your books.',
 } as const
 
 export const SIGNUP_HASH = '#demo'

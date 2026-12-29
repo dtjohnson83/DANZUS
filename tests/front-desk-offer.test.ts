@@ -68,7 +68,7 @@ describe('Front Desk offer pages', () => {
   it('links the new pages from the homepage and drops the card-up-front pilot', () => {
     const home = read('app/page.tsx')
     expect(home).toContain('HERO_COPY.primaryCta')
-    expect(home).toContain('Missed call text back')
+    expect(home).toContain('missed-call text-back')
     expect(home).not.toContain('href="/front-desk"')
     expect(home).not.toContain('30-day')
     expect(home).not.toContain('Add a card')

@@ -248,7 +248,7 @@
 
 .hero h1 {
   font-size: clamp(2.1rem, 5.4vw, 3.6rem);
-  max-width: 16ch;
+  max-width: 18ch;
   margin: 10px 0 16px;
 }
 
@@ -723,6 +723,24 @@
   max-width: 42rem;
   line-height: 1.55;
   margin-bottom: 10px;
+}
+
+.steps {
+  padding-left: 1.4rem;
+  margin: 16px 0 0;
+  display: grid;
+  gap: 10px;
+}
+
+.page ol,
+.page ul:not(.footerLinks):not(.extraOffers) {
+  padding-left: 1.4rem;
+  margin: 0 0 12px;
+}
+
+.page ol li,
+.page ul:not(.footerLinks):not(.extraOffers) li {
+  padding-left: 0.2rem;
 }
 
 .marketingBody a,

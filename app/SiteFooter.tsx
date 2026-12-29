@@ -4,7 +4,7 @@ import { CONTACT_EMAIL, LINKEDIN_URL } from './site'
 import { ABOUT_HREF, GUIDE_LINKS, SERVICE_LINKS } from '@/lib/entity'
 import { HERO_COPY, SIGNUP_HREF } from '@/lib/hero-copy'
 
-const mailto = `mailto:${CONTACT_EMAIL}?subject=${encodeURIComponent('Free missed-call check')}`
+const mailto = `mailto:${CONTACT_EMAIL}?subject=${encodeURIComponent('Free overdue invoice check')}`
 
 export function SiteFooter() {
   return (

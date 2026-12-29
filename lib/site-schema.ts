@@ -2,10 +2,10 @@ import { BRAND_NAME, CONTACT_EMAIL, LINKEDIN_URL, SITE_URL } from '@/app/site'
 import { ENTITY_STATEMENT, SERVICE_LINKS } from '@/lib/entity'
 import { HERO_COPY } from '@/lib/hero-copy'
 
-export const HOME_TITLE = 'Tradie Admin Support Brisbane | DANZUS Back Office'
+export const HOME_TITLE = 'Tradie Admin Support Brisbane: Invoice Follow-Up | DANZUS'
 
 export const HOME_DESCRIPTION =
-  'Done-for-you back office for Brisbane and SEQ builders, sparkies, plumbers and concreters. Missed-call text-back, quotes, invoice chasing and more. Free check.'
+  'Tradie admin support for Brisbane builders, sparkies, plumbers and concreters. Polite overdue invoice follow-ups and written variations, lined up for you to OK.'
 
 export const SERVICE_AREA = [
   'Brisbane',
@@ -20,28 +20,21 @@ export const SERVICE_AREA = [
 
 export const FAQS = [
   {
-    question: 'What does DANZUS Back Office do?',
+    question: 'What does the free overdue invoice check cover?',
     answer:
-      'DANZUS Back Office is a done-for-you back office for Brisbane and SEQ tradies. We text back missed calls, turn voice notes into quote drafts, follow up quotes, chase unpaid invoices, put extras in writing, and can build your website and fix how you show up on Google and AI search.',
+      'A quick chat about how you follow up late invoices and get extras in writing. We line up polite follow-ups in your words. You OK them before anything goes out.',
   },
   {
-    question: 'Who is it for?',
-    answer:
-      'Builders and chippies, sparkies, plumbers and concreters in Brisbane and South East Queensland, mostly owner-operators and small crews who do their admin after knock-off.',
+    question: 'Do you send reminders without me?',
+    answer: 'No. We line up the follow-ups. You check each one and OK it before it goes out.',
   },
   {
-    question: 'Is this an AI receptionist?',
-    answer:
-      "No. We don't answer your calls with a robot voice. When you miss a call, a short text goes back to the caller so they can tell you the suburb and the job. You ring back when you're free.",
+    question: 'Does this guarantee I get paid?',
+    answer: 'No. We line up polite follow-ups on overdue invoices. Payment still depends on the customer.',
   },
   {
     question: 'Do I need new software?',
     answer: 'No. It works alongside Xero, ServiceM8, Tradify, simPRO, Fergus, email and SMS.',
-  },
-  {
-    question: 'Does anything go to a customer without me?',
-    answer:
-      "Only the short missed-call text goes out when you can't answer. Quotes, follow-ups, invoice reminders and variation drafts wait until you check them and tap send.",
   },
   {
     question: 'How do I start?',
