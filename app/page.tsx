@@ -98,7 +98,9 @@ export default function Home() {
 
         <section className={`${styles.shell} ${styles.section}`} id="steps" aria-labelledby="steps-title">
           <p className={styles.label}>From finished job to paid</p>
-          <h2 id="steps-title">Three steps. You OK the follow-ups.</h2>
+          <h2 id="steps-title">
+            Three steps. You OK every <span className={styles.keepTogether}>follow-up</span>.
+          </h2>
           <ol className={styles.steps}>
             <li>
               <strong>Job done.</strong> The work is finished and the customer has the invoice details.

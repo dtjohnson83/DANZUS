@@ -122,7 +122,8 @@
   font-family: var(--display);
   font-weight: 900;
   font-size: 0.95rem;
-  letter-spacing: -0.02em;
+  letter-spacing: 0;
+  word-spacing: 0.18em;
   text-transform: uppercase;
 }
 
@@ -238,11 +239,22 @@
 
 .hero h1,
 .section h2,
-.legalMain h1 {
+.legalMain h1,
+.marketingMain h1,
+.card h3,
+.marketingBody h2,
+.legalMain h2 {
   font-family: var(--display);
-  font-weight: 900;
-  letter-spacing: -0.02em;
+  letter-spacing: 0;
+  word-spacing: 0.18em;
   text-transform: uppercase;
+  hyphens: none;
+}
+
+.hero h1,
+.section h2,
+.legalMain h1 {
+  font-weight: 900;
   line-height: 0.95;
 }
 
@@ -358,7 +370,8 @@
   font-family: var(--display);
   font-weight: 800;
   font-size: 1.25rem;
-  letter-spacing: -0.02em;
+  letter-spacing: 0;
+  word-spacing: 0.18em;
   text-transform: uppercase;
   margin-bottom: 8px;
 }
@@ -703,7 +716,8 @@
 .marketingMain h1 {
   font-family: var(--display);
   font-weight: 900;
-  letter-spacing: -0.02em;
+  letter-spacing: 0;
+  word-spacing: 0.18em;
   text-transform: uppercase;
   line-height: 0.95;
   font-size: clamp(2.2rem, 5vw, 3.4rem);
@@ -714,7 +728,8 @@
 .marketingBody h2 {
   font-family: var(--display);
   text-transform: uppercase;
-  letter-spacing: -0.02em;
+  letter-spacing: 0;
+  word-spacing: 0.18em;
   margin: 28px 0 8px;
 }
 
@@ -788,8 +803,13 @@
 .legalMain h2 {
   font-family: var(--display);
   text-transform: uppercase;
-  letter-spacing: -0.02em;
+  letter-spacing: 0;
+  word-spacing: 0.18em;
   margin: 28px 0 8px;
+}
+
+.keepTogether {
+  white-space: nowrap;
 }
 
 .legalMain p,

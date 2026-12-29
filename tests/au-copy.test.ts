@@ -54,7 +54,9 @@ describe('Australia Back Office copy audit', () => {
     expect(FAQS.find((item) => item.question === 'What does it cost?')?.answer).toContain(
       'Every setup is different, so we work it out with you on the free check.',
     )
-    expect(home).toContain('You OK the follow-ups.')
+    expect(home).toContain('You OK every')
+    expect(home).toContain('follow-up')
+    expect(home).not.toContain('You OK the follow-ups.')
     expect(home).toContain('intake form')
     expect(home).toContain('Google and AI search fixes')
     expect(home).toContain('software bill audit')

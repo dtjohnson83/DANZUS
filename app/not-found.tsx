@@ -22,7 +22,8 @@ export default function NotFound() {
           fontSize: '96px',
           fontWeight: 900,
           textTransform: 'uppercase',
-          letterSpacing: '-0.02em',
+          letterSpacing: '0',
+          wordSpacing: '0.18em',
           lineHeight: 1,
           marginBottom: '16px',
         }}
