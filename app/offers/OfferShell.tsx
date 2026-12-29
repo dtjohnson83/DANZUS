@@ -247,7 +247,7 @@ export function offerJsonLd(input: {
         name: 'Front Desk missed-call text-back',
         serviceType: 'Missed-call text-back',
         description: input.description,
-        provider: { '@type': 'Organization', name: 'DANZUS Holdings LLC', url: SITE_URL },
+        provider: { '@type': 'Organization', name: 'DANZUS Back Office', url: SITE_URL },
         areaServed: input.areaServed,
         url,
         offers: {

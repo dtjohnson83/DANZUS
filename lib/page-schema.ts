@@ -51,6 +51,7 @@ export function marketingJsonLd(input: {
       '@type': ['Organization', 'ProfessionalService'],
       '@id': businessId,
       name: 'DANZUS Back Office',
+      legalName: 'DANZUS Back Office',
       url: SITE_URL,
       email: CONTACT_EMAIL,
       description: ENTITY_STATEMENT,
