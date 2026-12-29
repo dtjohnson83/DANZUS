@@ -157,8 +157,8 @@ describe('AI search check', () => {
     expect(text).toContain('Not scored')
     expect(text).toContain('We could not read enough of the site to suggest a change.')
     expect(text).not.toContain('already in place')
-    const page = readFileSync('app/ai-search/page.tsx', 'utf8')
-    const form = readFileSync('app/ai-search/CheckForm.tsx', 'utf8')
+    const page = readFileSync('app/us/ai-search/page.tsx', 'utf8')
+    const form = readFileSync('app/us/ai-search/CheckForm.tsx', 'utf8')
     const email = readFileSync('lib/ai-check/email.ts', 'utf8')
     const pdfSource = readFileSync('lib/ai-check/pdf.ts', 'utf8')
     for (const text of [page, form, email, pdfSource]) {

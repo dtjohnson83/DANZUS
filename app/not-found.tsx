@@ -18,7 +18,7 @@ export default function NotFound() {
     >
       <h1
         style={{
-          fontFamily: 'var(--font-archivo), sans-serif',
+          fontFamily: 'var(--font-barlow-condensed), sans-serif',
           fontSize: '96px',
           fontWeight: 900,
           textTransform: 'uppercase',
@@ -32,7 +32,7 @@ export default function NotFound() {
       </h1>
       <p style={{ color: '#555B56', fontSize: '16px' }}>Page not found.</p>
       <p style={{ marginTop: '24px' }}>
-        <Link href="/" style={{ color: '#165B38', fontWeight: 700 }}>
+        <Link href="/" style={{ color: '#B85D2B', fontWeight: 700 }}>
           Return home
         </Link>
       </p>

@@ -5,11 +5,11 @@ import { ABOUT_PEOPLE, type AboutPerson } from '@/lib/about-people'
 import styles from './au.module.css'
 
 function photoIsReady(photoFile: string) {
-  return existsSync(join(process.cwd(), 'public', photoFile))
+  return Boolean(photoFile) && existsSync(join(process.cwd(), 'public', photoFile))
 }
 
 function PersonPortrait({ person }: { person: AboutPerson }) {
-  if (photoIsReady(person.photoFile)) {
+  if (!person.plate && photoIsReady(person.photoFile)) {
     return (
       <div className={styles.aboutPhoto}>
         <Image
@@ -24,10 +24,12 @@ function PersonPortrait({ person }: { person: AboutPerson }) {
   }
 
   return (
-    <div className={styles.aboutPhoto} role="img" aria-label={person.photoAlt}>
+    <div className={styles.aboutPlate} role="img" aria-label={person.photoAlt}>
+      <span className={styles.aboutPlateTop}>DANZUS</span>
       <span className={styles.aboutMonogram} aria-hidden="true">
         {person.initials}
       </span>
+      <span className={styles.aboutPlateBottom}>{person.plate ? 'LOCAL TEAM' : 'BACK OFFICE'}</span>
     </div>
   )
 }
@@ -63,9 +65,9 @@ export function AboutPeople({ people = ABOUT_PEOPLE }: { people?: readonly About
   if (people.length === 0) return null
 
   return (
-    <section className={`${styles.below} ${styles.section}`} id="about" aria-labelledby="about-title">
-      <p className={styles.label}>About Dan</p>
-      <h2 id="about-title">The person you will talk to.</h2>
+    <section className={`${styles.shell} ${styles.section}`} id="about" aria-labelledby="about-title">
+      <p className={styles.label}>Who&apos;s behind it</p>
+      <h2 id="about-title">Local people you can ring.</h2>
       <div className={styles.aboutList} data-count={people.length}>
         {people.map((person) => (
           <PersonCard key={person.id} person={person} />

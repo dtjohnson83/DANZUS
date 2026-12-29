@@ -1,29 +1,29 @@
 @import './danzus-tokens.css';
 
 :root {
-  --bg: var(--danzus-graphite);
-  --bg-2: var(--danzus-carbon);
-  --bg-3: var(--danzus-carbon-2);
-  --ink: var(--danzus-bone);
-  --ink-2: #c9c1b2;
-  --ink-3: var(--danzus-rail);
-  --ink-4: #343a42;
-  --gold: var(--danzus-arc);
-  --gold-2: var(--danzus-arc-light);
-  --rust: var(--danzus-rail);
-  --line: rgba(242, 162, 60, 0.16);
-  --line-2: rgba(236, 230, 218, 0.08);
+  --bg: var(--danzus-paper);
+  --bg-2: var(--danzus-paper-raised);
+  --bg-3: var(--danzus-paper);
+  --ink: var(--danzus-eucalyptus);
+  --ink-2: var(--danzus-eucalyptus);
+  --ink-3: var(--danzus-pencil);
+  --ink-4: var(--danzus-eucalyptus);
+  --gold: var(--danzus-rust);
+  --gold-2: var(--danzus-rust);
+  --rust: var(--danzus-rust);
+  --line: rgba(28, 53, 45, 0.16);
+  --line-2: rgba(28, 53, 45, 0.08);
   --display: var(--danzus-font-display);
   --body: var(--danzus-font-body);
   --mono: var(--danzus-font-mono);
 
   /* Playbook type tokens (theme-playbook.md / tokens.css) */
-  --dz-font-display: var(--font-archivo, 'Archivo'), 'Arial Narrow', sans-serif;
+  --dz-font-display: var(--font-barlow-condensed, 'Barlow Condensed'), 'Arial Narrow', sans-serif;
   --dz-font-body: var(--font-plex-sans, 'IBM Plex Sans'), system-ui, sans-serif;
   --dz-font-mono: var(--font-plex-mono, 'IBM Plex Mono'), ui-monospace, monospace;
 
-  --dz-weight-display: 900;
-  --dz-weight-display-sub: 800;
+  --dz-weight-display: 700;
+  --dz-weight-display-sub: 700;
   --dz-weight-body: 400;
   --dz-weight-label: 600;
   --dz-weight-button: 700;
@@ -75,8 +75,8 @@ body {
 
 html:has(.au-home),
 body:has(.au-home) {
-  background-color: #e4e2dc;
-  color: #141614;
+  background-color: #f3efe6;
+  color: #1c352d;
 }
 
 html:has(.danzus-home),
@@ -341,7 +341,7 @@ nav {
   opacity: 0;
   transform: translateY(110%);
   animation: rise 1.1s cubic-bezier(0.22, 1, 0.36, 1) forwards;
-  background: linear-gradient(90deg, var(--danzus-arc-light) 0%, var(--danzus-arc) 30%, var(--danzus-rail) 62%, var(--danzus-bone) 100%);
+  background: var(--danzus-rust);
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
   background-clip: text;
@@ -371,10 +371,10 @@ nav {
   animation: rise 1s 0.6s cubic-bezier(0.22, 1, 0.36, 1) forwards;
 }
 
-.ety-d  { color: var(--danzus-arc); }
-.ety-a  { color: var(--danzus-arc-deep); }
-.ety-nz { color: var(--danzus-rail); }
-.ety-us { color: var(--danzus-bone); }
+.ety-d  { color: var(--danzus-rust); }
+.ety-a  { color: var(--danzus-rust); }
+.ety-nz { color: var(--danzus-pencil); }
+.ety-us { color: var(--danzus-eucalyptus); }
 
 .hero-display {
   font-family: var(--display);
@@ -974,7 +974,7 @@ footer {
 /* ── Agent Readiness pages ── */
 .agent-readiness-page {
   min-height: 100vh;
-  background: var(--danzus-graphite);
+  background: var(--danzus-eucalyptus);
   color: var(--ink);
 }
 

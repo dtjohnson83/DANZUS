@@ -1,13 +1,12 @@
-:root{
-  --danzus-graphite: #15181D;
-  --danzus-bone: #ECE6DA;
-  --danzus-arc: #F2A23C;
-  --danzus-arc-deep: #E07E1F;
-  --danzus-arc-light: #FFC97A;
-  --danzus-carbon: #1B1F26;
-  --danzus-carbon-2: #22272F;
-  --danzus-rail: #6B7178;
-  --danzus-font-display: var(--font-archivo), 'Archivo', 'Arial Narrow', sans-serif;
+:root {
+  --danzus-eucalyptus: #1c352d;
+  --danzus-rust: #b85d2b;
+  --danzus-paper: #f3efe6;
+  --danzus-pencil: #7e8580;
+  --danzus-ink: #1c352d;
+  --danzus-paper-raised: #f7f4ed;
+  --danzus-line: #1c352d;
+  --danzus-font-display: var(--font-barlow-condensed), 'Barlow Condensed', 'Arial Narrow', sans-serif;
   --danzus-font-body: var(--font-plex-sans), 'IBM Plex Sans', system-ui, sans-serif;
   --danzus-font-mono: var(--font-plex-mono), 'IBM Plex Mono', ui-monospace, monospace;
 }

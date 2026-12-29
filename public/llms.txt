@@ -1,26 +1,24 @@
 # DANZUS Back Office
 
-> DANZUS Back Office (pronounced dans-us) lines up polite overdue invoice follow-ups and written variation drafts for builders, sparkies, plumbers and concreters in Brisbane and South East Queensland, Australia. Quote drafts from voice notes and missed-call text-back sit alongside that. It can also build tradie websites with a Smart Job Intake form, fix Google Business Profile and AI search details, and audit overlapping trade software. Follow-ups and reminders wait for the tradie's OK before they go out.
+> DANZUS Back Office is a done-for-you back office for Brisbane and SEQ tradies. We take overdue invoice chasing, quote follow-ups, and after-hours admin off the tools so tradies can knock off on time.
 
 ## Key facts
 
-- Name: DANZUS Back Office (pronounced dans-us)
+- Name: DANZUS Back Office
 - Founder: Dan Johnson
 - Service area: Brisbane, Logan, Ipswich, Moreton Bay, Redland, Gold Coast and Sunshine Coast, Queensland, Australia
 - Customers: trade businesses, not homeowners
-- Works alongside: Xero, ServiceM8, Tradify, simPRO, Fergus, email and SMS
-- Getting started: free check at https://danzus.co/#demo
+- Works with: Xero, MYOB and QuickBooks
+- Pricing: one-off setup A$1,500 to A$2,500 (paid 50/50); monthly care A$500 to A$750 a month
+- Promise: Not happy in the first 60 days? Tell us and your next month is free.
+- Getting started: free overdue invoice check at https://danzus.co/#demo
 - Contact: dan@danzus.co
-- Operated by DANZUS Holdings LLC
 
 ## Services
 
-- [Missed call text back](https://danzus.co/missed-call-text-back): a short text goes back to callers the tradie misses on site.
-- [Quotes and invoice chasing](https://danzus.co/quote-and-invoice-chasing): voice-note quote drafts, quote follow-ups and overdue invoice reminders.
-- [Tradie websites](https://danzus.co/tradie-websites): websites with a Smart Job Intake form, Google and AI search setup, review requests.
-- [Tradie software audit](https://danzus.co/tradie-software-audit): find overlapping subscriptions across job and accounting apps.
+- [Quotes and invoice chasing](https://danzus.co/quote-and-invoice-chasing): quote follow-ups and overdue invoice reminders, drafted for the tradie to check.
 
-## Who it's for
+## Who it is for
 
 - [Builders, sparkies, plumbers and concreters](https://danzus.co/tradies)
 - [Brisbane and SEQ service area](https://danzus.co/brisbane-seq)
@@ -29,11 +27,10 @@
 
 - [How to chase unpaid invoices as a tradie](https://danzus.co/guides/chase-unpaid-invoices-tradie)
 - [Quote follow-up templates for tradies](https://danzus.co/guides/quote-follow-up-templates)
-- [Auto reply to missed calls on iPhone or Android](https://danzus.co/guides/auto-reply-missed-calls-iphone-android)
 
 ## About
 
-- [About Dan Johnson](https://danzus.co/#about)
+- [Who is behind it](https://danzus.co/#about)
 
 ## Optional
 

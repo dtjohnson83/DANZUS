@@ -25,7 +25,7 @@ export function LegalPage({
           <div className={styles.headerInner}>
             <SiteBrand />
             <a className={styles.headerCta} href={SIGNUP_HREF}>
-              {HERO_COPY.primaryCta}
+              {HERO_COPY.headerCta}
             </a>
           </div>
         </div>

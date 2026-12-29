@@ -1,82 +1,35 @@
 # DANZUS Back Office
 
-DANZUS Back Office (pronounced dans-us) lines up polite overdue invoice follow-ups and written variation drafts for builders, sparkies, plumbers and concreters in Brisbane and South East Queensland, Australia. Quote drafts from voice notes and missed-call text-back sit alongside that. Follow-ups and reminders wait for the tradie's OK before they go out.
+DANZUS Back Office is a done-for-you back office for Brisbane and SEQ tradies. We take overdue invoice chasing, quote follow-ups, and after-hours admin off the tools so tradies can knock off on time.
 
 ## Key facts
 
-- Name: DANZUS Back Office (pronounced dans-us)
+- Name: DANZUS Back Office
 - Founder: Dan Johnson
 - Service area: Brisbane, Logan, Ipswich, Moreton Bay, Redland, Gold Coast and Sunshine Coast, Queensland, Australia
 - Customers: trade businesses, not homeowners
-- Works alongside: Xero, ServiceM8, Tradify, simPRO, Fergus, email and SMS
+- Works with: Xero, MYOB and QuickBooks
+- Pricing: one-off setup A$1,500 to A$2,500 (paid 50/50); monthly care A$500 to A$750 a month
+- Promise: Not happy in the first 60 days? Tell us and your next month is free.
 - Getting started: free check at https://danzus.co/#demo
 - Contact: dan@danzus.co
-- Operated by DANZUS Holdings LLC
 
-Sample jobs on the site are fictional. Demo texts use the ACMA sample mobile 0491 570 156.
-
-## Missed call text back
-
-H1: Missed call text back for tradies
-
-Missed call text back sends a short text to anyone who rings while you can't answer, so they can tell you the suburb and the job instead of ringing the next tradie.
-
-How it works: the call rings out, a short text goes back from the business line, the caller replies with the suburb and the job, and the tradie rings back when free.
-
-FAQ:
-- What is missed call text back? It's an automatic text that goes to someone who called and didn't get an answer, asking what they need and where the job is.
-- Can I keep my existing mobile number? Yes. Calls forward to the text-back line only when you don't answer.
-- Does it work on iPhone? Yes. It uses call forwarding from the mobile.
-- Is an AI receptionist better than text-back? It depends. Text-back sends a short text. DANZUS does text-back.
-- Will it text landlines or withheld numbers? No. Texts only go to mobiles.
-- Do you set it up for me? Yes.
-
-Page: https://danzus.co/missed-call-text-back
+Sample jobs on the site are fictional.
 
 ## Quotes and invoice chasing
 
 H1: Quotes and invoice chasing, sorted for you
 
-Send a voice note from the ute and get an itemised quote draft back with 10% GST. Follow-ups and reminders are drafted too, and nothing goes out until the tradie says so.
+Quote follow-ups and overdue invoice reminders are drafted for the tradie to check.
 
 FAQ:
-- How does a voice note become a quote? A short voice note comes back as an itemised quote draft with 10% GST.
-- When should I follow up a quote? A check-in a couple of days after sending, then another about a week later.
-- Will chasing invoices upset my customers? Not if it's polite and clear. The tradie approves each reminder.
-- Does it work with Xero? Yes, alongside ServiceM8 and Tradify.
-
-Extras in writing: log the on-site extra and get a written variation draft with the details, price change and date, ready to send and keep on file. Check the contract and QBCC requirements for variations.
+- When should I follow up a quote? A check-in on day 2 and day 5.
+- Will chasing invoices upset my customers? Not if it is polite and clear. The tradie checks each reminder.
+- Does it work with Xero, MYOB and QuickBooks? Yes.
 
 Page: https://danzus.co/quote-and-invoice-chasing
 
-## Tradie websites
-
-H1: Tradie websites built for Brisbane and SEQ
-
-A simple, fast website that makes it easy for locals to call or send a job request with photos and details.
-
-FAQ:
-- What should a tradie website include? Services, areas, photos of real work, reviews, click-to-call and a job request form.
-- Do I own my website? Yes.
-- Will a website get me to the top of Google? No one can promise that.
-- Can you fix my Google Business Profile? Yes.
-
-Page: https://danzus.co/tradie-websites
-
-## Tradie software audit
-
-H1: Tradie software audit
-
-If you're paying for Xero plus a few other apps and it feels like a mess, the audit goes through what you pay for and what you actually use.
-
-FAQ:
-- Should I switch from ServiceM8 to Tradify? Not always. The audit looks at what you have first.
-- What does the audit look at? Apps used to quote, schedule, invoice, text customers and get reviews.
-- Do you sell software? No.
-
-Page: https://danzus.co/tradie-software-audit
-
-## Who it's for
+## Who it is for
 
 https://danzus.co/tradies covers builders and chippies, sparkies, plumbers and concreters.
 
@@ -86,10 +39,9 @@ https://danzus.co/brisbane-seq covers Brisbane, Logan, Ipswich, Moreton Bay, Red
 
 ## About
 
-About Dan Johnson is on the homepage at https://danzus.co/#about. Dan Johnson founded DANZUS Back Office.
+Who is behind it is on the homepage at https://danzus.co/#about. Dan Johnson founded DANZUS Back Office. Shane Coffey is a Brisbane carpenter, first client and local partner.
 
 ## Guides
 
 - https://danzus.co/guides/chase-unpaid-invoices-tradie: polite invoice reminders, with SMS and email templates.
 - https://danzus.co/guides/quote-follow-up-templates: quote follow-up texts and emails, with a simple timing plan.
-- https://danzus.co/guides/auto-reply-missed-calls-iphone-android: what phones can and can't do for missed-call auto replies.

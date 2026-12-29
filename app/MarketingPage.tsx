@@ -42,7 +42,7 @@ export function MarketingPage({
             <PrimaryNav home="/" />
             <MobileNav home="/" />
             <a className={styles.headerCta} href={SIGNUP_HREF}>
-              {HERO_COPY.primaryCta}
+              {HERO_COPY.headerCta}
             </a>
           </div>
         </div>

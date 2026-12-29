@@ -6,12 +6,18 @@ const personId = `${SITE_URL}/#dan-johnson`
 
 export type FaqItem = { question: string; answer: string }
 
-export function pageMetadata(input: { title: string; description: string; path: string }) {
+export function pageMetadata(input: {
+  title: string
+  description: string
+  path: string
+  index?: boolean
+}) {
+  const index = input.index !== false
   return {
     title: { absolute: input.title },
     description: input.description,
     alternates: { canonical: input.path },
-    robots: { index: true, follow: true },
+    robots: { index, follow: index },
     openGraph: {
       type: 'website' as const,
       locale: 'en_AU',

@@ -67,10 +67,8 @@ export default function BrisbaneSeqPage() {
 
       <h2>What you get</h2>
       <p>
-        <Link href="/missed-call-text-back">Missed call text back</Link>,{' '}
-        <Link href="/quote-and-invoice-chasing">quote follow-up and invoice chasing</Link>,{' '}
-        <Link href="/tradie-websites">tradie websites</Link>, and a{' '}
-        <Link href="/tradie-software-audit">tradie software audit</Link>.
+        Overdue invoice chasing, quote follow-ups, and after-hours admin. See{' '}
+        <Link href="/quote-and-invoice-chasing">quote follow-up and invoice chasing</Link>.
       </p>
     </MarketingPage>
   )

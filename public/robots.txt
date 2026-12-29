@@ -1,9 +1,10 @@
 # robots.txt for danzus.co
 # Published for DANZUS Back Office, Brisbane and SEQ
 
-# Search engines: full access
+# Search engines: full access to the main site
 User-agent: *
 Allow: /
+Disallow: /us/
 
 # Generative-engine crawlers: explicitly allowed for discoverability
 User-agent: GPTBot

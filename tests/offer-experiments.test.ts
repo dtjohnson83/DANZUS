@@ -10,11 +10,11 @@ function read(path: string) {
 }
 
 const PAGES = [
-  'app/ai-visibility-audit/page.tsx',
-  'app/are-you-in-chatgpt/page.tsx',
-  'app/google-business-profile-tune-up/page.tsx',
-  'app/ai-search/page.tsx',
-  'app/get-listed-in-chatgpt/page.tsx',
+  'app/us/ai-visibility-audit/page.tsx',
+  'app/us/are-you-in-chatgpt/page.tsx',
+  'app/us/google-business-profile-tune-up/page.tsx',
+  'app/us/ai-search/page.tsx',
+  'app/us/get-listed-in-chatgpt/page.tsx',
 ]
 
 describe('AI visibility and Google Business Profile offers', () => {
@@ -30,9 +30,9 @@ describe('AI visibility and Google Business Profile offers', () => {
     expect(html).toContain('llms.txt')
     expect(html).not.toMatch(/—/)
 
-    const free = read('app/ai-visibility-audit/page.tsx')
-    const paid = read('app/are-you-in-chatgpt/page.tsx')
-    const gbp = read('app/google-business-profile-tune-up/page.tsx')
+    const free = read('app/us/ai-visibility-audit/page.tsx')
+    const paid = read('app/us/are-you-in-chatgpt/page.tsx')
+    const gbp = read('app/us/google-business-profile-tune-up/page.tsx')
     expect(free).toContain('lede={FREE_AUDIT_OFFER}')
     expect(FREE_AUDIT_OFFER).toContain("who's the best in your trade near me")
     expect(FREE_AUDIT_OFFER).toContain('simple fixes that could help')
@@ -47,7 +47,7 @@ describe('AI visibility and Google Business Profile offers', () => {
     expect(paid).toContain('ARE_YOU_IN_CHATGPT_REPORT_STRIPE_URL')
     expect(REPORT_CREDIT).toContain('this $199 is credited')
     expect(REPORT_CREDIT).toContain('covers the first month of the plan')
-    for (const page of [free, paid, read('app/ai-search/page.tsx'), read('app/get-listed-in-chatgpt/page.tsx')]) {
+    for (const page of [free, paid, read('app/us/ai-search/page.tsx'), read('app/us/get-listed-in-chatgpt/page.tsx')]) {
       expect(page).toContain('REPORT_CREDIT')
       expect(page).toContain('Want us to fix these?')
       expect(page).toContain('href="/#about"')
@@ -71,13 +71,13 @@ describe('AI visibility and Google Business Profile offers', () => {
     const home = read('app/page.tsx')
     const sitemap = read('public/sitemap.xml')
     expect(footer).not.toContain('HERO_COPY.primaryCta')
-    expect(read('lib/entity.ts')).toContain('Chasing overdue invoices')
-    expect(footer).toContain('FOOTER_OFFER_LINKS')
+    expect(read('lib/entity.ts')).toContain('Quote follow-up and invoice chasing')
+    expect(footer).toContain('Brisbane & SEQ, Australia')
     expect(home).toContain('HERO_COPY.primaryCta')
     expect(sitemap).toContain('https://danzus.co/')
     expect(sitemap).not.toContain('https://danzus.co/ai-visibility-audit')
-    const guide = read('app/get-listed-in-chatgpt/page.tsx')
-    expect(guide).toContain('href="/ai-search#check"')
+    const guide = read('app/us/get-listed-in-chatgpt/page.tsx')
+    expect(guide).toContain('href="/us/ai-search#check"')
     expect(guide).toContain('Free AI Search Check')
     expect(guide).toContain('ask every customer for a review, with no gating')
     expect(guide).not.toContain('happy customers')

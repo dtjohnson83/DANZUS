@@ -1,9 +1,9 @@
 import localFont from 'next/font/local'
 
-/** Display face for leftover offer pages. Mapped to Archivo. */
+/** Display face for leftover offer pages. Mapped to Barlow Condensed Bold. */
 export const archivo = localFont({
-  src: './fonts/archivo-latin.woff2',
-  weight: '100 900',
+  src: './fonts/barlow-condensed-700.woff2',
+  weight: '700',
   display: 'swap',
   variable: '--font-display',
   adjustFontFallback: 'Arial',

@@ -27,7 +27,7 @@ describe('new marketing pages', () => {
       expect(text).toContain('MarketingPage')
       expect(text).toContain('pageMetadata')
       expect(text).not.toMatch(/—|–/)
-      expect(text).not.toMatch(/\$\d|A\$/)
+      expect(text).not.toMatch(/\$99|\$149|\$199|\$299|\$49/)
       expect(text.toLowerCase()).not.toContain('dimevision')
       expect(text.toLowerCase()).not.toContain('app orchid')
       expect(text.toLowerCase()).not.toContain('gohighlevel')

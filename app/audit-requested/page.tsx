@@ -3,9 +3,9 @@ import Link from 'next/link'
 import { LegalPage } from '../LegalPage'
 import legal from '../legal.module.css'
 import { auditConfirmationView } from '@/lib/audit-request/copy'
-import { CONTACT_PHONE_DISPLAY, CONTACT_PHONE_TEL } from '../site'
+import { CONTACT_EMAIL } from '../site'
 
-const TITLE = 'Audit request | DANZUS Holdings LLC'
+const TITLE = 'Audit request | DANZUS Back Office'
 const DESCRIPTION = 'Confirmation for a DANZUS AI visibility audit, report, or Google Business Profile request.'
 
 export const dynamic = 'force-dynamic'
@@ -27,19 +27,15 @@ export default async function AuditRequestedPage({
   const toneClass = view.tone === 'ok' ? legal.notice : view.tone === 'problem' ? legal.problem : undefined
 
   return (
-    <LegalPage kicker="DANZUS Holdings LLC" title={view.heading}>
+    <LegalPage kicker="DANZUS Back Office" title={view.heading}>
       <p className={toneClass} role={view.tone === 'problem' ? 'alert' : 'status'}>
         {view.message}
       </p>
       <p>
-        <Link href="/ai-visibility-audit">Free AI visibility audit</Link>
-        {' · '}
-        <Link href="/are-you-in-chatgpt">$199 report</Link>
-        {' · '}
-        <Link href="/google-business-profile-tune-up">Google Business Profile tune-up</Link>
+        <Link href="/">Back to DANZUS Back Office</Link>
       </p>
       <p>
-        <a href={CONTACT_PHONE_TEL}>Call {CONTACT_PHONE_DISPLAY}</a>
+        <a href={`mailto:${CONTACT_EMAIL}`}>Email {CONTACT_EMAIL}</a>
       </p>
     </LegalPage>
   )

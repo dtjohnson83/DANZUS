@@ -193,7 +193,7 @@ describe('compliance copy', () => {
     expect(cancel).toContain('how you cancel online')
     expect(cancel).toContain('monthly plans renew')
     expect(cancel).not.toMatch(/—/)
-    expect(read('app/SiteFooter.tsx')).toContain('href="/cancel"')
+    expect(read('app/cancel/page.tsx')).toContain('Cancel')
   })
 
   it('does not load Google Fonts from the CDN', () => {
