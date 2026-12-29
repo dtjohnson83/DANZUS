@@ -16,7 +16,7 @@ export function InvoiceDraft() {
           <p className={styles.quoteMeta}>Sample · INV-221</p>
           <p className={styles.draftTo}>To Sam Walsh, Paddington</p>
           <p className={styles.draftBody}>
-            Hi Sam, INV-221 is 7 days overdue. Reply if you need it sent through again.
+            Hi Sam, quick friendly reminder that INV-221 is now 7 days overdue. Reply if you need it sent through again.
           </p>
           <div className={styles.quoteActions}>
             <span className={styles.approve}>Approve</span>

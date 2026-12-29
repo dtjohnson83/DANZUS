@@ -51,11 +51,11 @@ const HOME_FAQS = [
 ] as const
 
 const OFFERS = [
-  { href: '/quote-and-invoice-chasing', title: 'Chasing overdue invoices' },
-  { href: '/quote-and-invoice-chasing#variations', title: 'Written variations' },
-  { href: '/missed-call-text-back', title: 'Missed-call text-back' },
-  { href: '/tradie-websites', title: 'Tradie websites' },
-  { href: '/tradie-software-audit', title: 'Software audit' },
+  { href: '/quote-and-invoice-chasing', title: 'Chasing overdue invoices', line: 'Polite reminders you OK.' },
+  { href: '/quote-and-invoice-chasing#variations', title: 'Written variations', line: 'Extras drafted, ready to sign.' },
+  { href: '/missed-call-text-back', title: 'Missed-call text-back', line: "A quick text when you can't answer." },
+  { href: '/tradie-websites', title: 'Tradie websites', line: 'Simple sites that get calls.' },
+  { href: '/tradie-software-audit', title: 'Software audit', line: 'Check what you pay for.' },
 ] as const
 
 export default function Home() {
@@ -115,7 +115,7 @@ export default function Home() {
           <CrtMonitor />
         </section>
 
-        <section className={`${styles.shell} ${styles.section} ${styles.visualSection}`} id="sample-follow-up" aria-labelledby="sample-title">
+        <section className={`${styles.below} ${styles.section} ${styles.visualSection}`} id="sample-follow-up" aria-labelledby="sample-title">
           <div>
             <h2 id="sample-title">A reminder you can OK.</h2>
             <p className={styles.line}>A sample draft. You tap Approve before it goes out.</p>
@@ -123,8 +123,10 @@ export default function Home() {
           <InvoiceDraft />
         </section>
 
-        <section className={`${styles.shell} ${styles.section}`} id="steps" aria-labelledby="steps-title">
-          <h2 id="steps-title">Three steps. You OK every follow-up.</h2>
+        <section className={`${styles.below} ${styles.section}`} id="steps" aria-labelledby="steps-title">
+          <h2 id="steps-title">
+            Three steps. You OK every <span className={styles.keepTogether}>follow-up.</span>
+          </h2>
           <ol className={styles.stepRow}>
             <li>
               <strong>Job done, invoice sent</strong>
@@ -136,23 +138,34 @@ export default function Home() {
             </li>
             <li>
               <strong>You OK the reminder</strong>
-              <span>Waits for your Approve.</span>
+              <span>Waits for your OK.</span>
             </li>
           </ol>
         </section>
 
-        <section className={`${styles.shell} ${styles.proof}`} aria-label="Industry survey">
+        <section className={`${styles.below} ${styles.proof}`} aria-label="Industry survey">
           <p>
-            In a 2026 ServiceTitan survey of 1,000+ Aussie tradies, 57% named billing and getting paid their top pain.
+            In a{' '}
+            <a
+              href="https://www.servicetitan.com/guides/australian-state-of-the-trades-report-2026"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              2026 ServiceTitan survey
+            </a>{' '}
+            of 1,000+ Aussie tradies, 57% named billing and getting paid their top pain.
           </p>
         </section>
 
-        <section className={`${styles.shell} ${styles.section}`} id="offers" aria-labelledby="offers-title">
+        <section className={`${styles.below} ${styles.section}`} id="offers" aria-labelledby="offers-title">
           <h2 id="offers-title">What we do.</h2>
-          <ul className={styles.offerList}>
+          <ul className={styles.offerGrid}>
             {OFFERS.map((offer) => (
               <li key={offer.href}>
-                <Link href={offer.href}>{offer.title}</Link>
+                <Link className={styles.offerCard} href={offer.href}>
+                  <strong>{offer.title}</strong>
+                  <span>{offer.line}</span>
+                </Link>
               </li>
             ))}
           </ul>
@@ -160,7 +173,7 @@ export default function Home() {
 
         <AboutPeople />
 
-        <section className={`${styles.shell} ${styles.section}`} id="faq" aria-labelledby="faq-title">
+        <section className={`${styles.below} ${styles.section} ${styles.faqSection}`} id="faq" aria-labelledby="faq-title">
           <h2 id="faq-title">Before the free check.</h2>
           <div className={styles.faqList}>
             {HOME_FAQS.map((item) => (
@@ -172,7 +185,7 @@ export default function Home() {
           </div>
         </section>
 
-        <section className={`${styles.shell} ${styles.section}`} id="demo" aria-labelledby="demo-title">
+        <section className={`${styles.below} ${styles.section}`} id="demo" aria-labelledby="demo-title">
           <span id="free-check" />
           <div className={styles.demo}>
             <h2 id="demo-title">Tell us the trade and the suburb.</h2>

@@ -71,6 +71,13 @@
   margin: 0 auto;
 }
 
+.below,
+.page #about {
+  width: min(1040px, calc(100% - 32px));
+  margin-left: auto;
+  margin-right: auto;
+}
+
 .header {
   position: sticky;
   top: 0;
@@ -378,6 +385,18 @@
   max-width: none;
 }
 
+.below .section h2,
+.below .visualSection h2,
+.below h2 {
+  max-width: none;
+}
+
+.below .line,
+.below .proof p,
+.below .faqList {
+  max-width: none;
+}
+
 .workflows {
   display: grid;
   gap: 18px;
@@ -678,30 +697,41 @@
   padding-left: 14px;
 }
 
-.offerList {
-  list-style: none;
-  padding: 0;
-  margin: 0;
-  display: grid;
-  gap: 0;
-}
-
-.offerList li {
-  display: grid;
-  gap: 2px;
-  padding: 12px 0;
-  border-top: 1px solid rgba(20, 22, 20, 0.1);
-}
-
-.offerList a {
-  font-weight: 700;
-  color: var(--bitumen);
+.proof a {
+  color: inherit;
   text-decoration: underline;
   text-underline-offset: 3px;
 }
 
-.offerList span {
+.offerGrid {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+
+.offerCard {
+  display: grid;
+  gap: 4px;
+  min-height: 100%;
+  padding: 14px;
+  border: 1px solid #141614;
+  background: #f3f1eb;
+  color: var(--bitumen);
+  text-decoration: none;
+}
+
+.offerCard strong {
+  font-size: 0.98rem;
+  line-height: 1.3;
+}
+
+.offerCard span {
   color: var(--grey);
+  font-size: 0.9rem;
+  line-height: 1.35;
 }
 
 .faqList {
@@ -1052,13 +1082,13 @@
 }
 
 .page ol:not(.stepRow),
-.page ul:not(.footerList):not(.footerLegal):not(.extraOffers):not(.offerList) {
+.page ul:not(.footerList):not(.footerLegal):not(.extraOffers):not(.offerGrid) {
   padding-left: 1.4rem;
   margin: 0 0 12px;
 }
 
 .page ol:not(.stepRow) li,
-.page ul:not(.footerList):not(.footerLegal):not(.extraOffers):not(.offerList) li {
+.page ul:not(.footerList):not(.footerLegal):not(.extraOffers):not(.offerGrid) li {
   padding-left: 0.2rem;
 }
 
@@ -1159,10 +1189,15 @@
 
   .visualSection {
     display: grid;
-    grid-template-columns: minmax(16rem, 22rem) minmax(260px, 320px);
-    justify-content: start;
-    gap: 36px;
+    grid-template-columns: minmax(0, 1fr) minmax(280px, 340px);
+    justify-content: stretch;
+    gap: 40px;
     align-items: center;
+  }
+
+  .offerGrid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 12px;
   }
 
   .aboutCard {
@@ -1201,6 +1236,17 @@
     display: flex;
     align-items: center;
     justify-content: center;
+  }
+
+  .faqSection {
+    display: grid;
+    grid-template-columns: minmax(220px, 0.75fr) minmax(0, 1.25fr);
+    gap: 28px 40px;
+    align-items: start;
+  }
+
+  .faqSection h2 {
+    margin-bottom: 0;
   }
 }
 
