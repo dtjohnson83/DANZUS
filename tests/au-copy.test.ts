@@ -8,6 +8,7 @@ import { HERO_COPY } from '@/lib/hero-copy'
 const VISIBLE = [
   'app/page.tsx',
   'app/CrtMonitor.tsx',
+  'app/InvoiceDraft.tsx',
   'app/privacy/page.tsx',
   'app/terms/page.tsx',
   'app/cancel/page.tsx',
@@ -44,8 +45,8 @@ describe('Australia Back Office copy audit', () => {
     expect(home).toContain('HERO_COPY')
     expect(HERO_COPY.headline).toBe("Stop spending Friday chasing money you're owed.")
     expect(HERO_COPY.primaryCta).toBe('Get my free overdue invoice check')
-    expect(home).toContain('Knock off on time')
-    expect(home).toContain('No job left hanging')
+    expect(home).toContain('Chasing overdue invoices')
+    expect(home).toContain('Missed-call text-back')
     expect(home).not.toContain('get paid every time')
     expect(home).not.toContain('never chase again')
     expect(home).not.toContain('The office hire maths')
@@ -58,23 +59,31 @@ describe('Australia Back Office copy audit', () => {
     expect(home).toContain('You OK every')
     expect(home).toContain('follow-up')
     expect(home).not.toContain('You OK the follow-ups.')
-    expect(home).toContain('intake form')
-    expect(home).toContain('Google and AI search fixes')
-    expect(home).toContain('software bill audit')
-    expect(home).toContain('About Dan sits here')
+    expect(home).toContain('Tradie websites')
+    expect(home).toContain('Software audit')
+    expect(home).toContain('Dan Johnson')
     expect(home).toContain('written variation')
+    expect(home).toContain('<details')
+    expect(home).toContain('57%')
+    expect(home).not.toContain('About Dan sits here')
     expect(home).not.toContain('written YES by SMS')
     expect(home).not.toContain('Written Variation Sign-Off by Text')
+    expect(HERO_COPY.subhead.split(/\s+/).length).toBeGreaterThanOrEqual(12)
+    expect(HERO_COPY.subhead.split(/\s+/).length).toBeLessThanOrEqual(15)
   })
 
-  it('keeps sample labels out of phone bubbles and aligns the four mockups', () => {
+  it('keeps sample labels on the invoice draft and off live customer claims', () => {
     const home = read('app/page.tsx')
-    expect(home).toContain('SAMPLE_MOBILE')
-    expect(home).toContain('Sample jobs are fictional')
-    expect(home).toContain('INV-221')
-    expect(home).toContain('7 days overdue')
+    const draft = read('app/InvoiceDraft.tsx')
+    expect(draft).toContain('Sample')
+    expect(draft).toContain('INV-221')
+    expect(draft).toContain('7 days overdue')
+    expect(draft).toContain('Approve')
+    expect(draft).toContain('Sam Walsh')
+    expect(home).toContain('InvoiceDraft')
     expect(home).not.toContain('Sam and Claire Walsh')
     expect(home).not.toContain('$2,860')
+    expect(draft).not.toContain('$')
   })
 
   it('aligns SMS disclosures and drops leftover US legal boilerplate', () => {
@@ -91,7 +100,12 @@ describe('Australia Back Office copy audit', () => {
     expect(terms).not.toContain('Sacramento')
     expect(terms).toContain('Setup and monthly care are confirmed in writing before billing starts.')
     expect(terms).toContain('Check your contract and QBCC requirements for variations.')
-    expect(footer).toContain('DANZUS Back Office, Brisbane and SEQ')
+    expect(footer).toContain('SiteBrand')
+    expect(footer).toContain('What we do')
+    expect(read('lib/entity.ts')).toContain('Chasing overdue invoices')
+    expect(footer).toContain('© 2026 DANZUS')
+    expect(footer).not.toContain('DANZUS Back Office, Brisbane and SEQ')
     expect(footer).not.toContain('Operated by DANZUS Holdings LLC')
+    expect(footer).not.toContain('HERO_COPY.primaryCta')
   })
 })

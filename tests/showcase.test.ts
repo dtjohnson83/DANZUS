@@ -55,7 +55,7 @@ describe('sample sites and home extras', () => {
     expect(css).toContain('max-width: 1279px')
     expect(css).toContain('min-width: 1024px')
     expect(css).toContain('.heroMonitor')
-    expect(readFileSync('lib/hero-copy.ts', 'utf8')).toContain('builders, sparkies, plumbers and concreters')
+    expect(readFileSync('app/page.tsx', 'utf8')).toContain('builders, sparkies, plumbers and concreters')
     expect(page).toContain('You OK every')
     expect(page).toContain('follow-up')
     expect(css).toContain('word-spacing: 0.18em')
