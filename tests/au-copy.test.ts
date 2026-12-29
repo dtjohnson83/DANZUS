@@ -3,6 +3,7 @@ import { describe, expect, it } from 'vitest'
 import { FAQS } from '@/lib/site-schema'
 import { SMS_DISCLOSURE } from '@/app/site'
 import { REQUESTER_CALL_REQUEST_TEXT } from '@/lib/call-request/copy'
+import { HERO_COPY } from '@/lib/hero-copy'
 
 const VISIBLE = [
   'app/page.tsx',
@@ -15,6 +16,7 @@ const VISIBLE = [
   'app/layout.tsx',
   'lib/site-schema.ts',
   'lib/call-request/copy.ts',
+  'lib/hero-copy.ts',
   'public/llms.txt',
   'public/llms-full.txt',
 ] as const
@@ -24,13 +26,12 @@ function read(path: string) {
 }
 
 describe('Australia Back Office copy audit', () => {
-  it('keeps visible copy free of em dashes, en dashes, US 916 numbers, and AI wording', () => {
+  it('keeps visible copy free of em dashes, en dashes, US 916 numbers, and banned names', () => {
     for (const path of VISIBLE) {
       const text = read(path)
       expect(text, path).not.toMatch(/—/)
       expect(text, path).not.toMatch(/–/)
       expect(text, path).not.toContain('(916)')
-      expect(text, path).not.toMatch(/\bAI\b/)
       expect(text.toLowerCase(), path).not.toContain('builders and chippies')
       expect(text.toLowerCase(), path).not.toContain('app orchid')
       expect(text.toLowerCase(), path).not.toContain('dimevision')
@@ -38,8 +39,11 @@ describe('Australia Back Office copy audit', () => {
     }
   })
 
-  it('uses Australian spelling, exact super maths, and natural demo copy', () => {
+  it('uses Australian spelling, no DANZUS prices, and the interim hero copy', () => {
     const home = read('app/page.tsx')
+    expect(home).toContain('HERO_COPY')
+    expect(HERO_COPY.headline).toBe('Missed calls cost you jobs. We text them back for you.')
+    expect(HERO_COPY.primaryCta).toBe('Get my free missed-call check')
     expect(home).toContain('The office hire maths')
     expect(home).toContain('A$47,040/yr')
     expect(home).toContain('$5,040')
@@ -47,15 +51,21 @@ describe('Australia Back Office copy audit', () => {
     expect(home).not.toContain('office hire math<')
     expect(home).toContain('Cancel anytime with 30 days')
     expect(home).toContain('No lock-in contracts.')
-    expect(home).toContain('Founding Brisbane clients get a flat monthly rate confirmed on the call.')
+    expect(home).not.toContain('Founding Brisbane clients get a flat monthly rate confirmed on the call.')
     expect(home).toContain('Prefer email? Send a note to')
     expect(home).not.toContain('We will not invent a monthly figure on this page.')
     expect(home).not.toContain('if the form is easier that way')
     expect(home).not.toContain('No mucking around')
     expect(home).not.toContain('show-and-tell')
     expect(home).not.toContain('the arvo')
-    expect(FAQS[0]?.answer).toContain('A$47,040')
+    expect(FAQS[0]?.answer).toContain('flat setup plus a flat monthly care fee')
+    expect(FAQS[0]?.answer).not.toMatch(/\$|A\$/)
     expect(FAQS.map((item) => item.answer).join(' ')).not.toContain('Paddington, Chermside, Redcliffe, and North Lakes')
+    expect(home).toContain('You approve before anything goes out.')
+    expect(home).toContain('Smart Job Intake')
+    expect(home).toContain('Google and AI search fixes')
+    expect(home).toContain('Software Bill Audit')
+    expect(home).toContain('About Dan sits here')
   })
 
   it('keeps sample labels out of phone bubbles and aligns the four mockups', () => {
@@ -98,15 +108,19 @@ describe('Australia Back Office copy audit', () => {
     expect(REQUESTER_CALL_REQUEST_TEXT.length).toBeLessThanOrEqual(160)
     expect(privacy).toContain('SMS_DISCLOSURE')
     expect(terms).toContain('SMS_DISCLOSURE')
-    expect(footer).toContain('SMS_DISCLOSURE')
+    expect(footer).not.toContain('SMS_DISCLOSURE')
     expect(form).toContain('SMS_DISCLOSURE')
     expect(privacy).not.toContain('check the box')
     expect(privacy).not.toContain('under 13')
     expect(terms).not.toContain('(916)')
     expect(terms).not.toContain('Sacramento')
-    expect(terms).toContain('Your monthly AUD rate and start date are confirmed in writing before billing starts.')
+    expect(terms).toContain('Your setup fee and monthly care fee are confirmed in writing before billing starts.')
     expect(terms).not.toContain('by phone')
+    expect(terms).toContain('DANZUS text messages')
+    expect(terms).not.toContain('Text Messaging Program')
     expect(read('app/page.tsx')).not.toContain('2-minute demo')
     expect(read('app/page.tsx')).not.toContain('2-Minute Demo')
+    expect(footer).toContain('DANZUS Back Office, Brisbane and SEQ')
+    expect(footer).not.toContain('Operated by DANZUS Holdings LLC')
   })
 })

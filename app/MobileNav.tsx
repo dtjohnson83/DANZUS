@@ -1,6 +1,7 @@
 'use client'
 
 import { useEffect, useId, useRef, useState } from 'react'
+import { HERO_COPY, SIGNUP_HASH } from '@/lib/hero-copy'
 import styles from './au.module.css'
 
 export function MobileNav({ home = '' }: { home?: string }) {
@@ -75,14 +76,20 @@ export function MobileNav({ home = '' }: { home?: string }) {
         <a href={`${home}#workflows`} data-track="nav_click" data-track-label="Workflows" data-track-location="mobile" onClick={() => setOpen(false)}>
           Workflows
         </a>
-        <a href={`${home}#guarantee`} data-track="nav_click" data-track-label="Sending" data-track-location="mobile" onClick={() => setOpen(false)}>
-          Sending
+        <a href={`${home}#guarantee`} data-track="nav_click" data-track-label="How it works" data-track-location="mobile" onClick={() => setOpen(false)}>
+          How it works
         </a>
         <a href={`${home}#setup`} data-track="nav_click" data-track-label="Setup" data-track-location="mobile" onClick={() => setOpen(false)}>
           Setup
         </a>
-        <a href={`${home}#demo`} data-track="nav_click" data-track-label="Book a demo" data-track-location="mobile" onClick={() => setOpen(false)}>
-          Book a demo
+        <a
+          href={`${home}${SIGNUP_HASH}`}
+          data-track="nav_click"
+          data-track-label={HERO_COPY.primaryCta}
+          data-track-location="mobile"
+          onClick={() => setOpen(false)}
+        >
+          {HERO_COPY.primaryCta}
         </a>
       </nav>
     </>

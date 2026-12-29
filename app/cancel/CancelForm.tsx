@@ -5,7 +5,7 @@ import { flushSync } from 'react-dom'
 import { CONTACT_EMAIL } from '../site'
 import styles from '../au.module.css'
 
-const PLANS = ['DANZUS Back Office founding-client plan'] as const
+const PLANS = ['DANZUS Back Office monthly plan'] as const
 
 export function CancelForm() {
   const [status, setStatus] = useState('')

@@ -1,23 +1,25 @@
 # DANZUS Back Office
 
-DANZUS Back Office is for Brisbane and South East Queensland builders, sparkies,
-plumbers and concreters. The promise is simple: off the tools by 5, not quoting at 9.
+DANZUS Back Office is for Brisbane tradies and South East Queensland builders,
+sparkies, plumbers and concreters. Missed calls get a quick text back. Quotes
+and unpaid invoices are drafted for the tradie to check.
 
-The four workflows are missed-call text-back, voice-note to quote from the ute with
-10% GST, quote and overdue invoice nudges, and written variation sign-off by text.
-A short missed-call text can go out when you cannot answer. Quotes, variations, and
-invoice reminders wait until you check them and tap send.
+The workflows are missed-call text-back, voice-note to quote from the ute with
+10% GST, quote and overdue invoice nudges, and written variation sign-off by
+text. Also offered: a website with a Smart Job Intake form (job details and
+photos up front), Google and AI search fixes, and a Software Bill Audit that
+trims overlapping trade software subscriptions.
 
-Setup is one 45-minute walkthrough of how you quote and chase today. It sits with
-Xero, ServiceM8, Tradify, email, and SMS. A part-time office hire at A$3,500 a
-month is A$42,000 a year. Add 12% super ($5,040) and that is A$47,040 a year.
-Founding Brisbane clients get a flat monthly rate confirmed on the call. Your
-monthly AUD rate and start date are confirmed in writing before billing starts.
+You approve before anything goes out. Setup is one 45-minute walkthrough of how
+you quote and chase today. It sits with Xero, ServiceM8, Tradify, email, and SMS.
 
-Contact: email dan@danzus.co or book at https://danzus.co/#demo.
+Cost depends on which pieces you need. There is a flat setup plus a flat monthly
+care fee, quoted in writing on the free check. No lock-in surprises.
+
+Contact: email dan@danzus.co or ask for a free missed-call check at
+https://danzus.co/#demo.
 LinkedIn: https://linkedin.com/in/danjohnsondata
 Website: https://danzus.co
-Operated by DANZUS Holdings LLC.
 
 Sample jobs on the site are fictional. Demo SMS uses the ACMA fictional mobile
 0491 570 156. Quote samples use Australian dollars and 10% GST.

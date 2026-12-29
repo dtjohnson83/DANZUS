@@ -1,9 +1,10 @@
 import { BRAND_MARK, BRAND_NAME, CONTACT_EMAIL, LINKEDIN_URL, SITE_URL } from '@/app/site'
+import { HERO_COPY } from '@/lib/hero-copy'
 
-export const HOME_TITLE = 'DANZUS Back Office for Brisbane and SEQ trades | danzus.co'
+export const HOME_TITLE = 'Missed-call text-back for Brisbane tradies | DANZUS Back Office'
 
 export const HOME_DESCRIPTION =
-  'DANZUS Back Office helps Brisbane and South East Queensland builders, sparkies, plumbers and concreters get off the tools by 5. Missed-call texts go out when you cannot answer. Quotes, invoice nudges, and variations wait for your OK. Book a demo.'
+  'DANZUS Back Office helps Brisbane tradies and SEQ sparkies, plumbers, builders and concreters. Missed calls get a quick text back. Quotes and unpaid invoices are drafted for you to check. Get a free missed-call check.'
 
 export const SERVICE_AREA = [
   'Brisbane',
@@ -18,7 +19,7 @@ export const FAQS = [
   {
     question: 'What does it cost?',
     answer:
-      'A part-time office hire at A$3,500 a month is A$42,000 a year. Add 12% super ($5,040) and that is A$47,040 a year, before recruitment and leave. Founding Brisbane clients get a flat monthly rate confirmed on the call.',
+      'It depends on which pieces you need. There is a flat setup plus a flat monthly care fee, quoted in writing on the free check. No lock-in surprises.',
   },
   {
     question: 'How long does setup take?',
@@ -28,12 +29,12 @@ export const FAQS = [
   {
     question: 'Does anything go to a client without me?',
     answer:
-      'Only the short missed-call text goes out when you cannot answer. Quotes, variations, and invoice reminders wait until you check them and tap send.',
+      'The short missed-call text can go out when you miss a call on site. Quotes, variations, and invoice reminders wait for you.',
   },
   {
     question: 'Do I need new software?',
     answer:
-      'No. It sits with Xero, ServiceM8, Tradify, email, and SMS. You check drafts on the phone already in your pocket.',
+      "No. It sits with Xero, ServiceM8, Tradify, email, and SMS. You check drafts on the phone already in your pocket.",
   },
   {
     question: 'Which trades is this for?',
@@ -42,8 +43,7 @@ export const FAQS = [
   },
   {
     question: 'How do I start?',
-    answer:
-      'Send details on the form, or email dan@danzus.co. Dan replies within one business day and books a live screen share.',
+    answer: `Ask for a free missed-call check on the form, or email ${CONTACT_EMAIL}. Dan or Kel will be in touch within one business day.`,
   },
 ] as const
 
@@ -73,7 +73,6 @@ function businessNode() {
     logo: `${SITE_URL}${BRAND_MARK}`,
     email: CONTACT_EMAIL,
     description: HOME_DESCRIPTION,
-    priceRange: '$$',
     address: {
       '@type': 'PostalAddress',
       addressLocality: 'Brisbane',
@@ -115,20 +114,32 @@ const SERVICES = [
   },
   {
     name: 'Voice-Note to Quote From the Ute',
-    description:
-      'A 20-second voice note from the ute becomes an itemised quote with 10% GST in minutes. You approve it before it goes out.',
+    description: 'A 20-second voice note from the ute becomes an itemised quote with 10% GST.',
     anchor: '#workflows',
   },
   {
     name: 'Quote and Overdue Invoice Nudges',
-    description:
-      'Polite Day 4 quote check-ins and Day 7 and Day 14 overdue invoice reminders, drafted for you to send.',
+    description: 'Polite Day 4 quote check-ins and Day 7 and Day 14 overdue invoice reminders, drafted for you to send.',
     anchor: '#workflows',
   },
   {
     name: 'Written Variation Sign-Off by Text',
-    description:
-      'Log on-site extras and get a written YES by SMS before starting the extra work.',
+    description: 'Log on-site extras and get a written YES by SMS before starting the extra work.',
+    anchor: '#workflows',
+  },
+  {
+    name: 'Website with Smart Job Intake',
+    description: 'A trade website with a Smart Job Intake form that collects job details and photos up front.',
+    anchor: '#workflows',
+  },
+  {
+    name: 'Google and AI search fixes',
+    description: 'Fixes so your trade business is easier to find on Google and in AI search.',
+    anchor: '#workflows',
+  },
+  {
+    name: 'Software Bill Audit',
+    description: 'A Software Bill Audit that trims overlapping trade software subscriptions.',
     anchor: '#workflows',
   },
 ] as const
@@ -201,3 +212,5 @@ export const PACKAGE_SERVICES = SERVICES
 export function aiHelpPageJsonLd() {
   return siteJsonLd()
 }
+
+export { HERO_COPY }

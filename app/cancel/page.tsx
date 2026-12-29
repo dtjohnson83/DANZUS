@@ -17,13 +17,13 @@ export const metadata: Metadata = {
     title: TITLE,
     description: DESCRIPTION,
     url: '/cancel',
-    images: [{ url: '/og-home.jpg', width: 1200, height: 630, alt: 'DANZUS Back Office' }],
+    images: [{ url: '/og-home.png', width: 1200, height: 630, alt: 'DANZUS Back Office' }],
   },
   twitter: {
     card: 'summary_large_image',
     title: TITLE,
     description: DESCRIPTION,
-    images: ['/og-home.jpg'],
+    images: ['/og-home.png'],
   },
 }
 
@@ -38,8 +38,8 @@ export default function CancelPage() {
         <h2>What renews</h2>
         <ul>
           <li>
-            DANZUS Back Office founding-client plans renew monthly until you cancel. Your monthly AUD rate and start
-            date are confirmed in writing before billing starts.
+            DANZUS Back Office monthly plans renew until you cancel. Your setup fee and monthly care fee are confirmed
+            in writing before billing starts.
           </li>
         </ul>
       </section>

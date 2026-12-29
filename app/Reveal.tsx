@@ -21,8 +21,8 @@ export function Reveal({ children, portion = 0.2 }: { children: ReactNode; porti
     const node = ref.current
     if (!node) return
     if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
-      setOn(true)
-      return
+      const frame = window.requestAnimationFrame(() => setOn(true))
+      return () => window.cancelAnimationFrame(frame)
     }
     const threshold = revealThreshold(portion, node.getBoundingClientRect().height, window.innerHeight)
     const seen = new IntersectionObserver(

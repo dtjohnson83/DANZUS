@@ -11,14 +11,11 @@ export function PrimaryNav({
       <a href={`${home}#workflows`} data-track="nav_click" data-track-label="Workflows" data-track-location="desktop">
         Workflows
       </a>
-      <a href={`${home}#guarantee`} data-track="nav_click" data-track-label="Sending" data-track-location="desktop">
-        Sending
+      <a href={`${home}#guarantee`} data-track="nav_click" data-track-label="How it works" data-track-location="desktop">
+        How it works
       </a>
       <a href={`${home}#setup`} data-track="nav_click" data-track-label="Setup" data-track-location="desktop">
         Setup
-      </a>
-      <a href={`${home}#demo`} data-track="nav_click" data-track-label="Book a demo" data-track-location="desktop">
-        Book a demo
       </a>
     </nav>
   )

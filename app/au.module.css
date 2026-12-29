@@ -247,8 +247,8 @@
 }
 
 .hero h1 {
-  font-size: clamp(2.4rem, 7vw, 4.6rem);
-  max-width: 12ch;
+  font-size: clamp(2.1rem, 5.4vw, 3.6rem);
+  max-width: 16ch;
   margin: 10px 0 16px;
 }
 
@@ -265,6 +265,27 @@
   flex-wrap: wrap;
   gap: 12px;
   margin-top: 22px;
+}
+
+.smallLine {
+  margin-top: 12px;
+  color: var(--grey);
+  font-size: 0.92rem;
+}
+
+.extraOffers {
+  list-style: none;
+  display: grid;
+  gap: 10px;
+  margin-top: 18px;
+}
+
+.extraOffers li {
+  background: var(--workshop);
+  border: 1px solid rgba(20, 22, 20, 0.08);
+  border-radius: 14px;
+  padding: 14px 16px;
+  line-height: 1.45;
 }
 
 .ghost {

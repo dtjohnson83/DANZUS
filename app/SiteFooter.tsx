@@ -1,8 +1,9 @@
 import Link from 'next/link'
 import styles from './au.module.css'
-import { BRAND_MARK, CONTACT_EMAIL, LINKEDIN_URL, SMS_DISCLOSURE } from './site'
+import { BRAND_MARK, CONTACT_EMAIL, LINKEDIN_URL } from './site'
+import { HERO_COPY, SIGNUP_HASH } from '@/lib/hero-copy'
 
-const mailto = `mailto:${CONTACT_EMAIL}?subject=${encodeURIComponent('Book a demo')}`
+const mailto = `mailto:${CONTACT_EMAIL}?subject=${encodeURIComponent('Free missed-call check')}`
 
 export function SiteFooter() {
   return (
@@ -15,16 +16,13 @@ export function SiteFooter() {
             <p className={styles.fine}>Brisbane and South East Queensland</p>
           </div>
         </div>
-        <p className={styles.fine}>
-          Operated by DANZUS Holdings LLC. Missed-call texts can go out when you cannot answer. Quotes, variations, and
-          invoice reminders wait for your OK.
-        </p>
+        <p className={styles.fine}>DANZUS Back Office, Brisbane and SEQ</p>
         <ul className={styles.footerLinks}>
           <li>
             <a href={mailto}>{CONTACT_EMAIL}</a>
           </li>
           <li>
-            <a href="#demo">Book a demo</a>
+            <a href={SIGNUP_HASH}>{HERO_COPY.primaryCta}</a>
           </li>
           <li>
             <a
@@ -47,7 +45,6 @@ export function SiteFooter() {
             <Link href="/cancel">Cancel</Link>
           </li>
         </ul>
-        <p className={styles.smsNote}>{SMS_DISCLOSURE}</p>
         <p className={styles.fine}>© 2026 DANZUS Holdings LLC</p>
       </div>
     </footer>

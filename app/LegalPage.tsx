@@ -5,6 +5,7 @@ import styles from './au.module.css'
 import { SiteFooter } from './SiteFooter'
 import { SiteHeader } from './SiteHeader'
 import { BRAND_MARK } from './site'
+import { HERO_COPY, SIGNUP_HREF } from '@/lib/hero-copy'
 
 export function LegalPage({
   kicker,
@@ -24,14 +25,14 @@ export function LegalPage({
         <div className={styles.shell}>
           <div className={styles.headerInner}>
             <Link className={styles.brand} href="/" aria-label="DANZUS Back Office home">
-              <img src={BRAND_MARK} alt="" width={44} height={44} />
+              <img src={BRAND_MARK} alt="DANZUS Back Office" width={44} height={44} />
               <span className={styles.brandText}>
                 <span className={styles.brandName}>DANZUS Back Office</span>
                 <span className={styles.brandPlace}>Brisbane and SEQ</span>
               </span>
             </Link>
-            <a className={styles.headerCta} href="/#demo">
-              Book a demo
+            <a className={styles.headerCta} href={SIGNUP_HREF}>
+              {HERO_COPY.primaryCta}
             </a>
           </div>
         </div>

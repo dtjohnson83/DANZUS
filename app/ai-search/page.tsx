@@ -160,7 +160,7 @@ export default function AiSearchPage() {
           <h1>If AI does not name you, you do not get the call.</h1>
           <p className={styles.lede}>
             When people ask ChatGPT or Google for a plumber, a welder, or a salon nearby, the answer names a few shops.
-            Here's how ready your website is to be one of them.
+            Here&apos;s how ready your website is to be one of them.
           </p>
         </header>
 

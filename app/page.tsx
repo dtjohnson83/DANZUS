@@ -7,7 +7,8 @@ import { MobileNav } from './MobileNav'
 import { PrimaryNav } from './PrimaryNav'
 import { SiteFooter } from './SiteFooter'
 import { SiteHeader } from './SiteHeader'
-import { BRAND_MARK, BRAND_NAME, SAMPLE_MOBILE, SERVICE_AREA_LABEL, SITE_URL } from './site'
+import { BRAND_MARK, BRAND_NAME, SAMPLE_MOBILE, SITE_URL } from './site'
+import { HERO_COPY, SIGNUP_HASH } from '@/lib/hero-copy'
 import { FAQS, HOME_DESCRIPTION, HOME_TITLE, siteJsonLd } from '@/lib/site-schema'
 import styles from './au.module.css'
 
@@ -16,7 +17,7 @@ export const metadata: Metadata = {
   description: HOME_DESCRIPTION,
   keywords: [
     'DANZUS Back Office',
-    'Brisbane tradie back office',
+    'Brisbane tradies',
     'South East Queensland builders',
     'missed call text back Brisbane',
     'tradie quoting Brisbane',
@@ -30,13 +31,13 @@ export const metadata: Metadata = {
     siteName: BRAND_NAME,
     title: HOME_TITLE,
     description: HOME_DESCRIPTION,
-    images: [{ url: '/og-home.jpg', width: 1200, height: 630, alt: 'DANZUS Back Office for Brisbane and SEQ trades' }],
+    images: [{ url: '/og-home.png', width: 1200, height: 630, alt: 'DANZUS Back Office for Brisbane tradies' }],
   },
   twitter: {
     card: 'summary_large_image',
     title: HOME_TITLE,
     description: HOME_DESCRIPTION,
-    images: ['/og-home.jpg'],
+    images: ['/og-home.png'],
   },
 }
 
@@ -84,7 +85,7 @@ export default function Home() {
         <div className={styles.shell}>
           <div className={styles.headerInner}>
             <Link className={styles.brand} href="/" aria-label="DANZUS Back Office home">
-              <img src={BRAND_MARK} alt="" width={44} height={44} />
+              <img src={BRAND_MARK} alt="DANZUS Back Office" width={44} height={44} />
               <span className={styles.brandText}>
                 <span className={styles.brandName}>DANZUS Back Office</span>
                 <span className={styles.brandPlace}>Brisbane and SEQ</span>
@@ -92,8 +93,14 @@ export default function Home() {
             </Link>
             <PrimaryNav />
             <MobileNav />
-            <a className={styles.headerCta} href="#demo" data-track="cta_click" data-track-label="Book a demo" data-track-section="nav">
-              Book a demo
+            <a
+              className={styles.headerCta}
+              href={SIGNUP_HASH}
+              data-track="cta_click"
+              data-track-label={HERO_COPY.primaryCta}
+              data-track-section="nav"
+            >
+              {HERO_COPY.primaryCta}
             </a>
           </div>
         </div>
@@ -102,20 +109,24 @@ export default function Home() {
       <main id="content">
         <section className={`${styles.shell} ${styles.hero}`} aria-labelledby="hero-title">
           <div>
-            <p className={styles.kicker}>{SERVICE_AREA_LABEL} trades</p>
-            <h1 id="hero-title">Off the tools by 5, not quoting at 9.</h1>
-            <p className={styles.lead}>
-              For builders, sparkies, plumbers and concreters. Missed-call texts go out when you cannot answer. Quotes,
-              invoice nudges, and variations are drafted for you to check on your phone.
-            </p>
+            <p className={styles.kicker}>{HERO_COPY.eyebrow}</p>
+            <h1 id="hero-title">{HERO_COPY.headline}</h1>
+            <p className={styles.lead}>{HERO_COPY.subhead}</p>
             <div className={styles.heroActions}>
-              <a className={styles.primary} href="#demo" data-track="cta_click" data-track-label="Book a quick demo" data-track-section="hero">
-                Book a quick demo
+              <a
+                className={styles.primary}
+                href={SIGNUP_HASH}
+                data-track="cta_click"
+                data-track-label={HERO_COPY.primaryCta}
+                data-track-section="hero"
+              >
+                {HERO_COPY.primaryCta}
               </a>
               <a className={styles.ghost} href="#workflows">
-                See how it works
+                {HERO_COPY.secondaryCta}
               </a>
             </div>
+            <p className={styles.smallLine}>{HERO_COPY.smallLine}</p>
           </div>
           <figure className={styles.heroPhoto}>
             <Image
@@ -131,7 +142,7 @@ export default function Home() {
         </section>
 
         <section className={`${styles.shell} ${styles.section}`} id="workflows" aria-labelledby="workflows-title">
-          <p className={styles.label}>Four workflows</p>
+          <p className={styles.label}>What we handle</p>
           <h2 id="workflows-title">The jobs that usually wait until knock-off.</h2>
           <div className={styles.workflows}>
             <article className={styles.card}>
@@ -147,17 +158,14 @@ export default function Home() {
                   Sorry I missed you. This is Reid Frame Co. What suburb is the job in, and what do you need looked at?
                 </p>
                 <p className={styles.bubbleMe}>Paddington. Looking at a new rear deck, about 24 square metres, with a roof over it.</p>
-                <p className={styles.bubbleThem}>Got it. I will text a time once I am off the tools.</p>
+                <p className={styles.bubbleThem}>Got it. I&apos;ll text a time once I&apos;m off the tools.</p>
               </PhoneShell>
             </article>
 
             <article className={styles.card}>
               <div>
                 <h3>Voice-Note to Quote From the Ute</h3>
-                <p>
-                  Leave a 20-second voice note from the ute. It comes back as an itemised quote with 10% GST, ready for
-                  you to approve before it goes out.
-                </p>
+                <p>Leave a 20-second voice note from the ute. It comes back as an itemised quote with 10% GST.</p>
               </div>
               <PhoneShell time="4:42 PM" battery="74%">
                 <div className={styles.quoteCard}>
@@ -200,10 +208,7 @@ export default function Home() {
             <article className={styles.card}>
               <div>
                 <h3>Quote and Overdue Invoice Nudges</h3>
-                <p>
-                  Day 4 quote check-ins stay polite. Day 7 and Day 14 overdue invoice reminders are drafted in plain
-                  English, then wait for your OK.
-                </p>
+                <p>Day 4 quote check-ins stay polite. Day 7 and Day 14 overdue invoice reminders are drafted in plain English.</p>
               </div>
               <PhoneShell time="8:05 AM" battery="62%">
                 <div className={styles.nudgeList}>
@@ -226,10 +231,7 @@ export default function Home() {
             <article className={styles.card}>
               <div>
                 <h3>Written Variation Sign-Off by Text</h3>
-                <p>
-                  Log the on-site extra, send the draft after you approve it, and get a written YES by SMS before you
-                  start the extra work.
-                </p>
+                <p>Log the on-site extra, send the draft, and get a written YES by SMS before you start the extra work.</p>
               </div>
               <PhoneShell time="11:28 AM" battery="48%">
                 <div className={styles.variation}>
@@ -247,20 +249,32 @@ export default function Home() {
               </PhoneShell>
             </article>
           </div>
+          <ul className={styles.extraOffers}>
+            <li>
+              <strong>Website with a Smart Job Intake form.</strong> Job details and photos up front.
+            </li>
+            <li>
+              <strong>Google and AI search fixes.</strong> So locals can find you when they search.
+            </li>
+            <li>
+              <strong>Software Bill Audit.</strong> Trims overlapping trade software subscriptions.
+            </li>
+          </ul>
           <p className={styles.sampleNote}>
             Sample jobs are fictional. Demo texts use the ACMA sample mobile {SAMPLE_MOBILE}. Quote figures use Australian
             dollars and 10% GST.
           </p>
         </section>
 
+        {/* About Dan sits here, after the workflows. */}
+
         <section className={`${styles.shell} ${styles.section}`} id="guarantee" aria-labelledby="guarantee-title">
           <div className={styles.guarantee}>
-            <p className={styles.label}>How sending works</p>
-            <h2 id="guarantee-title">You stay in charge of what goes out.</h2>
+            <p className={styles.label}>How it works</p>
+            <h2 id="guarantee-title">You approve before anything goes out.</h2>
             <p className={styles.line}>
-              When you miss a call on site, a short text goes back so the job does not go cold. Every quote, variation,
-              and invoice reminder waits until you check it and tap send. Cancel anytime with 30 days&apos; notice. No
-              lock-in contracts.
+              When you miss a call on site, a short text goes back so the job doesn&apos;t go cold. Quotes, variations, and
+              invoice reminders wait until you check them. Cancel anytime with 30 days&apos; notice. No lock-in contracts.
             </p>
           </div>
         </section>
@@ -282,19 +296,16 @@ export default function Home() {
                 <p className={styles.label}>DANZUS Back Office</p>
                 <p>
                   Built around how you already work: Xero, ServiceM8, Tradify, email, and SMS. One 45-minute walkthrough
-                  of how you quote and chase today. Founding-client pricing is confirmed on the call.
+                  of how you quote and chase today.
                 </p>
               </div>
             </div>
-            <p className={styles.fine} style={{ marginTop: 16 }}>
-              Founding Brisbane clients get a flat monthly rate confirmed on the call.
-            </p>
           </div>
         </section>
 
         <section className={`${styles.shell} ${styles.section}`} id="faq" aria-labelledby="faq-title">
           <p className={styles.label}>Questions</p>
-          <h2 id="faq-title">Before the demo.</h2>
+          <h2 id="faq-title">Before the free check.</h2>
           <div className={styles.faq}>
             {FAQS.map((item) => (
               <article key={item.question}>
@@ -307,14 +318,13 @@ export default function Home() {
 
         <section className={`${styles.shell} ${styles.section}`} id="demo" aria-labelledby="demo-title">
           <div className={styles.demo}>
-            <p className={styles.label}>Book a demo</p>
-            <h2 id="demo-title">See it on a live screen share.</h2>
+            <p className={styles.label}>Free missed-call check</p>
+            <h2 id="demo-title">Tell us the trade and the suburb.</h2>
             <p className={styles.line}>
-              Tell Dan the trade and the suburb. He will show the drafts on a phone-sized screen and talk through
-              founding-client pricing. Prefer email? Send a note to{' '}
+              Leave your name, trade, suburb, and mobile. Prefer email? Send a note to{' '}
               <a href="mailto:dan@danzus.co">dan@danzus.co</a>.
             </p>
-            <ContactForm defaultWorkflow="The full Back Office setup" section="demo" />
+            <ContactForm section="demo" />
           </div>
         </section>
       </main>

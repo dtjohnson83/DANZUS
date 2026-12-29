@@ -1,3 +1,5 @@
+import Link from 'next/link'
+
 export default function NotFound() {
   return (
     <div
@@ -26,7 +28,7 @@ export default function NotFound() {
         404
       </h1>
       <p style={{ color: '#555B56', fontSize: '16px' }}>Page not found.</p>
-      <a
+      <Link
         href="/"
         style={{
           marginTop: '32px',
@@ -36,7 +38,7 @@ export default function NotFound() {
         }}
       >
         Return home
-      </a>
+      </Link>
     </div>
   )
 }

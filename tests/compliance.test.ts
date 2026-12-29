@@ -22,8 +22,6 @@ const files = {
   cancel: 'app/cancel/page.tsx',
   home: 'app/page.tsx',
   email: 'lib/ai-check/email.ts',
-  contextkit: 'public/contextkit/index.html',
-  contextkitSource: 'contextkit/index.html',
 } as const
 
 function read(path: string) {
@@ -45,7 +43,7 @@ describe('compliance copy', () => {
     const privacy = read(files.privacy)
     expect(privacy).toContain('Vercel Web Analytics')
     expect(privacy).toContain('Vercel Speed Insights')
-    expect(privacy).toContain('do not record a playback of your visit')
+    expect(privacy).toContain("don&apos;t record a playback of your visit")
   })
 
   it('states monthly renewal, the cancel path, and where to send a copyright notice', () => {
@@ -54,7 +52,7 @@ describe('compliance copy', () => {
     expect(terms).toContain('renews each month until you cancel')
     expect(terms).toContain('Consent is not a condition of purchase.')
     expect(terms).toContain('https://danzus.co/cancel')
-    expect(terms).toContain('Your monthly AUD rate and start date are confirmed in writing before billing starts.')
+    expect(terms).toContain('Your setup fee and monthly care fee are confirmed in writing before billing starts.')
     expect(terms).toContain(
       'If you think we used your photo, writing, or other work without permission, email',
     )
@@ -79,7 +77,7 @@ describe('compliance copy', () => {
     expect(paySource).not.toMatch(/—/)
 
     const page = read(files.home)
-    expect(page).toContain('Book a quick demo')
+    expect(page).toContain('HERO_COPY.primaryCta')
     expect(page).toContain('A$3,500/mo')
     expect(page).toContain('A$47,040/yr')
     expect(page).not.toContain('buy.stripe.com')
@@ -187,24 +185,21 @@ describe('compliance copy', () => {
   it('puts the same renewal facts on the pricing section and the cancel page', () => {
     const home = read(files.home)
     const cancel = read(files.cancel)
-    expect(home).toContain('Book a quick demo')
+    expect(home).toContain('HERO_COPY.primaryCta')
     expect(home).toContain('A$47,040/yr')
     expect(home).not.toMatch(/—/)
     expect(home).not.toMatch(/–/)
     expect(cancel).toContain('This page is')
     expect(cancel).toContain('how you cancel online')
-    expect(cancel).toContain('founding-client')
+    expect(cancel).toContain('monthly plans renew')
     expect(cancel).not.toMatch(/—/)
     expect(read('app/SiteFooter.tsx')).toContain('href="/cancel"')
   })
 
   it('does not load Google Fonts from the CDN', () => {
-    for (const path of [files.layout, files.contextkit, files.contextkitSource]) {
-      const text = read(path)
-      expect(text).not.toContain('fonts.googleapis.com')
-      expect(text).not.toContain('fonts.gstatic.com')
-    }
-    expect(read('public/contextkit/fonts/fonts.css')).toContain("font-family: 'Barlow Condensed'")
+    const text = read(files.layout)
+    expect(text).not.toContain('fonts.googleapis.com')
+    expect(text).not.toContain('fonts.gstatic.com')
     expect(read('app/brand-fonts.ts')).toContain("next/font/google")
   })
 

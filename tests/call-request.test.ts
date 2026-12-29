@@ -20,11 +20,9 @@ const ID = '11111111-1111-4111-8111-111111111111'
 function fields(extra: Record<string, string> = {}) {
   return {
     name: 'Ada Lovelace',
-    business: 'North Side Plumbing',
-    email: 'ada@example.com',
-    phone: '(916) 555-0100',
-    workflow: 'Missed-call text-back',
-    details: 'The missed calls pile up.',
+    trade: 'Plumber',
+    suburb: 'Paddington',
+    phone: '0412 345 678',
     page: 'https://danzus.co/?utm=1#about',
     ...extra,
   }
@@ -98,11 +96,13 @@ describe('handleCallRequest', () => {
     expect(harness.saved[0]).toMatchObject({
       id: ID,
       name: 'Ada Lovelace',
-      phone: '+19165550100',
-      business: 'North Side Plumbing',
-      email: 'ada@example.com',
-      workflow: 'Missed-call text-back',
-      message: 'The missed calls pile up.',
+      phone: '+61412345678',
+      trade: 'Plumber',
+      suburb: 'Paddington',
+      business: 'Plumber, Paddington',
+      email: '',
+      workflow: 'Free missed-call check',
+      message: 'Suburb: Paddington',
       smsConsent: true,
       pageUrl: 'https://danzus.co/#about',
       createdAt: '2026-12-06T19:00:00.000Z',
@@ -120,8 +120,9 @@ describe('handleCallRequest', () => {
   it('rejects a bad phone, a bad email, and a cross-site post', async () => {
     const harness = deps()
     expect((await handleCallRequest(formData(fields({ phone: 'nope' })), harness.deps)).type).toBe('invalid')
-    expect((await handleCallRequest(formData(fields({ email: 'not-an-email' })), harness.deps)).type).toBe('invalid')
-    expect((await handleCallRequest(formData(fields({ workflow: 'Something else' })), harness.deps)).type).toBe('invalid')
+    expect((await handleCallRequest(formData(fields({ trade: 'Something else' })), harness.deps)).type).toBe('invalid')
+    expect((await handleCallRequest(formData(fields({ suburb: '' })), harness.deps)).type).toBe('invalid')
+    expect((await handleCallRequest(formData(fields({ phone: '07 3123 4567' })), harness.deps)).type).toBe('invalid')
     const cross = deps({ origin: 'https://evil.test', referer: 'https://evil.test/' })
     expect((await handleCallRequest(formData(fields()), cross.deps)).type).toBe('rejected')
     expect(harness.saved).toHaveLength(0)
@@ -133,10 +134,10 @@ describe('handleCallRequest', () => {
     const allow = (key: string, limit: number, now: number) => allowCallRequest(log, key, limit, now)
     const ip = deps({ allow, ipKey: 'same' })
     for (let i = 0; i < 8; i += 1) {
-      const result = await handleCallRequest(formData(fields({ phone: `916555010${i}` })), ip.deps)
+      const result = await handleCallRequest(formData(fields({ phone: `041234567${i}` })), ip.deps)
       expect(result.type).toBe('saved')
     }
-    expect((await handleCallRequest(formData(fields({ phone: '9165550199' })), ip.deps)).type).toBe('limited')
+    expect((await handleCallRequest(formData(fields({ phone: '0412345699' })), ip.deps)).type).toBe('limited')
 
     const phones: HitLog = new Map()
     const phoneDeps = deps({
@@ -186,11 +187,13 @@ describe('call request notices', () => {
   const record: CallRequest = {
     id: ID,
     name: 'Ada Lovelace',
-    phone: '+19165550100',
-    business: 'North Side Plumbing',
-    email: 'ada@example.com',
-    workflow: 'Missed-call text-back',
-    message: 'The missed calls pile up.',
+    phone: '+61412345678',
+    trade: 'Plumber',
+    suburb: 'Paddington',
+    business: 'Plumber, Paddington',
+    email: '',
+    workflow: 'Free missed-call check',
+    message: 'Suburb: Paddington',
     smsConsent: true,
     pageUrl: 'https://danzus.co/#about',
     createdAt: '2026-12-06T19:00:00.000Z',
@@ -198,8 +201,10 @@ describe('call request notices', () => {
 
   it('emails Dan the saved fields and keeps texts optional', async () => {
     const email = callRequestEmailContent(record)
-    expect(email.subject).toBe('Call back request: North Side Plumbing')
+    expect(email.subject).toBe('Free check request: Plumber')
     expect(email.text).toContain('Name: Ada Lovelace')
+    expect(email.text).toContain('Trade: Plumber')
+    expect(email.text).toContain('Suburb: Paddington')
     expect(email.text).toContain('SMS consent: yes')
     expect(email.text).toContain('Page: https://danzus.co/#about')
     expect(email.text).not.toMatch(/—/)
@@ -211,7 +216,7 @@ describe('call request notices', () => {
     await deliverCallRequest(record, delivery({ smsEnabled: true, texts }))
     expect(texts).toHaveLength(2)
     expect(texts[0]).toContain('Ada Lovelace')
-    expect(texts[0]).toContain('555-0100')
+    expect(texts[0]).toContain('0412 345 678')
     expect(texts[0].length).toBeLessThanOrEqual(320)
     expect(texts[1]).toBe(REQUESTER_CALL_REQUEST_TEXT)
     expect(texts[1]).toContain('Reply STOP')
@@ -279,22 +284,26 @@ describe('call request form copy', () => {
     const form = readFileSync('app/ContactForm.tsx', 'utf8')
     expect(form).toContain('method="post"')
     expect(form).toContain('action="/api/call-request"')
-    expect(form).toContain('Send details')
+    expect(form).toContain('FORM_SUBMIT_LABEL')
     expect(form).toContain('name="companyWebsite"')
     expect(form).toContain('name="phone"')
+    expect(form).toContain('name="trade"')
+    expect(form).toContain('name="suburb"')
     expect(form).toContain('required')
     expect(form).not.toContain('Book a free call')
     expect(form).not.toContain('mailto:')
     expect(form).not.toContain('Nothing is stored')
+    expect(form).not.toContain('name="email"')
+    expect(form).not.toContain('name="business"')
     expect(form).not.toMatch(/—/)
 
     const home = readFileSync('app/page.tsx', 'utf8')
-    expect(home).toContain('Book a quick demo')
+    expect(home).toContain('HERO_COPY.primaryCta')
     expect(home).not.toContain('A number on the form is optional.')
 
     const privacy = readFileSync('app/privacy/page.tsx', 'utf8').replace(/\s+/g, ' ')
     expect(privacy).toContain(
-      'If you use the demo form, we keep your name, business, email, phone, and what you wrote, along with the time you sent it and the page address it came from.',
+      'If you use the free-check form, we keep your name, trade, suburb, and mobile, along with the time you sent it and the page address it came from.',
     )
     expect(privacy).not.toMatch(/—/)
   })
