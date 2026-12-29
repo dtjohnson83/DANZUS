@@ -68,7 +68,7 @@ export default function QuoteAndInvoiceChasingPage() {
 
       <h2>Quote follow-up</h2>
       <p>
-        Day 2 and Day 5 style check-ins stay polite. See the{' '}
+        Polite check-ins on day 2 and day 5. See the{' '}
         <Link href="/guides/quote-follow-up-templates">quote follow-up templates</Link>.
       </p>
 

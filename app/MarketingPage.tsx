@@ -73,7 +73,7 @@ export function MarketingPage({
         </section>
         <section className={`${styles.section} ${styles.demo}`} aria-labelledby="cta-title">
           <p className={styles.label}>Free check</p>
-          <h2 id="cta-title">Start with the free missed-call check.</h2>
+          <h2 id="cta-title">Start with the free overdue invoice check.</h2>
           <p className={styles.line}>Tell us your name, trade, suburb and mobile. Dan gets back to you within one business day.</p>
           <p className={styles.heroActions}>
             <a className={styles.primary} href={SIGNUP_HREF}>

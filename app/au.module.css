@@ -822,6 +822,11 @@
   padding: 16px;
 }
 
+.faq article {
+  padding-left: 0;
+  padding-right: 0;
+}
+
 .mathItem strong,
 .money {
   font-family: var(--mono);

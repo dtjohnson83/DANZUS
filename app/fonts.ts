@@ -1,7 +1,7 @@
 import localFont from 'next/font/local'
 
 /** Display face for leftover offer pages. Mapped to Archivo. */
-export const condensed = localFont({
+export const archivo = localFont({
   src: './fonts/archivo-latin.woff2',
   weight: '100 900',
   display: 'swap',
@@ -10,7 +10,7 @@ export const condensed = localFont({
 })
 
 /** Body face for leftover offer pages. Mapped to IBM Plex Sans. */
-export const sans = localFont({
+export const plexSans = localFont({
   src: './fonts/ibm-plex-sans-latin.woff2',
   weight: '400 700',
   display: 'swap',

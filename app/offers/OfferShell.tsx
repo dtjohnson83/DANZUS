@@ -6,7 +6,7 @@ import { PrimaryNav } from '../PrimaryNav'
 import { SiteFooter } from '../SiteFooter'
 import { SiteHeader } from '../SiteHeader'
 import { SmsDisclosure } from '../SmsDisclosure'
-import { condensed, sans } from '../fonts'
+import { archivo, plexSans } from '../fonts'
 import home from '../home.module.css'
 import {
   CONTACT_EMAIL,
@@ -22,7 +22,7 @@ const mailto = `mailto:${CONTACT_EMAIL}`
 
 export function OfferShell({ children }: { children: ReactNode }) {
   return (
-    <div className={`${home.page} ${styles.page} danzus-page ${condensed.variable} ${sans.variable}`}>
+    <div className={`${home.page} ${styles.page} danzus-page ${archivo.variable} ${plexSans.variable}`}>
       <a className={home.skip} href="#content">
         Skip to content
       </a>
