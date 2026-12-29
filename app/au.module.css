@@ -72,9 +72,9 @@
 }
 
 .below,
-.page #about {
+.footer .shell {
   width: min(1040px, calc(100% - 32px));
-  margin-left: auto;
+  margin-left: max(16px, calc((100% - min(1120px, 100% - 32px)) / 2));
   margin-right: auto;
 }
 
@@ -379,6 +379,11 @@
   font-size: clamp(1.8rem, 4vw, 2.8rem);
   margin: 0 0 14px;
   max-width: 22ch;
+  text-wrap: balance;
+}
+
+.stepRow strong {
+  text-wrap: balance;
 }
 
 #steps-title {

@@ -117,7 +117,9 @@ export default function Home() {
 
         <section className={`${styles.below} ${styles.section} ${styles.visualSection}`} id="sample-follow-up" aria-labelledby="sample-title">
           <div>
-            <h2 id="sample-title">A reminder you can OK.</h2>
+            <h2 id="sample-title">
+              A reminder you <span className={styles.keepTogether}>can OK.</span>
+            </h2>
             <p className={styles.line}>A sample draft. You tap Approve before it goes out.</p>
           </div>
           <InvoiceDraft />

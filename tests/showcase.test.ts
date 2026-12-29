@@ -60,6 +60,8 @@ describe('sample sites and home extras', () => {
     expect(page).toContain('keepTogether')
     expect(css).toContain('white-space: nowrap')
     expect(css).toContain('min(1040px')
+    expect(css).toContain('text-wrap: balance')
+    expect(page).toContain('can OK.')
     expect(css).toContain('.crtSorted')
     expect(css).toContain('opacity: 1')
     expect(readFileSync('app/CrtMonitor.tsx', 'utf8')).toContain('SORTED_PATH')
