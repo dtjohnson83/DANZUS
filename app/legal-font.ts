@@ -1,11 +1,11 @@
-import { Inter } from 'next/font/google'
+import localFont from 'next/font/local'
 
-/** Optical-size Inter for the legal pages. */
-export const display = Inter({
-  subsets: ['latin'],
+/** Inter for the legal pages. */
+export const display = localFont({
+  src: './fonts/inter-400.woff2',
+  weight: '400',
   display: 'swap',
   preload: true,
-  axes: ['opsz'],
   variable: '--font-display',
-  adjustFontFallback: true,
+  adjustFontFallback: 'Arial',
 })

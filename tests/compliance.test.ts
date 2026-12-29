@@ -200,7 +200,8 @@ describe('compliance copy', () => {
     const text = read(files.layout)
     expect(text).not.toContain('fonts.googleapis.com')
     expect(text).not.toContain('fonts.gstatic.com')
-    expect(read('app/brand-fonts.ts')).toContain("next/font/google")
+    expect(read('app/brand-fonts.ts')).toContain("next/font/local")
+    expect(read('app/brand-fonts.ts')).not.toContain("next/font/google")
   })
 
   it('keeps STOP on the missed-call text', () => {
