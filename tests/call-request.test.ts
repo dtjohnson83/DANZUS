@@ -1,6 +1,6 @@
 import { readFileSync } from 'node:fs'
 import { describe, expect, it, vi } from 'vitest'
-import { confirmationView, CALL_REQUEST_SUCCESS, REQUESTER_CALL_REQUEST_TEXT, messageForCode } from '@/lib/call-request/copy'
+import { confirmationView, CALL_REQUEST_HINT, CALL_REQUEST_SUCCESS, REQUESTER_CALL_REQUEST_TEXT, messageForCode } from '@/lib/call-request/copy'
 import { callRequestResponse, handleCallRequest, type SubmitDeps, type SubmitResult } from '@/lib/call-request/handle'
 import { allowCallRequest, type HitLog } from '@/lib/call-request/limit'
 import {
@@ -172,6 +172,10 @@ describe('call request responses', () => {
     expect(failed.status).toBe(500)
     expect(await failed.json()).toEqual({ ok: false, code: 'error' })
     expect(messageForCode('error', false)).toContain('dan@danzus.co')
+    expect(CALL_REQUEST_SUCCESS).toBe('Dan will be in touch within one business day.')
+    expect(CALL_REQUEST_HINT).toBe('Dan will be in touch within one business day.')
+    expect(CALL_REQUEST_SUCCESS).not.toContain('Kel')
+    expect(CALL_REQUEST_HINT).not.toContain('Kel')
     expect(messageForCode('saved', true)).toBe(CALL_REQUEST_SUCCESS)
 
     const page = responseFor({ type: 'saved', record: null }, 'text/html')

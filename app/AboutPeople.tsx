@@ -63,7 +63,7 @@ export function AboutPeople({ people = ABOUT_PEOPLE }: { people?: readonly About
   if (people.length === 0) return null
 
   return (
-    <section className={`${styles.shell} ${styles.section}`} id="about" aria-labelledby="about-title">
+    <section className={`${styles.below} ${styles.section}`} id="about" aria-labelledby="about-title">
       <p className={styles.label}>About Dan</p>
       <h2 id="about-title">The person you will talk to.</h2>
       <div className={styles.aboutList} data-count={people.length}>

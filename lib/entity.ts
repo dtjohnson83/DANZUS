@@ -21,3 +21,23 @@ export const AREA_LINKS = [
   { href: '/brisbane-seq', label: 'Brisbane and SEQ' },
   { href: ABOUT_HREF, label: 'About' },
 ] as const
+
+/** Short footer labels. Schema and llms.txt keep the longer SERVICE_LINKS names. */
+export const FOOTER_OFFER_LINKS = [
+  { href: '/quote-and-invoice-chasing', label: 'Chasing overdue invoices' },
+  { href: '/quote-and-invoice-chasing#variations', label: 'Written variations' },
+  { href: '/missed-call-text-back', label: 'Missed-call text back' },
+  { href: '/tradie-websites', label: 'Tradie websites' },
+] as const
+
+export const FOOTER_GUIDE_LINKS = [
+  { href: '/guides/chase-unpaid-invoices-tradie', label: 'Unpaid invoices' },
+  { href: '/guides/quote-follow-up-templates', label: 'Quote templates' },
+  { href: '/guides/auto-reply-missed-calls-iphone-android', label: 'Missed-call replies' },
+] as const
+
+export const FOOTER_SITE_LINKS = [
+  { href: ABOUT_HREF, label: 'About' },
+  { href: '/tradies', label: "Who it's for" },
+  { href: '/brisbane-seq', label: 'Areas' },
+] as const

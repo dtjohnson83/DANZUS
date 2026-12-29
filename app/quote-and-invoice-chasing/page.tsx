@@ -78,14 +78,17 @@ export default function QuoteAndInvoiceChasingPage() {
         <Link href="/guides/chase-unpaid-invoices-tradie">how to chase unpaid invoices</Link>.
       </p>
 
-      <h2>Extras in writing</h2>
+      <h2 id="variations">Extras in writing</h2>
       <p>
         Log the on-site extra and get a written variation draft with the details, price change and date, ready for you to
         send and keep on file. Check your contract and QBCC requirements for variations.
       </p>
 
       <h2>Works with the tools you already use</h2>
-      <p>It sits alongside Xero, ServiceM8 and Tradify.</p>
+      <p>
+        Setup is one walkthrough of how you invoice and follow up today, using Xero, ServiceM8, Tradify, email and SMS.
+        You keep the tools you already use.
+      </p>
       <p>
         Related: <Link href="/missed-call-text-back">missed call text back</Link>,{' '}
         <Link href="/tradie-software-audit">tradie software audit</Link>, and <Link href="/tradies">who it&apos;s for</Link>.

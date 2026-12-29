@@ -19,11 +19,6 @@ export function CrtMonitor() {
         aria-label="DANZUS Back Office"
         className={styles.crtSvg}
       >
-        <defs>
-          <clipPath id="crtSortedReveal" clipPathUnits="userSpaceOnUse">
-            <rect className={styles.crtSortedReveal} x="300" y="328" width="480" height="106" />
-          </clipPath>
-        </defs>
 
         <path d="M236 118 H764 L902 204 H98 Z" fill="#E4E2DC" />
         <rect x="70" y="204" width="860" height="612" rx="38" fill="#E4E2DC" />
@@ -64,10 +59,10 @@ export function CrtMonitor() {
 
         <g transform="scale(0.925925926)">
           <path
+            className={styles.crtSorted}
             fill="#42CD87"
             fillRule="evenodd"
             shapeRendering="crispEdges"
-            clipPath="url(#crtSortedReveal)"
             d={SORTED_PATH}
           />
           <path fill="#70D6A3" shapeRendering="crispEdges" d={DANZUS_PATH} />
