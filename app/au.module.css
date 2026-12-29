@@ -1164,14 +1164,33 @@
 }
 
 .page ol:not(.stepRow),
-.page ul:not(.footerList):not(.footerLegal):not(.extraOffers):not(.offerGrid) {
+.page ul:not(.footerList):not(.footerLegal):not(.extraOffers):not(.offerGrid):not(.pillarGrid):not(.whyList):not(.priceNotes) {
   padding-left: 1.4rem;
   margin: 0 0 12px;
 }
 
 .page ol:not(.stepRow) li,
-.page ul:not(.footerList):not(.footerLegal):not(.extraOffers):not(.offerGrid) li {
+.page ul:not(.footerList):not(.footerLegal):not(.extraOffers):not(.offerGrid):not(.pillarGrid):not(.whyList):not(.priceNotes) li {
   padding-left: 0.2rem;
+}
+
+.page ul.pillarGrid,
+.page ul.whyList,
+.page ul.priceNotes {
+  list-style: none;
+  padding: 0;
+  padding-left: 0;
+  margin-left: 0;
+}
+
+.page ul.pillarGrid > li,
+.page ul.whyList > li {
+  padding: 18px;
+}
+
+.page ul.priceNotes > li {
+  padding: 0;
+  padding-left: 0;
 }
 
 .marketingBody a,
