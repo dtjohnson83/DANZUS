@@ -7,14 +7,15 @@
   --bottle-mid: #11472b;
   --bottle-border: #0f4228;
   --grey: #555b56;
-  --display: var(--font-archivo), 'Arial Narrow', sans-serif;
-  --body: var(--font-plex-sans), system-ui, sans-serif;
-  --mono: var(--font-plex-mono), ui-monospace, monospace;
+  --display: var(--dz-font-display);
+  --body: var(--dz-font-body);
+  --mono: var(--dz-font-mono);
   min-height: 100vh;
   background: var(--concrete);
   color: var(--bitumen);
   font-family: var(--body);
-  font-weight: 400;
+  font-size: var(--dz-text-base);
+  font-weight: var(--dz-weight-body);
 }
 
 .page nav {
@@ -46,7 +47,7 @@
 .page footer {
   padding: 28px 0 40px;
   font-family: var(--body);
-  font-size: 0.95rem;
+  font-size: var(--dz-text-sm);
   text-transform: none;
   letter-spacing: normal;
   color: var(--bitumen);
@@ -104,6 +105,7 @@
   align-items: center;
   gap: 10px;
   min-width: 0;
+  min-height: var(--dz-tap-min);
 }
 
 .brand img {
@@ -127,8 +129,8 @@
 
 .brandName {
   font-family: var(--display);
-  font-weight: 900;
-  font-size: 0.95rem;
+  font-weight: var(--dz-weight-display);
+  font-size: var(--dz-text-base);
   letter-spacing: 0;
   word-spacing: 0.18em;
   text-transform: uppercase;
@@ -136,8 +138,9 @@
 
 .brandPlace {
   font-family: var(--mono);
-  font-size: 0.68rem;
-  letter-spacing: 0.08em;
+  font-size: var(--dz-text-xs);
+  font-weight: 500;
+  letter-spacing: var(--dz-tracking-footer-label);
   text-transform: uppercase;
   color: var(--grey);
 }
@@ -146,8 +149,8 @@
   display: none;
   gap: 18px;
   align-items: center;
-  font-size: 0.92rem;
-  font-weight: 600;
+  font-size: var(--dz-text-base);
+  font-weight: var(--dz-weight-label);
 }
 
 .deskLinks a {
@@ -167,8 +170,8 @@
   background: var(--bottle);
   color: var(--workshop);
   font-family: var(--body);
-  font-size: 0.92rem;
-  font-weight: 700;
+  font-size: var(--dz-text-base);
+  font-weight: var(--dz-weight-button);
   cursor: pointer;
 }
 
@@ -225,6 +228,7 @@
   min-height: 44px;
   display: flex;
   align-items: center;
+  font-size: var(--dz-text-base);
   font-weight: 600;
 }
 
@@ -254,9 +258,9 @@
 .kicker,
 .label {
   font-family: var(--mono);
-  font-size: 0.74rem;
-  font-weight: 600;
-  letter-spacing: 0.12em;
+  font-size: var(--dz-text-eyebrow);
+  font-weight: var(--dz-weight-mono);
+  letter-spacing: var(--dz-tracking-eyebrow);
   text-transform: uppercase;
   color: var(--bottle);
 }
@@ -278,21 +282,21 @@
 .hero h1,
 .section h2,
 .legalMain h1 {
-  font-weight: 900;
-  line-height: 0.95;
+  font-weight: var(--dz-weight-display);
+  line-height: var(--dz-heading-leading);
 }
 
 .hero h1 {
-  font-size: clamp(2.1rem, 5.4vw, 3.6rem);
+  font-size: var(--dz-h1-home);
   max-width: 18ch;
   margin: 10px 0 16px;
 }
 
 .lead,
 .line {
-  font-size: 1.08rem;
-  line-height: 1.5;
-  max-width: 38rem;
+  font-size: var(--dz-text-lead);
+  line-height: var(--dz-leading-body);
+  max-width: var(--dz-measure-lead);
   color: #2a2d2a;
 }
 
@@ -306,7 +310,7 @@
 .smallLine {
   margin-top: 12px;
   color: var(--grey);
-  font-size: 0.92rem;
+  font-size: var(--dz-text-sm);
 }
 
 .extraOffers {
@@ -331,7 +335,9 @@
   padding: 0 16px;
   border: 1px solid var(--bottle-border);
   border-radius: 10px;
-  font-weight: 700;
+  font-family: var(--body);
+  font-size: var(--dz-text-base);
+  font-weight: var(--dz-weight-button);
 }
 
 .heroPhoto {
@@ -353,7 +359,7 @@
 
 .heroPhoto figcaption {
   padding: 10px 14px 12px;
-  font-size: 0.82rem;
+  font-size: var(--dz-text-sm);
   color: var(--grey);
 }
 
@@ -379,7 +385,7 @@
 }
 
 .section h2 {
-  font-size: clamp(1.8rem, 4vw, 2.8rem);
+  font-size: var(--dz-h2);
   margin: 0 0 14px;
   max-width: 22ch;
   text-wrap: balance;
@@ -422,8 +428,9 @@
 
 .card h3 {
   font-family: var(--display);
-  font-weight: 800;
-  font-size: 1.25rem;
+  font-weight: var(--dz-weight-display-sub);
+  font-size: var(--dz-text-md);
+  line-height: var(--dz-subheading-leading);
   letter-spacing: 0;
   word-spacing: 0.18em;
   text-transform: uppercase;
@@ -520,7 +527,7 @@
 }
 
 .quoteCard h4 {
-  font-size: 1.05rem;
+  font-size: var(--dz-text-base);
   margin: 4px 0 2px;
 }
 
@@ -673,7 +680,7 @@
   background: var(--bottle);
   color: var(--workshop);
   font-family: var(--mono);
-  font-size: 0.78rem;
+  font-size: var(--dz-text-xs);
   font-weight: 700;
   display: grid;
   place-items: center;
@@ -681,8 +688,9 @@
 
 .stepRow strong {
   font-family: var(--display);
-  font-weight: 800;
-  font-size: 1.15rem;
+  font-weight: var(--dz-weight-display-sub);
+  font-size: var(--dz-text-md);
+  line-height: var(--dz-subheading-leading);
   letter-spacing: 0;
   word-spacing: 0.18em;
   text-transform: uppercase;
@@ -698,9 +706,9 @@
 }
 
 .proof p {
-  max-width: 38rem;
-  font-size: 1.12rem;
-  line-height: 1.45;
+  max-width: var(--dz-measure-lead);
+  font-size: var(--dz-text-lead);
+  line-height: var(--dz-leading-small);
   border-left: 3px solid var(--bottle);
   padding-left: 14px;
 }
@@ -732,13 +740,13 @@
 }
 
 .offerCard strong {
-  font-size: 0.98rem;
+  font-size: var(--dz-text-base);
   line-height: 1.3;
 }
 
 .offerCard span {
   color: var(--grey);
-  font-size: 0.9rem;
+  font-size: var(--dz-text-sm);
   line-height: 1.35;
 }
 
@@ -755,7 +763,10 @@
 
 .faqItem summary {
   cursor: pointer;
-  font-weight: 700;
+  font-family: var(--body);
+  font-size: var(--dz-text-lead);
+  font-weight: var(--dz-weight-button);
+  line-height: 1.3;
   min-height: 44px;
   display: flex;
   align-items: center;
@@ -818,7 +829,10 @@
 }
 
 .faq h3 {
-  font-size: 1.05rem;
+  font-family: var(--body);
+  font-size: var(--dz-text-lead);
+  font-weight: var(--dz-weight-button);
+  line-height: 1.3;
   margin-bottom: 6px;
 }
 
@@ -837,8 +851,8 @@
 .field {
   display: grid;
   gap: 6px;
-  font-weight: 600;
-  font-size: 0.92rem;
+  font-weight: var(--dz-weight-label);
+  font-size: var(--dz-text-base);
 }
 
 .field input,
@@ -851,17 +865,25 @@
   padding: 10px 12px;
   background: var(--workshop);
   color: var(--bitumen);
-  font: inherit;
+  font-family: var(--body);
+  font-size: var(--dz-input-font);
+  font-weight: var(--dz-weight-body);
 }
 
 .consent {
   display: flex;
   gap: 8px;
   align-items: flex-start;
-  font-size: 0.82rem;
+  font-size: var(--dz-text-sm);
   font-weight: 400;
   color: var(--grey);
   margin-top: 8px;
+}
+
+.consent a {
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--dz-tap-min);
 }
 
 .optional {
@@ -889,8 +911,8 @@
 .smsNote,
 .sampleNote {
   color: var(--grey);
-  font-size: 0.88rem;
-  line-height: 1.45;
+  font-size: var(--dz-text-sm);
+  line-height: var(--dz-leading-small);
 }
 
 .sampleNote {
@@ -952,8 +974,9 @@
 
 .aboutName {
   font-family: var(--display);
-  font-weight: 800;
-  font-size: 1.35rem;
+  font-weight: var(--dz-weight-display-sub);
+  font-size: var(--dz-text-lg);
+  line-height: var(--dz-subheading-leading);
   letter-spacing: 0;
   word-spacing: 0.18em;
   text-transform: uppercase;
@@ -961,9 +984,9 @@
 
 .aboutRole {
   font-family: var(--mono);
-  font-size: 0.74rem;
-  font-weight: 600;
-  letter-spacing: 0.12em;
+  font-size: var(--dz-text-eyebrow);
+  font-weight: var(--dz-weight-mono);
+  letter-spacing: var(--dz-tracking-eyebrow);
   text-transform: uppercase;
   color: var(--bottle);
 }
@@ -981,7 +1004,8 @@
   padding: 0 16px;
   border: 1px solid var(--bottle-border);
   border-radius: 10px;
-  font-weight: 700;
+  font-size: var(--dz-text-base);
+  font-weight: var(--dz-weight-button);
 }
 
 .footer {
@@ -1002,9 +1026,9 @@
 
 .footerLabel {
   font-family: var(--mono);
-  font-size: 0.72rem;
-  font-weight: 600;
-  letter-spacing: 0.1em;
+  font-size: var(--dz-text-xs);
+  font-weight: var(--dz-weight-mono);
+  letter-spacing: var(--dz-tracking-footer-label);
   text-transform: uppercase;
   color: var(--grey);
   margin-bottom: 8px;
@@ -1019,12 +1043,15 @@
 
 .footerList {
   display: grid;
-  gap: 8px;
+  gap: 0;
 }
 
 .footerList a,
 .footerLegal a {
   color: var(--bitumen);
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--dz-tap-min);
 }
 
 .footerBase {
@@ -1037,7 +1064,7 @@
   padding-top: 16px;
   border-top: 1px solid rgba(20, 22, 20, 0.08);
   color: var(--grey);
-  font-size: 0.82rem;
+  font-size: var(--dz-text-sm);
 }
 
 .footerLegal {
@@ -1057,18 +1084,21 @@
 
 .marketingMain h1 {
   font-family: var(--display);
-  font-weight: 900;
+  font-weight: var(--dz-weight-display);
   letter-spacing: 0;
   word-spacing: 0.18em;
   text-transform: uppercase;
-  line-height: 0.95;
-  font-size: clamp(2.2rem, 5vw, 3.4rem);
+  line-height: var(--dz-heading-leading);
+  font-size: var(--dz-h1-inner);
   margin: 8px 0 16px;
   max-width: 16ch;
 }
 
 .marketingBody h2 {
   font-family: var(--display);
+  font-weight: var(--dz-weight-display-sub);
+  font-size: var(--dz-h2-inner);
+  line-height: var(--dz-subheading-leading);
   text-transform: uppercase;
   letter-spacing: 0;
   word-spacing: 0.18em;
@@ -1077,8 +1107,8 @@
 
 .marketingBody p,
 .marketingBody li {
-  max-width: 42rem;
-  line-height: 1.55;
+  max-width: var(--dz-measure-body);
+  line-height: var(--dz-leading-longform);
   margin-bottom: 10px;
 }
 
@@ -1105,18 +1135,25 @@
   text-decoration: underline;
 }
 
+.crumbs a,
+.legalMain a {
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--dz-tap-min);
+}
+
 .crumbs {
   color: var(--grey);
-  font-size: 0.88rem;
+  font-size: var(--dz-text-sm);
   margin-bottom: 16px;
 }
 
 .compareTable {
   width: 100%;
-  max-width: 42rem;
+  max-width: var(--dz-measure-body);
   border-collapse: collapse;
   margin: 12px 0 18px;
-  font-size: 0.95rem;
+  font-size: var(--dz-text-base);
 }
 
 .compareTable th,
@@ -1138,12 +1175,15 @@
 }
 
 .legalMain h1 {
-  font-size: clamp(2.2rem, 5vw, 3.4rem);
+  font-size: var(--dz-h1-inner);
   margin: 8px 0 16px;
 }
 
 .legalMain h2 {
   font-family: var(--display);
+  font-weight: var(--dz-weight-display-sub);
+  font-size: var(--dz-h2-inner);
+  line-height: var(--dz-subheading-leading);
   text-transform: uppercase;
   letter-spacing: 0;
   word-spacing: 0.18em;
@@ -1156,8 +1196,8 @@
 
 .legalMain p,
 .legalMain li {
-  max-width: 42rem;
-  line-height: 1.55;
+  max-width: var(--dz-measure-body);
+  line-height: var(--dz-leading-longform);
   margin-bottom: 10px;
 }
 
@@ -1269,7 +1309,7 @@
   }
 
   .hero h1 {
-    font-size: clamp(2.35rem, 4.4vw, 3.05rem);
+    font-size: var(--dz-h1-home-mid);
     max-width: 18ch;
   }
 
@@ -1334,6 +1374,6 @@
 
   .sampleNote {
     margin-top: 10px;
-    font-size: 0.8rem;
+    font-size: var(--dz-text-sm);
   }
 }

@@ -1,9 +1,9 @@
 import localFont from 'next/font/local'
 
-/** Inter for the legal pages. */
+/** Body face for legal pages. Mapped to IBM Plex Sans. */
 export const display = localFont({
-  src: './fonts/inter-400.woff2',
-  weight: '400',
+  src: './fonts/ibm-plex-sans-latin.woff2',
+  weight: '400 700',
   display: 'swap',
   preload: true,
   variable: '--font-display',

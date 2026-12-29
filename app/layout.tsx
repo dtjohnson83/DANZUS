@@ -2,7 +2,7 @@ import './globals.css'
 import type { Metadata } from 'next'
 import { Analytics } from '@vercel/analytics/next'
 import { SpeedInsights } from '@vercel/speed-insights/next'
-import { archivo, hanken, plexMono, plexSans, saira } from './brand-fonts'
+import { archivo, plexMono, plexSans } from './brand-fonts'
 import { ClickTracker } from './ClickTracker'
 import { HOME_DESCRIPTION, HOME_TITLE } from '@/lib/site-schema'
 
@@ -62,7 +62,9 @@ export const metadata: Metadata = {
   },
   icons: {
     icon: [
+      { url: '/favicon.svg', type: 'image/svg+xml' },
       { url: '/favicon-32.png', sizes: '32x32', type: 'image/png' },
+      { url: '/favicon-16.png', sizes: '16x16', type: 'image/png' },
       { url: '/favicon-192.png', sizes: '192x192', type: 'image/png' },
     ],
     shortcut: '/favicon.ico',
@@ -82,7 +84,7 @@ export default function RootLayout({
   return (
     <html
       lang="en-AU"
-      className={`${archivo.variable} ${plexSans.variable} ${plexMono.variable} ${saira.variable} ${hanken.variable}`}
+      className={`${archivo.variable} ${plexSans.variable} ${plexMono.variable}`}
     >
       <body>
         {children}

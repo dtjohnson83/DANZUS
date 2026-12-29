@@ -16,6 +16,50 @@
   --display: var(--danzus-font-display);
   --body: var(--danzus-font-body);
   --mono: var(--danzus-font-mono);
+
+  /* Playbook type tokens (theme-playbook.md / tokens.css) */
+  --dz-font-display: var(--font-archivo, 'Archivo'), 'Arial Narrow', sans-serif;
+  --dz-font-body: var(--font-plex-sans, 'IBM Plex Sans'), system-ui, sans-serif;
+  --dz-font-mono: var(--font-plex-mono, 'IBM Plex Mono'), ui-monospace, monospace;
+
+  --dz-weight-display: 900;
+  --dz-weight-display-sub: 800;
+  --dz-weight-body: 400;
+  --dz-weight-label: 600;
+  --dz-weight-button: 700;
+  --dz-weight-mono: 600;
+
+  --dz-heading-transform: uppercase;
+  --dz-heading-tracking: normal;
+  --dz-heading-word-spacing: 0.18em;
+  --dz-heading-leading: 0.95;
+  --dz-subheading-leading: 1.05;
+
+  --dz-text-xs: 0.75rem;    /* 12px footer labels, Mono */
+  --dz-text-eyebrow: 0.8125rem; /* 13px eyebrows, Mono 600 */
+  --dz-text-sm: 0.875rem;   /* 14px small print */
+  --dz-text-base: 1rem;     /* 16px body, buttons, nav, labels, inputs */
+  --dz-text-lead: 1.125rem; /* 18px lead */
+  --dz-text-md: 1.25rem;    /* 20px */
+  --dz-text-lg: 1.375rem;   /* 22px card titles */
+
+  --dz-h1-home: clamp(2.1rem, 5.4vw, 3.6rem);
+  --dz-h1-home-mid: clamp(2.35rem, 4.4vw, 3.05rem); /* 1024 to 1279px */
+  --dz-h1-inner: clamp(2.2rem, 5vw, 3.4rem);
+  --dz-h2: clamp(1.8rem, 4vw, 2.8rem);
+  --dz-h2-inner: clamp(1.5rem, 2.4vw, 1.75rem);
+
+  --dz-leading-body: 1.5;
+  --dz-leading-longform: 1.55;
+  --dz-leading-small: 1.45;
+  --dz-tracking-eyebrow: 0.12em;
+  --dz-tracking-footer-label: 0.10em;
+  --dz-min-text: 0.75rem; /* 12px floor, except inside mock-up pictures */
+
+  --dz-measure-lead: 38rem;
+  --dz-measure-body: 42rem;
+  --dz-tap-min: 44px;
+  --dz-input-font: 16px;
 }
 
 * { margin: 0; padding: 0; box-sizing: border-box; }

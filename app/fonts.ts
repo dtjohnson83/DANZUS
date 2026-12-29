@@ -1,18 +1,18 @@
 import localFont from 'next/font/local'
 
-/** Condensed headings for the homepage. Not used as a body face. */
+/** Display face for leftover offer pages. Mapped to Archivo. */
 export const condensed = localFont({
-  src: './fonts/barlow-semi-condensed-700.woff2',
-  weight: '700',
+  src: './fonts/archivo-latin.woff2',
+  weight: '100 900',
   display: 'swap',
   variable: '--font-display',
   adjustFontFallback: 'Arial',
 })
 
-/** Body face for the homepage. */
+/** Body face for leftover offer pages. Mapped to IBM Plex Sans. */
 export const sans = localFont({
-  src: './fonts/inter-400.woff2',
-  weight: '400',
+  src: './fonts/ibm-plex-sans-latin.woff2',
+  weight: '400 700',
   display: 'swap',
   variable: '--font-body',
   adjustFontFallback: 'Arial',
