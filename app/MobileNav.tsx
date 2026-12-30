@@ -1,15 +1,26 @@
 'use client'
 
+import Link from 'next/link'
 import { useEffect, useId, useRef, useState } from 'react'
 import { HERO_COPY, SIGNUP_HREF } from '@/lib/hero-copy'
+import { REAL_ESTATE_HEADER_CTA } from '@/lib/real-estate-copy'
 import styles from './au.module.css'
 
-export function MobileNav({ home = '' }: { home?: string }) {
+export function MobileNav({
+  home = '',
+  current,
+}: {
+  home?: string
+  current?: 'real-estate'
+}) {
   const [open, setOpen] = useState(false)
   const buttonRef = useRef<HTMLButtonElement>(null)
   const panelRef = useRef<HTMLElement>(null)
   const panelId = useId()
   const prefix = home || ''
+  const howHref = current === 'real-estate' ? '#how-it-works' : `${prefix}#how-it-works`
+  const ctaHref = current === 'real-estate' ? '#demo' : SIGNUP_HREF
+  const ctaLabel = current === 'real-estate' ? REAL_ESTATE_HEADER_CTA : HERO_COPY.headerCta
 
   useEffect(() => {
     if (!open) return
@@ -74,7 +85,7 @@ export function MobileNav({ home = '' }: { home?: string }) {
         aria-label="Primary"
         inert={!open}
       >
-        <a href={`${prefix}#how-it-works`} data-track="nav_click" data-track-label="How it works" data-track-location="mobile" onClick={() => setOpen(false)}>
+        <a href={howHref} data-track="nav_click" data-track-label="How it works" data-track-location="mobile" onClick={() => setOpen(false)}>
           How it works
         </a>
         <a href={`${prefix}#pricing`} data-track="nav_click" data-track-label="Pricing" data-track-location="mobile" onClick={() => setOpen(false)}>
@@ -83,14 +94,24 @@ export function MobileNav({ home = '' }: { home?: string }) {
         <a href={`${prefix}#about`} data-track="nav_click" data-track-label="Who's behind it" data-track-location="mobile" onClick={() => setOpen(false)}>
           Who&apos;s behind it
         </a>
-        <a
-          href={SIGNUP_HREF}
+        <Link
+          href="/real-estate"
           data-track="nav_click"
-          data-track-label={HERO_COPY.headerCta}
+          data-track-label="Real estate"
+          data-track-location="mobile"
+          aria-current={current === 'real-estate' ? 'page' : undefined}
+          onClick={() => setOpen(false)}
+        >
+          Real estate
+        </Link>
+        <a
+          href={ctaHref}
+          data-track="nav_click"
+          data-track-label={ctaLabel}
           data-track-location="mobile"
           onClick={() => setOpen(false)}
         >
-          {HERO_COPY.headerCta}
+          {ctaLabel}
         </a>
       </nav>
     </>

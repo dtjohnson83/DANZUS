@@ -34,15 +34,19 @@ export const CALL_REQUEST_HINT = 'Dan will be in touch within one business day.'
 
 export const FORM_SUBMIT_LABEL = HERO_COPY.primaryCta
 
+export const REAL_ESTATE_FORM_SUBMIT_LABEL = 'Book a free admin check'
+
+export const REAL_ESTATE_FORM_INVALID = `Check the name, agency, role, suburb, and mobile. Use an Aussie mobile like 04xx xxx xxx. Or email Dan at ${CONTACT_EMAIL}.`
+
 /** One text to the person who asked for a free check, and only after they ticked the box. */
 export const REQUESTER_CALL_REQUEST_TEXT =
   'DANZUS: Dan got your free check request and will be in touch within one business day. Reply STOP to opt out.'
 
 export type CallRequestCode = 'saved' | 'invalid' | 'limited' | 'error'
 
-export function messageForCode(code: string | undefined, ok: boolean): string {
+export function messageForCode(code: string | undefined, ok: boolean, realEstate = false): string {
   if (ok || code === 'saved') return CALL_REQUEST_SUCCESS
-  if (code === 'invalid') return CALL_REQUEST_INVALID
+  if (code === 'invalid') return realEstate ? REAL_ESTATE_FORM_INVALID : CALL_REQUEST_INVALID
   if (code === 'limited') return CALL_REQUEST_RATE
   return CALL_REQUEST_SAVE_ERROR
 }

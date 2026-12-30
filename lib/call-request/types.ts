@@ -13,6 +13,9 @@ export type CallRequest = {
   smsConsent: boolean
   pageUrl: string
   createdAt: string
+  source?: 'real-estate'
+  agency?: string
+  role?: string
 }
 
 export type CallRequestStore = {
