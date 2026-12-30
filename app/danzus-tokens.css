@@ -6,6 +6,12 @@
   --danzus-ink: #1c352d;
   --danzus-paper-raised: #f7f4ed;
   --danzus-line: #1c352d;
+  --danzus-button: #a75527;
+  --danzus-button-hover: #9a4d22;
+  --danzus-muted: #3d433e;
+  --danzus-input-border: #1c352d;
+  --danzus-focus: #1c352d;
+  --danzus-focus-on-dark: #f3efe6;
   --danzus-font-display: var(--font-barlow-condensed), 'Barlow Condensed', 'Arial Narrow', sans-serif;
   --danzus-font-body: var(--font-plex-sans), 'IBM Plex Sans', system-ui, sans-serif;
   --danzus-font-mono: var(--font-plex-mono), 'IBM Plex Mono', ui-monospace, monospace;

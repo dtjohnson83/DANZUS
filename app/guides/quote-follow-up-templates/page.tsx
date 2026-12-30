@@ -107,10 +107,6 @@ Dan`}</p>
         invoiced, use the guide on{' '}
         <Link href="/guides/chase-unpaid-invoices-tradie">chasing unpaid invoices</Link>.
       </p>
-      <p>
-        If the first problem is a missed call rather than a quiet quote, see{' '}
-        <Link href="/guides/auto-reply-missed-calls-iphone-android">auto reply to missed calls</Link>.
-      </p>
     </MarketingPage>
   )
 }
