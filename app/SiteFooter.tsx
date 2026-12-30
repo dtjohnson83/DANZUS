@@ -21,6 +21,9 @@ export function SiteFooter() {
           <p>© 2026 DANZUS</p>
           <ul className={styles.footerLegal}>
             <li>
+              <Link href="/real-estate">Real estate</Link>
+            </li>
+            <li>
               <Link href="/privacy">Privacy</Link>
             </li>
             <li>

@@ -17,6 +17,7 @@
 ## Services
 
 - [Quotes and invoice chasing](https://danzus.co/quote-and-invoice-chasing): quote follow-ups and overdue invoice reminders, drafted for the tradie to check.
+- [Real estate agencies](https://danzus.co/real-estate): admin drafts for Moreton Bay, Brisbane and SEQ agencies. Maintenance updates, enquiry follow-up, open-home notes and vendor updates, checked before anything goes out. Free admin check at https://danzus.co/real-estate#demo.
 
 ## Who it is for
 

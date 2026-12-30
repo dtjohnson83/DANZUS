@@ -9,23 +9,31 @@ import {
   CALL_REQUEST_PAGE,
   CALL_REQUEST_SUCCESS,
   FORM_SUBMIT_LABEL,
+  REAL_ESTATE_FORM_INVALID,
+  REAL_ESTATE_FORM_SUBMIT_LABEL,
   TRADES,
   messageForCode,
 } from '@/lib/call-request/copy'
-import { SMS_DISCLOSURE } from './site'
+import { REAL_ESTATE_ROLES } from '@/lib/real-estate-copy'
+import { REAL_ESTATE_SMS_DISCLOSURE, SMS_DISCLOSURE } from './site'
 import styles from './au.module.css'
 
 export function ContactForm({
   section = 'demo',
   page = CALL_REQUEST_PAGE,
+  variant = 'trades',
 }: {
   defaultWorkflow?: string
   section?: string
   page?: string
+  variant?: 'trades' | 'real-estate'
 }) {
   const [pending, setPending] = useState(false)
   const [state, setState] = useState<{ ok: true } | { ok: false; message: string } | null>(null)
   const pendingRef = useRef(false)
+  const realEstate = variant === 'real-estate'
+  const invalidMessage = realEstate ? REAL_ESTATE_FORM_INVALID : CALL_REQUEST_INVALID
+  const submitLabel = realEstate ? REAL_ESTATE_FORM_SUBMIT_LABEL : FORM_SUBMIT_LABEL
 
   async function onSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault()
@@ -34,7 +42,7 @@ export function ContactForm({
     const phoneField = form.elements.namedItem('phone')
     const phone = phoneField instanceof HTMLInputElement ? phoneField.value : ''
     if (!isAuMobile(phone)) {
-      setState({ ok: false, message: CALL_REQUEST_INVALID })
+      setState({ ok: false, message: invalidMessage })
       return
     }
     const pageField = form.elements.namedItem('page')
@@ -49,9 +57,9 @@ export function ContactForm({
       })
       const json = (await response.json().catch(() => null)) as { ok?: boolean; code?: string } | null
       if (json?.ok) setState({ ok: true })
-      else setState({ ok: false, message: messageForCode(json?.code, false) })
+      else setState({ ok: false, message: messageForCode(json?.code, false, realEstate) })
     } catch {
-      setState({ ok: false, message: messageForCode(undefined, false) })
+      setState({ ok: false, message: messageForCode(undefined, false, realEstate) })
     } finally {
       pendingRef.current = false
       setPending(false)
@@ -65,23 +73,45 @@ export function ContactForm({
           Name
           <input name="name" type="text" autoComplete="name" required maxLength={120} />
         </label>
-        <label className={styles.field}>
-          Trade
-          <select name="trade" required defaultValue="">
-            <option value="" disabled>
-              Choose one
-            </option>
-            {TRADES.map((trade) => (
-              <option key={trade}>{trade}</option>
-            ))}
-          </select>
-        </label>
+        {realEstate ? (
+          <label className={styles.field}>
+            Agency
+            <input name="agency" type="text" autoComplete="organization" required maxLength={120} />
+          </label>
+        ) : (
+          <label className={styles.field}>
+            Trade
+            <select name="trade" required defaultValue="">
+              <option value="" disabled>
+                Choose one
+              </option>
+              {TRADES.map((trade) => (
+                <option key={trade}>{trade}</option>
+              ))}
+            </select>
+          </label>
+        )}
       </div>
-      <div className={styles.formRow}>
-        <label className={styles.field}>
-          Suburb
-          <input name="suburb" type="text" autoComplete="address-level2" required maxLength={80} />
-        </label>
+      {realEstate ? (
+        <div className={styles.formRow}>
+          <label className={styles.field}>
+            Role
+            <select name="role" required defaultValue="">
+              <option value="" disabled>
+                Choose one
+              </option>
+              {REAL_ESTATE_ROLES.map((role) => (
+                <option key={role}>{role}</option>
+              ))}
+            </select>
+          </label>
+          <label className={styles.field}>
+            Suburb
+            <input name="suburb" type="text" autoComplete="address-level2" required maxLength={80} />
+          </label>
+        </div>
+      ) : null}
+      {realEstate ? (
         <label className={styles.field}>
           Mobile
           <input
@@ -94,11 +124,36 @@ export function ContactForm({
             placeholder="04xx xxx xxx"
           />
         </label>
-      </div>
+      ) : (
+        <div className={styles.formRow}>
+          <label className={styles.field}>
+            Suburb
+            <input name="suburb" type="text" autoComplete="address-level2" required maxLength={80} />
+          </label>
+          <label className={styles.field}>
+            Mobile
+            <input
+              name="phone"
+              type="tel"
+              autoComplete="tel"
+              inputMode="tel"
+              required
+              maxLength={40}
+              placeholder="04xx xxx xxx"
+            />
+          </label>
+        </div>
+      )}
       <div className={styles.consent}>
         <input id="sms-consent" name="smsConsent" type="checkbox" value="yes" />
         <label htmlFor="sms-consent">
-          {SMS_DISCLOSURE} Consent is not a condition of the free check.{' '}
+          {realEstate ? (
+            REAL_ESTATE_SMS_DISCLOSURE
+          ) : (
+            <>
+              {SMS_DISCLOSURE} Consent is not a condition of the free check.
+            </>
+          )}{' '}
           <Link href="/privacy">Privacy</Link>
           {' · '}
           <Link href="/terms">Terms</Link>
@@ -110,16 +165,17 @@ export function ContactForm({
           <input name="companyWebsite" type="text" tabIndex={-1} autoComplete="off" defaultValue="" />
         </label>
       </div>
+      {realEstate ? <input type="hidden" name="source" value="real-estate" /> : null}
       <input type="hidden" name="page" value={page} />
       <button
         className={styles.primary}
         type="submit"
         disabled={pending || state?.ok === true}
         data-track="cta_click"
-        data-track-label={FORM_SUBMIT_LABEL}
+        data-track-label={submitLabel}
         data-track-section={section}
       >
-        {pending ? 'Sending your request...' : state?.ok ? 'Request sent' : FORM_SUBMIT_LABEL}
+        {pending ? 'Sending your request...' : state?.ok ? 'Request sent' : submitLabel}
       </button>
       <div aria-live="polite">
         {state?.ok ? (

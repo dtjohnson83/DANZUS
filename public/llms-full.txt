@@ -16,6 +16,17 @@ DANZUS Back Office is a done-for-you back office for Brisbane and SEQ tradies. W
 
 Sample jobs on the site are fictional.
 
+## Real estate agencies
+
+H1: Less admin. Faster replies. Same personal service.
+
+Done-for-you back office for Moreton Bay, Brisbane and SEQ real estate agencies. Maintenance updates, buyer and appraisal follow-up, open-home notes and vendor updates are drafted for the agency to check. Nothing goes out without their OK. Built around the property management and CRM tools they already use.
+
+Getting started: free admin check at https://danzus.co/real-estate#demo
+Contact: dan@danzus.co
+
+Page: https://danzus.co/real-estate
+
 ## Quotes and invoice chasing
 
 H1: Quotes and invoice chasing, sorted for you

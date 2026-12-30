@@ -22,6 +22,9 @@ const VISIBLE = [
   'lib/hero-copy.ts',
   'public/llms.txt',
   'public/llms-full.txt',
+  'app/real-estate/page.tsx',
+  'app/RealEstateDraft.tsx',
+  'lib/real-estate-copy.ts',
 ] as const
 
 function read(path: string) {
@@ -32,8 +35,8 @@ describe('Australia Back Office copy audit', () => {
   it('keeps visible copy free of em dashes, en dashes, US 916 numbers, and banned names', () => {
     for (const path of VISIBLE) {
       const text = read(path)
-      expect(text, path).not.toMatch(/—/)
-      expect(text, path).not.toMatch(/–/)
+      expect(text, path).not.toMatch(/\u2014/)
+      expect(text, path).not.toMatch(/\u2013/)
       expect(text, path).not.toContain('(916)')
       expect(text.toLowerCase(), path).not.toContain('app orchid')
       expect(text.toLowerCase(), path).not.toContain('dimevision')

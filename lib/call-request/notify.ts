@@ -20,9 +20,12 @@ export type DeliverDeps = {
 }
 
 export function callRequestEmailContent(record: CallRequest): { subject: string; text: string } {
-  const subject = `Free check request: ${oneLine(record.trade || record.business)}`
+  const realEstate = record.source === 'real-estate'
+  const subject = realEstate
+    ? `Free admin check request: ${oneLine(record.agency || record.business)}`
+    : `Free check request: ${oneLine(record.trade || record.business)}`
   const text = [
-    'New free overdue invoice check request',
+    realEstate ? 'New free real estate admin check request' : 'New free overdue invoice check request',
     '',
     contactLeadBody({
       name: record.name,
@@ -34,6 +37,9 @@ export function callRequestEmailContent(record: CallRequest): { subject: string;
       smsConsent: record.smsConsent,
       trade: record.trade,
       suburb: record.suburb,
+      source: record.source,
+      agency: record.agency,
+      role: record.role,
     }),
     '',
     `Page: ${record.pageUrl}`,
@@ -45,8 +51,8 @@ export function callRequestEmailContent(record: CallRequest): { subject: string;
 export function ownerCallRequestText(record: CallRequest): string {
   const detail = record.message.replace(/\s+/g, ' ').trim()
   const text = [
-    'DANZUS free check request.',
-    `${record.name}, ${record.trade || record.business}.`,
+    record.source === 'real-estate' ? 'DANZUS real estate admin check.' : 'DANZUS free check request.',
+    `${record.name}, ${record.agency || record.trade || record.business}.`,
     formatPhone(record.phone) + '.',
     record.suburb ? `Suburb: ${record.suburb}.` : '',
     detail,

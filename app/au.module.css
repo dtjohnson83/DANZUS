@@ -920,6 +920,12 @@
   font-weight: var(--dz-weight-body);
 }
 
+.field input::placeholder,
+.field textarea::placeholder {
+  color: var(--danzus-muted);
+  opacity: 1;
+}
+
 .consent {
   display: flex;
   gap: 8px;
@@ -1728,4 +1734,80 @@
 .menuPanel button:focus-visible {
   outline: 2px solid var(--danzus-focus);
   outline-offset: 2px;
+}
+
+.problemGrid {
+  list-style: none;
+  padding: 0;
+  margin: 16px 0 0;
+  display: grid;
+  gap: 12px;
+}
+
+.page ol.problemGrid {
+  padding-left: 0;
+  margin: 16px 0 0;
+}
+
+.page ol.problemGrid > li {
+  padding: 18px;
+}
+
+.problemCard {
+  display: grid;
+  gap: 8px;
+  background: var(--danzus-paper-raised);
+  border: 1px solid var(--danzus-eucalyptus);
+  border-radius: 0;
+}
+
+.problemCard strong {
+  font-family: var(--display);
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0;
+  word-spacing: 0.16em;
+}
+
+.problemCard span {
+  line-height: 1.5;
+}
+
+.sourceNote {
+  color: var(--danzus-muted);
+  font-size: var(--dz-text-sm);
+  line-height: var(--dz-leading-small);
+}
+
+.sourceNote a,
+.section .line a,
+.demo .line a {
+  text-decoration: underline;
+}
+
+.assumeTag {
+  display: inline-block;
+  margin-left: 8px;
+  font-family: var(--mono);
+  font-size: var(--dz-text-xs);
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--danzus-muted);
+}
+
+.ticketArt {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.wideLine {
+  max-width: var(--dz-measure-body);
+}
+
+@media (min-width: 860px) {
+  .problemGrid {
+    grid-template-columns: 1fr 1fr;
+  }
 }
