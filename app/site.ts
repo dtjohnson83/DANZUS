@@ -39,3 +39,7 @@ export const SERVICE_AREA_LABEL = 'Brisbane and South East Queensland'
 /** Shared SMS disclosure for the free-check form, privacy, and terms. */
 export const SMS_DISCLOSURE =
   'If you tick the SMS consent box, we send at most one confirmation text about your free check. Reply STOP to opt out. Reply HELP for help.'
+
+/** Real estate free admin check form only. Names the sender for Spam Act identification. */
+export const REAL_ESTATE_SMS_DISCLOSURE =
+  'If you tick this box, DANZUS (Dan Johnson) may send you at most one confirmation text about your free admin check. Reply STOP to opt out. Reply HELP for help. Questions: dan@danzus.co. Consent is not a condition of the free check.'

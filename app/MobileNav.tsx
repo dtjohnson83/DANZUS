@@ -88,9 +88,11 @@ export function MobileNav({
         <a href={howHref} data-track="nav_click" data-track-label="How it works" data-track-location="mobile" onClick={() => setOpen(false)}>
           How it works
         </a>
-        <a href={`${prefix}#pricing`} data-track="nav_click" data-track-label="Pricing" data-track-location="mobile" onClick={() => setOpen(false)}>
-          Pricing
-        </a>
+        {current === 'real-estate' ? null : (
+          <a href={`${prefix}#pricing`} data-track="nav_click" data-track-label="Pricing" data-track-location="mobile" onClick={() => setOpen(false)}>
+            Pricing
+          </a>
+        )}
         <a href={`${prefix}#about`} data-track="nav_click" data-track-label="Who's behind it" data-track-location="mobile" onClick={() => setOpen(false)}>
           Who&apos;s behind it
         </a>

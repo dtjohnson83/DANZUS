@@ -35,6 +35,8 @@ describe('real estate page', () => {
     expect(page).toContain('REAL_ESTATE_DESCRIPTION')
     expect(page).toContain("canonical: REAL_ESTATE_PATH")
     expect(page).toContain('openGraph')
+    expect(page).toContain('/og-real-estate.png')
+    expect(page).not.toContain('/og-home.png')
     expect(page).toContain('realEstateJsonLd')
     expect(page).toContain('variant="real-estate"')
     expect(page).not.toContain('SpecCursor')
@@ -46,6 +48,15 @@ describe('real estate page', () => {
     expect(REAL_ESTATE_HEADLINE.split(' ').length).toBeLessThanOrEqual(8)
     expect(read('app/PrimaryNav.tsx')).toContain('/real-estate')
     expect(read('app/MobileNav.tsx')).toContain('/real-estate')
+    expect(read('app/PrimaryNav.tsx')).toContain("current === 'real-estate' ? null")
+    expect(read('app/MobileNav.tsx')).toContain("current === 'real-estate' ? null")
+    expect(read('app/ContactForm.tsx')).toContain('REAL_ESTATE_SMS_DISCLOSURE')
+    expect(read('app/site.ts')).toContain(
+      'If you tick this box, DANZUS (Dan Johnson) may send you at most one confirmation text about your free admin check. Reply STOP to opt out. Reply HELP for help. Questions: dan@danzus.co. Consent is not a condition of the free check.',
+    )
+    expect(read('app/site.ts')).toContain(
+      'If you tick the SMS consent box, we send at most one confirmation text about your free check. Reply STOP to opt out. Reply HELP for help.',
+    )
     expect(read('app/SiteFooter.tsx')).toContain('/real-estate')
     expect(read('public/sitemap.xml')).toContain('https://danzus.co/real-estate')
     expect(read('public/llms.txt')).toContain('https://danzus.co/real-estate')

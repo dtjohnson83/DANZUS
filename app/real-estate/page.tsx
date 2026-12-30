@@ -50,10 +50,10 @@ export const metadata: Metadata = {
     description: REAL_ESTATE_DESCRIPTION,
     images: [
       {
-        url: '/og-home.png',
+        url: '/og-real-estate.png',
         width: 1200,
         height: 630,
-        alt: 'DANZUS Back Office for Brisbane and SEQ real estate agencies',
+        alt: 'DANZUS Back Office for Moreton Bay, Brisbane and SEQ real estate agencies',
       },
     ],
   },
@@ -61,7 +61,7 @@ export const metadata: Metadata = {
     card: 'summary_large_image',
     title: REAL_ESTATE_TITLE,
     description: REAL_ESTATE_DESCRIPTION,
-    images: ['/og-home.png'],
+    images: ['/og-real-estate.png'],
   },
 }
 

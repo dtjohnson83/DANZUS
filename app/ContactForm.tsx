@@ -15,7 +15,7 @@ import {
   messageForCode,
 } from '@/lib/call-request/copy'
 import { REAL_ESTATE_ROLES } from '@/lib/real-estate-copy'
-import { SMS_DISCLOSURE } from './site'
+import { REAL_ESTATE_SMS_DISCLOSURE, SMS_DISCLOSURE } from './site'
 import styles from './au.module.css'
 
 export function ContactForm({
@@ -147,7 +147,13 @@ export function ContactForm({
       <div className={styles.consent}>
         <input id="sms-consent" name="smsConsent" type="checkbox" value="yes" />
         <label htmlFor="sms-consent">
-          {SMS_DISCLOSURE} Consent is not a condition of the free check.{' '}
+          {realEstate ? (
+            REAL_ESTATE_SMS_DISCLOSURE
+          ) : (
+            <>
+              {SMS_DISCLOSURE} Consent is not a condition of the free check.
+            </>
+          )}{' '}
           <Link href="/privacy">Privacy</Link>
           {' · '}
           <Link href="/terms">Terms</Link>

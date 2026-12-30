@@ -920,6 +920,12 @@
   font-weight: var(--dz-weight-body);
 }
 
+.field input::placeholder,
+.field textarea::placeholder {
+  color: var(--danzus-muted);
+  opacity: 1;
+}
+
 .consent {
   display: flex;
   gap: 8px;
