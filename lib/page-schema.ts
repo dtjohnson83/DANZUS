@@ -17,7 +17,9 @@ export function pageMetadata(input: {
     title: { absolute: input.title },
     description: input.description,
     alternates: { canonical: input.path },
-    robots: { index, follow: index },
+    robots: index
+      ? { index: true, follow: true }
+      : { index: false, follow: false, googleBot: { index: false, follow: false } },
     openGraph: {
       type: 'website' as const,
       locale: 'en_AU',

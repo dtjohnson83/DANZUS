@@ -7,7 +7,9 @@
   --bottle-mid: var(--danzus-eucalyptus);
   --bottle-border: var(--danzus-eucalyptus);
   --grey: var(--danzus-pencil);
+  --muted: var(--danzus-muted);
   --rust: var(--danzus-rust);
+  --button: var(--danzus-button);
   --display: var(--danzus-font-display);
   --body: var(--danzus-font-body);
   --mono: var(--danzus-font-mono);
@@ -41,7 +43,7 @@
   z-index: 30;
   background: var(--workshop);
   border: 1px solid rgba(20, 22, 20, 0.08);
-  border-radius: 12px;
+  border-radius: 0;
   padding: 8px 12px 12px;
 }
 
@@ -209,7 +211,7 @@
   padding: 0 16px;
   border: 0;
   border-radius: 0;
-  background: var(--danzus-rust);
+  background: var(--danzus-button);
   color: var(--danzus-paper);
   font-family: var(--body);
   font-size: var(--dz-text-base);
@@ -220,7 +222,7 @@
 .headerCta:hover,
 .primary:hover,
 .solid:hover {
-  background: #9a4d22;
+  background: var(--danzus-button-hover);
 }
 
 .menuButton {
@@ -365,7 +367,7 @@
 
 .smallLine {
   margin-top: 12px;
-  color: var(--grey);
+  color: var(--danzus-muted);
   font-size: var(--dz-text-sm);
 }
 
@@ -640,7 +642,7 @@
   align-items: center;
   justify-content: center;
   min-height: 36px;
-  border-radius: 8px;
+  border-radius: 0;
   font-size: 0.82rem;
   font-weight: 700;
 }
@@ -740,7 +742,7 @@
 }
 
 .stepRow span:not(.stepNum) {
-  color: var(--grey);
+  color: var(--danzus-muted);
   line-height: 1.4;
 }
 
@@ -908,8 +910,8 @@
 .field textarea {
   width: 100%;
   min-height: 44px;
-  border: 1px solid rgba(20, 22, 20, 0.16);
-  border-radius: 10px;
+  border: 1px solid var(--danzus-input-border);
+  border-radius: 0;
   padding: 10px 12px;
   background: var(--workshop);
   color: var(--bitumen);
@@ -924,7 +926,7 @@
   align-items: flex-start;
   font-size: var(--dz-text-sm);
   font-weight: 400;
-  color: var(--grey);
+  color: var(--danzus-muted);
   margin-top: 8px;
 }
 
@@ -954,7 +956,12 @@
   font-weight: 600;
 }
 
-.formHint,
+.formHint {
+  color: var(--danzus-muted);
+  font-size: var(--dz-text-sm);
+  line-height: var(--dz-leading-small);
+}
+
 .fine,
 .smsNote,
 .sampleNote {
@@ -1051,7 +1058,7 @@
   min-height: 44px;
   padding: 0 16px;
   border: 1px solid var(--bottle-border);
-  border-radius: 10px;
+  border-radius: 0;
   font-size: var(--dz-text-base);
   font-weight: var(--dz-weight-button);
 }
@@ -1111,7 +1118,7 @@
   margin-top: 28px;
   padding-top: 16px;
   border-top: 1px solid rgba(20, 22, 20, 0.08);
-  color: var(--grey);
+  color: var(--danzus-muted);
   font-size: var(--dz-text-sm);
 }
 
@@ -1122,7 +1129,7 @@
 }
 
 .footerLegal a {
-  color: var(--grey);
+  color: var(--danzus-muted);
 }
 
 .legalMain,
@@ -1506,8 +1513,9 @@
 .stepNum {
   font-family: var(--mono);
   font-size: var(--dz-text-eyebrow);
+  font-weight: 500;
   letter-spacing: 0.14em;
-  color: var(--danzus-rust);
+  color: var(--danzus-eucalyptus);
 }
 
 .draftFigure {
@@ -1524,9 +1532,10 @@
 .specCaption {
   font-family: var(--mono);
   font-size: var(--dz-text-xs);
+  font-weight: 500;
   letter-spacing: 0.08em;
   text-transform: uppercase;
-  color: var(--danzus-pencil);
+  color: var(--danzus-muted);
 }
 
 .draftTo,
@@ -1547,12 +1556,13 @@
   min-height: 40px;
   padding: 0 12px;
   border: 1px solid var(--danzus-eucalyptus);
+  border-radius: 0;
   font-weight: 600;
 }
 
 .approve {
-  background: var(--danzus-rust);
-  border-color: var(--danzus-rust);
+  background: var(--danzus-button);
+  border-color: var(--danzus-button);
   color: var(--danzus-paper);
 }
 
@@ -1696,4 +1706,26 @@
   .specPlate {
     min-width: 118px;
   }
+}
+
+.page a:focus-visible,
+.page button:focus-visible,
+.page input:focus-visible,
+.page select:focus-visible,
+.page textarea:focus-visible,
+.page summary:focus-visible {
+  outline: 2px solid var(--danzus-focus);
+  outline-offset: 2px;
+}
+
+.header a:focus-visible,
+.header button:focus-visible {
+  outline: 2px solid var(--danzus-focus-on-dark);
+  outline-offset: 2px;
+}
+
+.menuPanel a:focus-visible,
+.menuPanel button:focus-visible {
+  outline: 2px solid var(--danzus-focus);
+  outline-offset: 2px;
 }
