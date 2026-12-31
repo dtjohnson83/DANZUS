@@ -48,7 +48,7 @@ export const SHANE_AND_TEAM: AboutPerson = {
   photoSrc: '',
   photoAlt: 'Shane Coffey plate',
   paragraphs: [
-    'Brisbane carpenter and local partner, backed by our local team in Brisbane.',
+    'Brisbane carpenter and local partner, backed by our local team.',
   ],
   plate: true,
 }
