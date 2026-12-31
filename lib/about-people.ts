@@ -41,14 +41,14 @@ export const DAN_JOHNSON: AboutPerson = {
 
 export const SHANE_AND_TEAM: AboutPerson = {
   id: 'shane-coffey',
-  name: 'Shane Coffey and local team',
+  name: 'Shane Coffey',
   initials: 'SC',
   role: 'Brisbane partner',
   photoFile: '',
   photoSrc: '',
-  photoAlt: 'Shane Coffey and local team plate',
+  photoAlt: 'Shane Coffey plate',
   paragraphs: [
-    'Brisbane carpenter, first client and local partner, backed by our local team in Brisbane.',
+    'Brisbane carpenter and local partner, backed by our local team in Brisbane.',
   ],
   plate: true,
 }

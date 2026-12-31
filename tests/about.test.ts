@@ -45,8 +45,8 @@ describe('About Dan', () => {
     expect(copy.toLowerCase()).not.toContain('app orchid')
     expect(copy.toLowerCase()).not.toContain('dimevision')
     expect(copy.toLowerCase()).not.toContain('gohighlevel')
-    expect(SHANE_AND_TEAM.name).toBe('Shane Coffey and local team')
-    expect(SHANE_AND_TEAM.paragraphs[0]).toContain('Brisbane carpenter, first client and local partner')
+    expect(SHANE_AND_TEAM.name).toBe('Shane Coffey')
+    expect(SHANE_AND_TEAM.paragraphs[0]).toBe('Brisbane carpenter and local partner, backed by our local team in Brisbane.')
   })
 
   it('wires the About section into the homepage and nav', () => {
