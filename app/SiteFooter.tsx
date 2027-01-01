@@ -5,6 +5,10 @@ import { CONTACT_EMAIL } from './site'
 
 const mailto = `mailto:${CONTACT_EMAIL}`
 
+function brisbaneYear() {
+  return new Intl.DateTimeFormat('en-AU', { timeZone: 'Australia/Brisbane', year: 'numeric' }).format(new Date())
+}
+
 export function SiteFooter() {
   return (
     <footer className={styles.footer} id="shop-footer">
@@ -18,7 +22,7 @@ export function SiteFooter() {
           </p>
         </div>
         <div className={styles.footerBase}>
-          <p>© 2026 DANZUS</p>
+          <p>© {brisbaneYear()} DANZUS</p>
           <ul className={styles.footerLegal}>
             <li>
               <Link href="/real-estate">Real estate</Link>
