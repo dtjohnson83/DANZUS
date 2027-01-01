@@ -67,7 +67,7 @@ const STEPS = [
 const WHY = [
   'Setup fitted to your business and how you talk.',
   'Ongoing upkeep so you never think about it.',
-  'A local person in Brisbane to ring when you need a tweak.',
+  'A real person to email when you need a tweak: dan@danzus.co.',
   'Proof every month in a clear, short report.',
 ] as const
 
