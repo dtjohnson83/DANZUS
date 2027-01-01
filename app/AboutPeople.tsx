@@ -67,7 +67,7 @@ export function AboutPeople({ people = ABOUT_PEOPLE }: { people?: readonly About
   return (
     <section className={`${styles.shell} ${styles.section}`} id="about" aria-labelledby="about-title">
       <p className={styles.label}>Who&apos;s behind it</p>
-      <h2 id="about-title">Local people you can ring.</h2>
+      <h2 id="about-title">Real people, not a call centre.</h2>
       <div className={styles.aboutList} data-count={people.length}>
         {people.map((person) => (
           <PersonCard key={person.id} person={person} />
