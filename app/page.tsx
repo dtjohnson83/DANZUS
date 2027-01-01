@@ -8,7 +8,7 @@ import { SiteBrand } from './SiteBrand'
 import { SiteFooter } from './SiteFooter'
 import { SiteHeader } from './SiteHeader'
 import { SpecCursor } from './SpecCursor'
-import { BRAND_NAME, SITE_URL } from './site'
+import { BRAND_NAME, CONTACT_EMAIL, SITE_URL } from './site'
 import { HERO_COPY, SIGNUP_HASH } from '@/lib/hero-copy'
 import { FAQS, HOME_DESCRIPTION, HOME_TITLE, siteJsonLd } from '@/lib/site-schema'
 import styles from './au.module.css'
@@ -159,9 +159,22 @@ export default function Home() {
         <section className={`${styles.shell} ${styles.section}`} id="why" aria-labelledby="why-title">
           <h2 id="why-title">Same reason you pay a bookkeeper.</h2>
           <ul className={styles.whyList}>
-            {WHY.map((item) => (
-              <li key={item}>{item}</li>
-            ))}
+            {WHY.map((item) => {
+              const [before, after] = item.split(CONTACT_EMAIL)
+              return (
+                <li key={item}>
+                  {after === undefined ? (
+                    item
+                  ) : (
+                    <>
+                      {before}
+                      <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>
+                      {after}
+                    </>
+                  )}
+                </li>
+              )
+            })}
           </ul>
         </section>
 
