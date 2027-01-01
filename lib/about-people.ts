@@ -2,7 +2,7 @@
  * About cards for the homepage.
  *
  * Dan uses the portrait at public/team/dan.jpg.
- * Shane and the local team use a text-only card, never a photo.
+ * Shane uses a text-only card, never a photo.
  */
 
 export const DAN_PHOTO_FILE = 'team/dan.jpg'
@@ -48,7 +48,7 @@ export const SHANE_AND_TEAM: AboutPerson = {
   photoSrc: '',
   photoAlt: 'Shane Coffey plate',
   paragraphs: [
-    'Brisbane carpenter and local partner, backed by our local team.',
+    'Brisbane carpenter and local partner.',
   ],
   plate: true,
 }

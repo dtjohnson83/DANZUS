@@ -1811,3 +1811,21 @@
     grid-template-columns: 1fr 1fr;
   }
 }
+
+/* About: stack the two cards so the text-only card never leaves a void beside the photo card. */
+@media (min-width: 860px) {
+  .aboutList[data-count='2'] {
+    grid-template-columns: 1fr;
+    align-items: stretch;
+  }
+
+  .aboutList[data-count='2'] .aboutCard:not(.aboutCardText) {
+    grid-template-columns: 240px minmax(0, 1fr);
+    gap: 28px;
+    align-items: start;
+  }
+
+  .aboutList[data-count='2'] .aboutCard:not(.aboutCardText) .aboutPhoto {
+    width: 240px;
+  }
+}
