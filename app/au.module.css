@@ -764,6 +764,12 @@
   text-underline-offset: 3px;
 }
 
+.whyList a {
+  color: inherit;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
 .offerGrid {
   list-style: none;
   padding: 0;

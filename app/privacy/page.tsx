@@ -67,7 +67,7 @@ export default function PrivacyPage() {
       <section id="email">
         <h2>Email</h2>
         <p>
-          Commercial email comes from {CONTACT_EMAIL}. It includes a way to stop further email at{' '}
+          Commercial email comes from <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>. It includes a way to stop further email at{' '}
           <Link href="/unsubscribe">danzus.co/unsubscribe</Link>.
         </p>
       </section>

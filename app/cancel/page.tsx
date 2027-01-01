@@ -58,7 +58,7 @@ export default function CancelPage() {
         </div>
       </section>
       <p>
-        The same terms are on the <Link href="/terms">terms page</Link>. Questions go to {CONTACT_EMAIL}.
+        The same terms are on the <Link href="/terms">terms page</Link>. Questions go to <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>.
       </p>
     </LegalPage>
   )
